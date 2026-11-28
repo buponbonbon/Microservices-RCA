@@ -1,0 +1,385 @@
+{
+  "audit_id": "RCA-01.2B",
+  "baseline_commit": "826c52cf79033f0d3647f0fb4061b40010488a3d",
+  "task1_pre_injection_breakdown": {
+    "total_pre_injection_alerts": 156,
+    "by_split": {
+      "train": {
+        "early": 74,
+        "total": 120
+      },
+      "val": {
+        "early": 44,
+        "total": 60
+      },
+      "test": {
+        "early": 38,
+        "total": 70
+      }
+    },
+    "by_split_and_system": {
+      "train": {
+        "online_boutique": 36,
+        "sock_shop": 38
+      },
+      "val": {
+        "online_boutique": 19,
+        "sock_shop": 25
+      },
+      "test": {
+        "online_boutique": 19,
+        "sock_shop": 19
+      }
+    },
+    "by_split_and_fault_family": {
+      "train": {
+        "cpu": 19,
+        "delay": 10,
+        "mem": 18,
+        "disk": 14,
+        "loss": 13
+      },
+      "val": {
+        "disk": 8,
+        "mem": 11,
+        "cpu": 12,
+        "loss": 7,
+        "delay": 6
+      },
+      "test": {
+        "cpu": 13,
+        "delay": 6,
+        "mem": 11,
+        "disk": 4,
+        "loss": 4
+      }
+    },
+    "horizon_completion_relative_to_inject": {
+      "10": {
+        "strictly_before_inject": 153,
+        "exactly_at_inject": 0,
+        "at_or_before_inject_total": 153,
+        "after_inject": 3
+      },
+      "30": {
+        "strictly_before_inject": 151,
+        "exactly_at_inject": 0,
+        "at_or_before_inject_total": 151,
+        "after_inject": 5
+      },
+      "60": {
+        "strictly_before_inject": 142,
+        "exactly_at_inject": 1,
+        "at_or_before_inject_total": 143,
+        "after_inject": 13
+      },
+      "120": {
+        "strictly_before_inject": 127,
+        "exactly_at_inject": 2,
+        "at_or_before_inject_total": 129,
+        "after_inject": 27
+      },
+      "300": {
+        "strictly_before_inject": 47,
+        "exactly_at_inject": 0,
+        "at_or_before_inject_total": 47,
+        "after_inject": 109
+      }
+    }
+  },
+  "task2_triggering_metric_classification": [
+    {
+      "metric_type": "node-memory-active-bytes",
+      "trigger_count": 93,
+      "strictly_non_decreasing_cases": 4,
+      "has_decreases_cases": 89
+    },
+    {
+      "metric_type": "istio-latency-99",
+      "trigger_count": 56,
+      "strictly_non_decreasing_cases": 0,
+      "has_decreases_cases": 56
+    },
+    {
+      "metric_type": "latency",
+      "trigger_count": 55,
+      "strictly_non_decreasing_cases": 1,
+      "has_decreases_cases": 54
+    },
+    {
+      "metric_type": "cpu",
+      "trigger_count": 48,
+      "strictly_non_decreasing_cases": 0,
+      "has_decreases_cases": 48
+    },
+    {
+      "metric_type": "latency-90",
+      "trigger_count": 45,
+      "strictly_non_decreasing_cases": 0,
+      "has_decreases_cases": 45
+    },
+    {
+      "metric_type": "istio-latency-95",
+      "trigger_count": 12,
+      "strictly_non_decreasing_cases": 0,
+      "has_decreases_cases": 12
+    },
+    {
+      "metric_type": "istio-latency-90",
+      "trigger_count": 6,
+      "strictly_non_decreasing_cases": 0,
+      "has_decreases_cases": 6
+    },
+    {
+      "metric_type": "istio-bytes-95",
+      "trigger_count": 4,
+      "strictly_non_decreasing_cases": 0,
+      "has_decreases_cases": 4
+    },
+    {
+      "metric_type": "istio-bytes-99",
+      "trigger_count": 4,
+      "strictly_non_decreasing_cases": 0,
+      "has_decreases_cases": 4
+    },
+    {
+      "metric_type": "mem",
+      "trigger_count": 3,
+      "strictly_non_decreasing_cases": 0,
+      "has_decreases_cases": 3
+    }
+  ],
+  "task3_nonfinite_timestamp_incidents": [
+    {
+      "case_id": "online_boutique_2166f1faba27",
+      "system_id": "online_boutique",
+      "fault_family": "cpu",
+      "root_cause_service": "adservice",
+      "total_rows": 4201,
+      "finite_rows": 4193,
+      "nan_timestamp_rows": 8,
+      "duplicate_finite_timestamps": 0,
+      "t_fin_min": 1685218034.0,
+      "t_fin_max": 1685222226.0,
+      "inject_time": 1685220134.0,
+      "inject_inside_finite_coverage": true,
+      "pre_inject_finite_sec": 2100.0,
+      "post_inject_finite_sec": 2092.0,
+      "dt_finite_min": 1.0,
+      "dt_finite_median": 1.0,
+      "dt_finite_max": 1.0
+    },
+    {
+      "case_id": "online_boutique_8e9d7c37b897",
+      "system_id": "online_boutique",
+      "fault_family": "cpu",
+      "root_cause_service": "checkoutservice",
+      "total_rows": 2827,
+      "finite_rows": 2565,
+      "nan_timestamp_rows": 262,
+      "duplicate_finite_timestamps": 0,
+      "t_fin_min": 1685554276.0,
+      "t_fin_max": 1685556840.0,
+      "inject_time": 1685556376.0,
+      "inject_inside_finite_coverage": true,
+      "pre_inject_finite_sec": 2100.0,
+      "post_inject_finite_sec": 464.0,
+      "dt_finite_min": 1.0,
+      "dt_finite_median": 1.0,
+      "dt_finite_max": 1.0
+    },
+    {
+      "case_id": "online_boutique_265e5f4b473d",
+      "system_id": "online_boutique",
+      "fault_family": "cpu",
+      "root_cause_service": "productcatalogservice",
+      "total_rows": 4201,
+      "finite_rows": 4187,
+      "nan_timestamp_rows": 14,
+      "duplicate_finite_timestamps": 0,
+      "t_fin_min": 1685542880.0,
+      "t_fin_max": 1685547066.0,
+      "inject_time": 1685544980.0,
+      "inject_inside_finite_coverage": true,
+      "pre_inject_finite_sec": 2100.0,
+      "post_inject_finite_sec": 2086.0,
+      "dt_finite_min": 1.0,
+      "dt_finite_median": 1.0,
+      "dt_finite_max": 1.0
+    },
+    {
+      "case_id": "sock_shop_a8c5777a5f1d",
+      "system_id": "sock_shop",
+      "fault_family": "disk",
+      "root_cause_service": "catalogue",
+      "total_rows": 721,
+      "finite_rows": 647,
+      "nan_timestamp_rows": 74,
+      "duplicate_finite_timestamps": 0,
+      "t_fin_min": 1702368433.0,
+      "t_fin_max": 1702369079.0,
+      "inject_time": 1702368793.0,
+      "inject_inside_finite_coverage": true,
+      "pre_inject_finite_sec": 360.0,
+      "post_inject_finite_sec": 286.0,
+      "dt_finite_min": 1.0,
+      "dt_finite_median": 1.0,
+      "dt_finite_max": 1.0
+    },
+    {
+      "case_id": "sock_shop_dce8dda1f2f0",
+      "system_id": "sock_shop",
+      "fault_family": "mem",
+      "root_cause_service": "user",
+      "total_rows": 721,
+      "finite_rows": 607,
+      "nan_timestamp_rows": 114,
+      "duplicate_finite_timestamps": 0,
+      "t_fin_min": 1693085327.0,
+      "t_fin_max": 1693085933.0,
+      "inject_time": 1693085687.0,
+      "inject_inside_finite_coverage": true,
+      "pre_inject_finite_sec": 360.0,
+      "post_inject_finite_sec": 246.0,
+      "dt_finite_min": 1.0,
+      "dt_finite_median": 1.0,
+      "dt_finite_max": 1.0
+    }
+  ],
+  "task4_detector_prefix_invariance": {
+    "real_incidents_tested": 10,
+    "real_incidents_all_invariant": true,
+    "real_incidents_details": [
+      {
+        "case_id": "online_boutique_5763527ffb4f",
+        "t_full": 1685201438.0,
+        "t_trunc_at_det": 1685201438.0,
+        "invariant": true
+      },
+      {
+        "case_id": "online_boutique_4e27261f9da7",
+        "t_full": 1685205068.0,
+        "t_trunc_at_det": 1685205068.0,
+        "invariant": true
+      },
+      {
+        "case_id": "online_boutique_38a34cf3b7cf",
+        "t_full": 1685209385.0,
+        "t_trunc_at_det": 1685209385.0,
+        "invariant": true
+      },
+      {
+        "case_id": "online_boutique_7b0d020dfbd8",
+        "t_full": 1685227840.0,
+        "t_trunc_at_det": 1685227840.0,
+        "invariant": true
+      },
+      {
+        "case_id": "online_boutique_ec65005a6537",
+        "t_full": 1692583954.0,
+        "t_trunc_at_det": 1692583954.0,
+        "invariant": true
+      },
+      {
+        "case_id": "online_boutique_c9a357d6d168",
+        "t_full": 1692585485.0,
+        "t_trunc_at_det": 1692585485.0,
+        "invariant": true
+      },
+      {
+        "case_id": "online_boutique_29f61998c6b2",
+        "t_full": 1692612213.0,
+        "t_trunc_at_det": 1692612213.0,
+        "invariant": true
+      },
+      {
+        "case_id": "online_boutique_9419f946f310",
+        "t_full": 1702359084.0,
+        "t_trunc_at_det": 1702359084.0,
+        "invariant": true
+      },
+      {
+        "case_id": "online_boutique_2166f1faba27",
+        "t_full": 1685218155.0,
+        "t_trunc_at_det": 1685218155.0,
+        "invariant": true
+      },
+      {
+        "case_id": "online_boutique_8e9d7c37b897",
+        "t_full": 1685554535.0,
+        "t_trunc_at_det": 1685554535.0,
+        "invariant": true
+      }
+    ],
+    "synthetic_edge_cases": {
+      "short_series_returns_none": true,
+      "constant_series_returns_none": true,
+      "spike_detected_at_or_after_150": true,
+      "truncated_before_spike_returns_none": true
+    }
+  },
+  "task5_scenario_grouped_split_feasibility": {
+    "distinct_scenarios": 50,
+    "incident_counts": {
+      "train": 150,
+      "val": 50,
+      "test": 50
+    },
+    "scenario_counts": {
+      "train": 30,
+      "val": 10,
+      "test": 10
+    },
+    "train_test_scenario_overlap": 0,
+    "val_test_scenario_overlap": 0,
+    "test_fault_families": {
+      "cpu": 10,
+      "delay": 10,
+      "disk": 10,
+      "loss": 10,
+      "mem": 10
+    },
+    "test_systems": {
+      "online_boutique": 25,
+      "sock_shop": 25
+    }
+  },
+  "task6_missed_alerts_and_ingestion_delay": {
+    "missed_alerts_count": 3,
+    "missed_cases": [
+      {
+        "case_id": "online_boutique_37a1111781da",
+        "split": "train",
+        "system_id": "online_boutique",
+        "fault_family": "loss",
+        "root_cause_service": "adservice",
+        "inject_time": 1693317308.0,
+        "fallback_iloc30_minus_inject_sec": -330.0,
+        "fallback_iloc120_minus_inject_sec": -240.0
+      },
+      {
+        "case_id": "online_boutique_a459a5cd34aa",
+        "split": "train",
+        "system_id": "online_boutique",
+        "fault_family": "loss",
+        "root_cause_service": "checkoutservice",
+        "inject_time": 1692635135.0,
+        "fallback_iloc30_minus_inject_sec": -330.0,
+        "fallback_iloc120_minus_inject_sec": -240.0
+      },
+      {
+        "case_id": "online_boutique_a9df77ea07ad",
+        "split": "train",
+        "system_id": "online_boutique",
+        "fault_family": "loss",
+        "root_cause_service": "checkoutservice",
+        "inject_time": 1692636675.0,
+        "fallback_iloc30_minus_inject_sec": -330.0,
+        "fallback_iloc120_minus_inject_sec": -240.0
+      }
+    ],
+    "detector_has_ingestion_delay_param": false
+  },
+  "task7_policy_outcomes_csv": "artifacts/audits/RCA-01.2B_policy_outcomes.csv",
+  "task7_row_count": 140
+}

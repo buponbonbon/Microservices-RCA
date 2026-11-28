@@ -1,0 +1,866 @@
+{
+  "audited_at_utc": "2026-11-28T03:09:23.319077+00:00",
+  "arxiv": {
+    "status_code": 200,
+    "entries": {
+      "2510.04711": {
+        "id": "http://arxiv.org/abs/2510.04711v2",
+        "title": "Rethinking the Evaluation of Microservice RCA with a Fault Propagation-Aware Benchmark",
+        "published": "2025-10-06T11:30:03Z",
+        "authors": [
+          "Aoyang Fang",
+          "Songhan Zhang",
+          "Yifan Yang",
+          "Haotong Wu",
+          "Junjielong Xu",
+          "Xuyang Wang",
+          "Rui Wang",
+          "Manyi Wang",
+          "Qisheng Lu",
+          "Pinjia He"
+        ],
+        "abstract": "While cloud-native microservice architectures have revolutionized software development, their inherent operational complexity makes failure Root Cause Analysis (RCA) a critical yet challenging task. Numerous data-driven RCA models have been proposed to address this challenge. However, we find that the benchmarks used to evaluate these models are often too simple to reflect real-world scenarios. Our preliminary study reveals that simple rule-based methods can achieve performance comparable to or even surpassing state-of-the-art (SOTA) models on four widely used public benchmarks. This finding suggests that the oversimplification of existing benchmarks might lead to an overestimation of the performance of RCA methods. To further investigate the oversimplification issue, we conduct a systematic analysis of popular public RCA benchmarks, identifying key limitations in their fault injection strategies, call graph structures, and telemetry signal patterns. Based on these insights, we propose an automated framework for generating more challenging and comprehensive benchmarks that include complex fault propagation scenarios. Our new dataset contains 1,430 validated failure cases from 9,152 fault injections, covering 25 fault types across 6 categories, dynamic workloads, and hierarchical ground-truth labels that map failures from services down to code-level causes. Crucially, to ensure the failure cases are relevant to IT operations, each case is validated to have a discernible impact on user-facing SLIs. Our re-evaluation of 11 SOTA models on this new benchmark shows that they achieve low Top@1 accuracies, averaging 0.21, with the best-performing model reaching merely 0.37, and execution times escalating from seconds to hours."
+      },
+      "2601.22881": {
+        "id": "http://arxiv.org/abs/2601.22881v1",
+        "title": "AnoMod: A Dataset for Anomaly Detection and Root Cause Analysis in Microservice Systems",
+        "published": "2026-01-30T12:03:51Z",
+        "authors": [
+          "Ke Ping",
+          "Hamza Bin Mazhar",
+          "Yuqing Wang",
+          "Ying Song",
+          "Mika V. Mäntylä"
+        ],
+        "abstract": "Microservice systems (MSS) have become a predominant architectural style for cloud services. Yet the community still lacks high-quality, publicly available datasets for anomaly detection (AD) and root cause analysis (RCA) in MSS. Most benchmarks emphasize performance-related faults and provide only one or two monitoring modalities, limiting research on broader failure modes and cross-modal methods. To address these gaps, we introduce a new multimodal anomaly dataset built on two open-source microservice systems: SocialNetwork and TrainTicket. We design and inject four categories of anomalies (Ano): performance-level, service-level, database-level, and code-level, to emulate realistic anomaly modes. For each scenario, we collect five modalities (Mod): logs, metrics, distributed traces, API responses, and code coverage reports, offering a richer, end-to-end view of system state and inter-service interactions. We name our dataset, reflecting its unique properties, as AnoMod. This dataset enables (1) evaluation of cross-modal anomaly detection and fusion/ablation strategies, and (2) fine-grained RCA studies across service and code regions, supporting end-to-end troubleshooting pipelines that jointly consider detection and localization."
+      },
+      "2604.13522": {
+        "id": "http://arxiv.org/abs/2604.13522v2",
+        "title": "TORAI: Multi-source Root Cause Analysis for Blind Spots in Microservice Service Call Graph",
+        "published": "2026-04-15T06:11:45Z",
+        "authors": [
+          "Luan Pham",
+          "Huong Ha",
+          "Xiuzhen Zhang",
+          "Hongyu Zhang"
+        ],
+        "abstract": "Existing multi-source root cause analysis (RCA) methods for microservice systems assume all services have traces to construct a service call graph. However, this assumption is not practical as microservice systems evolve rapidly and may contain blackbox services without traces, such as compiled software or unsupported services. We refer to these services as blind spots. In the presence of blind spots, the performance of existing multi-source RCA methods may be affected, as they only diagnose visible services on the call graph. To overcome this limitation, we propose TORAI, a novel unsupervised approach that effectively pinpoints fine-grained root causes without relying on the service call graph. Instead, TORAI first measures anomaly severity using available multi-source telemetry data. It then performs clustering to group services based on their severity symptoms and conducts causal analysis to rank services within each severity cluster. Finally, TORAI aggregates the cluster rankings and uses hypothesis testing to identify fine-grained root causes. TORAI provides an unsupervised approach that leverages available multi-source telemetry data for RCA without requiring a constructed service call graph or further intrusive actions, thus addressing the limitations of existing methods. Our experiments on three benchmark systems demonstrate that TORAI outperforms state-of-the-art baselines remarkably in the presence of blind spots. Performance on real-world failures further shows that TORAI can accurately pinpoint the root causes in top-3 recommendations."
+      },
+      "2405.09330": {
+        "id": "http://arxiv.org/abs/2405.09330v1",
+        "title": "BARO: Robust Root Cause Analysis for Microservices via Multivariate Bayesian Online Change Point Detection",
+        "published": "2024-05-15T13:32:59Z",
+        "authors": [
+          "Luan Pham",
+          "Huong Ha",
+          "Hongyu Zhang"
+        ],
+        "abstract": "Detecting failures and identifying their root causes promptly and accurately is crucial for ensuring the availability of microservice systems. A typical failure troubleshooting pipeline for microservices consists of two phases: anomaly detection and root cause analysis. While various existing works on root cause analysis require accurate anomaly detection, there is no guarantee of accurate estimation with anomaly detection techniques. Inaccurate anomaly detection results can significantly affect the root cause localization results. To address this challenge, we propose BARO, an end-to-end approach that integrates anomaly detection and root cause analysis for effectively troubleshooting failures in microservice systems. BARO leverages the Multivariate Bayesian Online Change Point Detection technique to model the dependency within multivariate time-series metrics data, enabling it to detect anomalies more accurately. BARO also incorporates a novel nonparametric statistical hypothesis testing technique for robustly identifying root causes, which is less sensitive to the accuracy of anomaly detection compared to existing works. Our comprehensive experiments conducted on three popular benchmark microservice systems demonstrate that BARO consistently outperforms state-of-the-art approaches in both anomaly detection and root cause analysis."
+      },
+      "2412.17015": {
+        "id": "http://arxiv.org/abs/2412.17015v5",
+        "title": "RCAEval: A Benchmark for Root Cause Analysis of Microservice Systems with Telemetry Data",
+        "published": "2024-12-22T13:30:02Z",
+        "authors": [
+          "Luan Pham",
+          "Hongyu Zhang",
+          "Huong Ha",
+          "Flora Salim",
+          "Xiuzhen Zhang"
+        ],
+        "abstract": "Root cause analysis (RCA) for microservice systems has gained significant attention in recent years. However, there is still no standard benchmark that includes large-scale datasets and supports comprehensive evaluation environments. In this paper, we introduce RCAEval, an open-source benchmark that provides datasets and an evaluation environment for RCA in microservice systems. First, we introduce three comprehensive datasets comprising 735 failure cases collected from three microservice systems, covering various fault types observed in real-world failures. Second, we present a comprehensive evaluation framework that includes fifteen reproducible baselines covering a wide range of RCA approaches, with the ability to evaluate both coarse-grained and fine-grained RCA. We hope that this ready-to-use benchmark will enable researchers and practitioners to conduct extensive analysis and pave the way for robust new solutions for RCA of microservice systems."
+      },
+      "2608.21310": {
+        "id": "http://arxiv.org/abs/2608.21310v2",
+        "title": "Beyond Fault Localization: A Trajectory-Level Study of LLM Agents for Microservice Root Cause Analysis",
+        "published": "2026-08-21T17:13:45Z",
+        "authors": [
+          "Qisheng Lu",
+          "Aoyang Fang",
+          "Junjielong Xu",
+          "Jin'ao Shang",
+          "Songhan Zhang",
+          "Yifan Yang",
+          "Xiaochuan Yan",
+          "Pinjia He"
+        ],
+        "abstract": "Automated microservice root cause analysis (RCA) is usually evaluated by whether the final answer localizes the fault source. This is insufficient for on-call site reliability engineers (SREs), who need the evidence and reasoning behind the fault. Evaluating the process is hard because agent trajectories interleave free-form reasoning with heterogeneous tool calls and telemetry results, making it difficult to assess agents' behavior. To assess how well RCA agents ground diagnoses in evidence, we propose a trajectory-analysis methodology that characterizes evidence navigation and utilization, SRE-oriented diagnostic intent, and recurring failure modes. Our key insight is that fault-propagation paths give a causal reference for where agents investigate and how they use evidence. With it, we analyze 5,000 trajectories from ten framework-backbone configurations (nine agent frameworks, two backbone models) on RCABench. Correct localization can hide deficiencies in causal reconstruction. Successful investigations use retrieved evidence to guide later queries, consider broader diagnostic intents, and investigate more deeply. Failed investigations drift toward unrelated services or repeat shallow queries; recurring failures arise from omitted evidence, misinterpreted evidence, and unsupported reasoning. To test whether these patterns can guide improvement, we build a lightweight defense prototype targeting the three failure families. Across two held-out benchmarks, two backbone models, and six diagnostic frameworks, the failure patterns recur; the prototype reduces their prevalence and raises Acc@1 by 3.5-35.1 percentage points in every configuration, suggesting that the mined failures generalize and are actionable. Our findings motivate a process-level view of automated RCA, in which trajectories reveal whether a diagnosis is correct, well-grounded, and open to improvement."
+      }
+    }
+  },
+  "zenodo": {
+    "14590730": {
+      "record_id": "14590730",
+      "status_code": 200,
+      "doi": "10.5281/zenodo.14590730",
+      "title": "RCAEval: A Benchmark for Root Cause Analysis of Microservice Systems",
+      "publication_date": "2024-01-03",
+      "license": "cc-by-4.0",
+      "creators": [
+        "Pham, Luan"
+      ],
+      "description_excerpt": "<p><strong><em>RCAEval: A Benchmark for Root Cause Analysis of Microservice Systems</em></strong></p>\n<p>RCAEval benchmark includes three datasets: RE1, RE2, and RE3,&nbsp;designed to comprehensively support benchmarking RCA in microservice systems. Together, our three datasets feature 735 failure&nbsp;cases collected from three microservice systems (Online Boutique, Sock Shop, and Train Ticket) and including 11 fault types.&nbsp;Each failure case also includes annotated root cause service and&nbsp;root cause indicator (e.g., specific metric or log indicating the root&nbsp;cause). The statistics of the datasets are presented below.</p>\n<table>\n<tbody>\n<tr>\n<td><strong>File Name</strong></td>\n<th>Dataset</th>\n<th>Systems</th>\n<th>Fault Types</th>\n<th>Cases</th>\n<th>Metrics</th>\n<th>Logs (millions)</th>\n<th>Traces (millions)</th>\n</tr>\n</tbody>\n<tbody>\n<tr>\n<td>RE1-*.zip</td>\n<td>RE1</td>\n<td>3</td>\n<td>3 Resource, 2 Network</td>\n<td>375</td>\n<td>49-212</td>\n<td>N/A</td>\n<td>N/A</td>\n</t",
+      "files": [
+        {
+          "key": "RE1-SS.zip",
+          "size_bytes": 79089075,
+          "checksum": "md5:d2b15cbd3bb3cf6ec5f3cc65f7fac225"
+        },
+        {
+          "key": "RE1-OB.zip",
+          "size_bytes": 30966778,
+          "checksum": "md5:47cce26ed24140e8974e68f9db2a5e9c"
+        },
+        {
+          "key": "RE1-TT.zip",
+          "size_bytes": 279663965,
+          "checksum": "md5:48a26925ce47fd4bcfbedbae4f31475b"
+        },
+        {
+          "key": "RE2-OB.zip",
+          "size_bytes": 1191025569,
+          "checksum": "md5:b9e23f8842c404b396ffd2becff15de4"
+        },
+        {
+          "key": "RE2-TT.zip",
+          "size_bytes": 2801345134,
+          "checksum": "md5:a7fbcd1ada406067dcc50771ae398408"
+        },
+        {
+          "key": "RE2-SS.zip",
+          "size_bytes": 245629018,
+          "checksum": "md5:bd747a8fc7c5be00c613e13fbf9dd74b"
+        },
+        {
+          "key": "RE3-OB.zip",
+          "size_bytes": 190838064,
+          "checksum": "md5:96947589084348f9d12cba370313458e"
+        },
+        {
+          "key": "RE3-SS.zip",
+          "size_bytes": 101485651,
+          "checksum": "md5:467964eddb2a4fef4d6486c4679e749b"
+        },
+        {
+          "key": "RE3-TT.zip",
+          "size_bytes": 241715689,
+          "checksum": "md5:ae1eb5906fb4d13a16a6a5e58faaf30b"
+        }
+      ],
+      "total_size_mb": 4922.64
+    },
+    "19494726": {
+      "record_id": "19494726",
+      "status_code": 200,
+      "doi": "10.5281/zenodo.19494726",
+      "title": "Artifact for Rethinking the Evaluation of Microservice RCA with a Fault Propagation - Aware Benchmark",
+      "publication_date": "2026-04-10",
+      "license": "apache2.0",
+      "creators": [
+        "Aoyang, Fang",
+        "Songhan, Zhang",
+        "Yifan, Yang",
+        "Haotong, Wu",
+        "Junjielong, Xu",
+        "Xuyang, Wang",
+        "Rui, Wang",
+        "Manyi, Wang",
+        "Qisheng, Lu",
+        "Pinjia, He"
+      ],
+      "description_excerpt": "<p>Research artifact for the FSE 2026 paper \"Rethinking the Evaluation of Microservice&nbsp;RCA with a Fault Propagation-Aware Benchmark\".</p>\n<p>This archive contains the accepted paper PDF, artifact documentation, lightweight<br>validation scripts, and the analysis inputs needed to reproduce the reviewer-facing<br>validation workflow.</p>\n<p>The artifact supports:<br>- Evaluated - Functional<br>- Evaluated - Reusable<br>- Available</p>\n<p>A lightweight reviewer workflow is provided through:<br>bash scripts/smoke_lightweight.sh</p>",
+      "files": [
+        {
+          "key": "FSE_26_RCA_dataset_study_clean.tar.gz",
+          "size_bytes": 2414028,
+          "checksum": "md5:2a317b6106ff1d01d7fe4222240eacc3"
+        }
+      ],
+      "total_size_mb": 2.3
+    },
+    "17105974": {
+      "record_id": "17105974",
+      "status_code": 200,
+      "doi": "10.5281/zenodo.17105974",
+      "title": "Rethinking the Evaluation of Microservice RCA with a Fault Propagation-Aware Benchmark",
+      "publication_date": "2025-09-12",
+      "license": "cc-by-4.0",
+      "creators": [
+        "Identifiers, Family name"
+      ],
+      "description_excerpt": "",
+      "files": [
+        {
+          "key": "rcabench-platform-feat-fse26.zip",
+          "size_bytes": 557891,
+          "checksum": "md5:b363d3a0fff3a1047c907648afbe8575"
+        },
+        {
+          "key": "rcabench-fse-26.zip",
+          "size_bytes": 1436695,
+          "checksum": "md5:51b80c5d7b79c67e531c2639ec43412f"
+        },
+        {
+          "key": "rcabench-absolute_anomaly.tar.gz",
+          "size_bytes": 13444974981,
+          "checksum": "md5:96d32ae290e06be7d4e251be02b36cb8"
+        }
+      ],
+      "total_size_mb": 12824.03
+    },
+    "10531160": {
+      "record_id": "10531160",
+      "status_code": 200,
+      "doi": "10.5281/zenodo.10531160",
+      "title": "Flaky and True Failures Logs to Accompany \"230,439 Test Failures Later: An Empirical Evaluation of Flaky Failure Classifiers\"",
+      "publication_date": "2024-01-19",
+      "license": "cc-by-4.0",
+      "creators": [
+        "Alshammari, Abdulrahman",
+        "Ammann, Paul",
+        "Hilton, Michael",
+        "Bell, Jonathan"
+      ],
+      "description_excerpt": "<p>Flaky tests are tests that can non-deterministically pass or fail, even in the absence of code changes. Despite being a source of false alarms, flaky tests often remain in test suites once they are detected, as they also may be relied upon to detect true failures. Hence, a key open problem in flaky test research is: How to quickly determine if a test failed due to flakiness, or if it detected a bug? The state-of-the-practice is for developers to re-run failing tests: if a test fails and then passes, it is flaky by definition; if the test persistently fails, it is likely a true failure. However, this approach can be both ineffective and inefficient.&nbsp;An alternate approach that developers may already use for triaging test failures is failure de-duplication, which matches newly discovered test failures to previously witnessed flaky and true failures.&nbsp;However, because flaky test failure symptoms might resemble those of true failures, there is a risk of missclassifying a true te",
+      "files": [
+        {
+          "key": "elasticjob-elastic-job-lite.tgz",
+          "size_bytes": 4856802,
+          "checksum": "md5:4b105d4c415972fb5b6363ebe96be652"
+        },
+        {
+          "key": "ninjaframework-ninja.tgz",
+          "size_bytes": 1425741,
+          "checksum": "md5:0cefac46650da35a3043c726006845e0"
+        },
+        {
+          "key": "doanduyhai-Achilles.tgz",
+          "size_bytes": 2660911,
+          "checksum": "md5:a3d553c0898b19cfdb4e3a1a69b2eacb"
+        },
+        {
+          "key": "kevinsawicki-http-request.tgz",
+          "size_bytes": 3041175,
+          "checksum": "md5:c1fb7b9172eae90e1bf0a9145445d3a4"
+        },
+        {
+          "key": "apache-httpcore.tgz",
+          "size_bytes": 25080536,
+          "checksum": "md5:4cec9292cc7256cacbc89d95ab2cd312"
+        },
+        {
+          "key": "square-okhttp.tgz",
+          "size_bytes": 161366208,
+          "checksum": "md5:d47fa4a690ff8ba2d22b30ad651a2bfc"
+        },
+        {
+          "key": "qos-ch-logback.tgz",
+          "size_bytes": 25013138,
+          "checksum": "md5:bb5ea3d9c2b2986f125f03486ce203f8"
+        },
+        {
+          "key": "orbit-orbit.tgz",
+          "size_bytes": 9173738,
+          "checksum": "md5:7d4dedfca5376527ebf9ee45b22b5661"
+        },
+        {
+          "key": "jknack-handlebars.java.tgz",
+          "size_bytes": 661572,
+          "checksum": "md5:d590f95239a621afca17bfaaabcb813d"
+        },
+        {
+          "key": "apache-ambari.tgz",
+          "size_bytes": 92096059,
+          "checksum": "md5:c5cf92b63306688c4931e25014c106fd"
+        },
+        {
+          "key": "FlakeFlagger-testCode-CUT-reports.tgz",
+          "size_bytes": 157698,
+          "checksum": "md5:a093410dbd9edb6d76be35d347bdf3bb"
+        },
+        {
+          "key": "joel-costigliola-assertj-core.tgz",
+          "size_bytes": 496627,
+          "checksum": "md5:64caf04dcdd53fdcce6ee3b77032184b"
+        },
+        {
+          "key": "hector-client-hector.tgz",
+          "size_bytes": 19565301,
+          "checksum": "md5:128818252e19f2707f3650fb33dad75f"
+        },
+        {
+          "key": "spring-projects-spring-boot.tgz",
+          "size_bytes": 25561227,
+          "checksum": "md5:5acf44ad4b31d61c306198a15c8cef40"
+        },
+        {
+          "key": "pit-indexes-per-test.tgz",
+          "size_bytes": 646682,
+          "checksum": "md5:930bc14e74a630e235a4a53ac23730d2"
+        },
+        {
+          "key": "wro4j-wro4j.tgz",
+          "size_bytes": 15570658,
+          "checksum": "md5:8020134acfeef711bd89d22d60a862eb"
+        },
+        {
+          "key": "wildfly-wildfly.tgz",
+          "size_bytes": 113637868,
+          "checksum": "md5:b669b32b5b79a3f99a9e3c6aea56e7e4"
+        },
+        {
+          "key": "zxing-zxing.tgz",
+          "size_bytes": 2995543,
+          "checksum": "md5:2cfa83e8cd00be0000a0cf0bdb6dd92b"
+        },
+        {
+          "key": "undertow-io-undertow.tgz",
+          "size_bytes": 14603748,
+          "checksum": "md5:d8106e69728a9cdd6d9a74ad75958608"
+        },
+        {
+          "key": "tootallnate-java-websocket.tgz",
+          "size_bytes": 16304170,
+          "checksum": "md5:d6196beea85ee0a24d4a6bd612f00775"
+        },
+        {
+          "key": "activiti-activiti.tgz",
+          "size_bytes": 625155656,
+          "checksum": "md5:b34dfc19cee359f8e34506a9605fcbb6"
+        },
+        {
+          "key": "apache-commons-exec.tgz",
+          "size_bytes": 106481,
+          "checksum": "md5:4e604a7c7672f0344091e7813b0e541f"
+        },
+        {
+          "key": "apache-hbase.tgz",
+          "size_bytes": 235222413,
+          "checksum": "md5:b9c7af9616ccc93803e2e9704572a820"
+        },
+        {
+          "key": "Alluxio-alluxio.tgz",
+          "size_bytes": 245041673,
+          "checksum": "md5:b6007a1b8aa0da7079622c622f4718d1"
+        }
+      ],
+      "total_size_mb": 1564.45
+    },
+    "23645351": {
+      "record_id": "23645351",
+      "status_code": 410,
+      "error": "{\"status\": 410, \"message\": \"Record deleted\", \"tombstone\": {\"note\": \"\", \"removed_by\": {\"user\": \"1964382\"}, \"removal_date\": \"2026-11-15T05:46:23.154951+00:00\", \"citation_text\": \"Wang, F. (2026). Replication materials for Failure-log ranking and selective dismissal across projects (Version v-1.0.1) [Da"
+    }
+  },
+  "github": {
+    "phamquiluan/RCAEval": {
+      "repo": "phamquiluan/RCAEval",
+      "status_code": 200,
+      "default_branch": "main",
+      "head_sha": "3c3e25f3f50a511beb777117b63ead4acb8fdf5a",
+      "license": "MIT",
+      "pushed_at": "2026-11-23T11:50:42Z",
+      "size_kb": 4643,
+      "root_items": [
+        {
+          "name": ".circleci",
+          "type": "dir",
+          "size": 0
+        },
+        {
+          "name": ".github",
+          "type": "dir",
+          "size": 0
+        },
+        {
+          "name": ".gitignore",
+          "type": "file",
+          "size": 3953
+        },
+        {
+          "name": "CHANGELOG.md",
+          "type": "file",
+          "size": 20304
+        },
+        {
+          "name": "CODE_OF_CONDUCT.md",
+          "type": "file",
+          "size": 5223
+        },
+        {
+          "name": "CONTRIBUTING.md",
+          "type": "file",
+          "size": 8616
+        },
+        {
+          "name": "LICENSE",
+          "type": "file",
+          "size": 1066
+        },
+        {
+          "name": "LICENSES",
+          "type": "dir",
+          "size": 0
+        },
+        {
+          "name": "MANIFEST.in",
+          "type": "file",
+          "size": 55
+        },
+        {
+          "name": "RCAEval",
+          "type": "dir",
+          "size": 0
+        },
+        {
+          "name": "README.md",
+          "type": "file",
+          "size": 24879
+        },
+        {
+          "name": "SECURITY.md",
+          "type": "file",
+          "size": 2887
+        },
+        {
+          "name": "docs",
+          "type": "dir",
+          "size": 0
+        },
+        {
+          "name": "legacy",
+          "type": "dir",
+          "size": 0
+        },
+        {
+          "name": "lib",
+          "type": "dir",
+          "size": 0
+        },
+        {
+          "name": "main.py",
+          "type": "file",
+          "size": 22808
+        },
+        {
+          "name": "requirements.txt",
+          "type": "file",
+          "size": 841
+        },
+        {
+          "name": "requirements_eventadl.lock",
+          "type": "file",
+          "size": 1368
+        },
+        {
+          "name": "requirements_rcd.lock",
+          "type": "file",
+          "size": 2861
+        },
+        {
+          "name": "requirements_torai.lock",
+          "type": "file",
+          "size": 597
+        },
+        {
+          "name": "script",
+          "type": "dir",
+          "size": 0
+        },
+        {
+          "name": "setup.py",
+          "type": "file",
+          "size": 2092
+        },
+        {
+          "name": "tests",
+          "type": "dir",
+          "size": 0
+        }
+      ],
+      "readme_excerpt": "# 🕵️ RCAEval: A Benchmark for Root Cause Analysis\n\n[![Hugging Face Dataset](https://img.shields.io/badge/%F0%9F%A4%97%20Hugging%20Face-Dataset-yellow)](https://huggingface.co/datasets/phamquiluan/RCAEval)\n[![pypi package](https://img.shields.io/pypi/v/RCAEval.svg)](https://pypi.org/project/RCAEval)\n[![Downloads](https://static.pepy.tech/personalized-badge/rcaeval?period=total&units=international_system&left_color=black&right_color=orange&left_text=Downloads)](https://pepy.tech/project/rcaeval)\n[![CircleCI](https://dl.circleci.com/status-badge/img/gh/phamquiluan/RCAEval/tree/main.svg?style=svg)](https://dl.circleci.com/status-badge/redirect/gh/phamquiluan/RCAEval/tree/main)\n[![Build and test](https://github.com/phamquiluan/RCAEval/actions/workflows/build-and-test.yml/badge.svg)](https://github.com/phamquiluan/RCAEval/actions/workflows/build-and-test.yml)\n[![Upload Python Package](https://github.com/phamquiluan/RCAEval/actions/workflows/python-publish.yml/badge.svg)](https://github.com/phamquiluan/RCAEval/actions/workflows/python-publish.yml)\n\n[PhD Thesis](https://research-repository.rmit.edu.au/articles/thesis/Anomaly_Detection_and_Root_Cause_Analysis_for_Microservice_Systems/33274566?file=67654458) | \n[FSE 2026 TORAI](https://dl.acm.org/doi/10.1145/3808137) |\n[FSE 2026 EventADL](https://dl.acm.org/doi/10.1145/3808186) | \n[WWW 2025 RCAEval](https://dl.acm.org/doi/10.1145/3701716.3715290) |\n[ASE 2024 RCAEval v1](https://dl.acm.org/doi/abs/10.1145/3691620.3695065) |\n[FSE 2024 BARO](https://dl.acm.org/doi/full/10.1145/3660805)\n\nRCAEval is an open-source benchmark that offers nine datasets with 735 real failure cases, and an evaluation framework for root cause analysis (RCA) in microservice systems. It includes many reproducible baselines covering metric-based, trace-based, and multi-source RCA methods.\n\n\n\n<p align=\"center\">\n<img width=1000 src= \"./docs/readme.jpg\"/>\n</p>\n\n## Prerequisites\n\nWe recommend using machines equipped with at least 8 cores, 16GB RAM, and ~50GB available disk space with Ubuntu 22.04 or 24.04, and **Python 3.14** (Python 3.12 and 3.13 also work).\n\n## Installation\n\nThe `default` environment, which is used for most methods, can be easily installed as follows. Detailed installation instructions for all methods are in [SETUP.md](docs/SETUP.md).\n\n\nOpen your terminal and run the following commands\n\n```bash\nsudo apt update -y\nsudo apt install -y build-essential \\\n  libxml2-dev zlib1g-dev \\\n  python3-tk graphviz\n```\n\nClone RCAEval from GitHub\n\n```bash\ngit clone https://github.com/phamquiluan/RCAEval.git && cd RCAEval\n```\n\nCreate a virtual environment with Python 3.14 (refer to [SETUP.md](docs/SETUP.md) to see how to install Python 3.14 and its headers, `python3.14-dev`, on Ubuntu)\n\n```bash\npython3.14 -m venv env\n. env/bin/activate\n```\n\nInstall RCAEval using pip\n\n```bash\npip install -e .[default]\n\n# optional, on machines without a GPU: use CPU-only torch instead (skips ~5GB of CUDA packages)\npip install -e .[default] --extra-index-url https://download.pytorch.org/whl/cpu\n```\n\nOr, install RCAEval from PyPI\n\n```bash\n# Install RCAEval from PyPI\npip install RCAEval[default]\n```\n\nTest the installation\n\n```bash\npython -m pytest tests/test.py::test_basic\n```\n\nExpected output after running the above command (it takes less than 1 minute)\n\n```bash \n$ pytest tests/test.py::test_basic\n============================= test session starts ==============================\nplatform linux -- Python 3.14.9, pytest-9.2.0, pluggy-1.7.0\nrootdir: /home/ubuntu/RCAEval\ncollected 1 item\n\ntests/test.py .                                                          [100%]\n\n============================== 1 passed in 7.16s ===============================\n```\n\n## How-to-use\n\n### Data format\n\nThe telemetry data must be presented as `pandas.DataFrame`. We require the data to have a column named `time` that stores the timestep. A sample of valid data could be downloaded using the `download_data()` or `download_multi_source_data()` method that we will demonst"
+    },
+    "EvoTestOps/AnoMod": {
+      "repo": "EvoTestOps/AnoMod",
+      "status_code": 200,
+      "default_branch": "main",
+      "head_sha": "fdece0e54d9a0a0d286ed16f9fe52b493be88277",
+      "license": "MIT",
+      "pushed_at": "2026-08-19T12:20:16Z",
+      "size_kb": 147,
+      "root_items": [
+        {
+          "name": "LICENSE",
+          "type": "file",
+          "size": 1067
+        },
+        {
+          "name": "README.md",
+          "type": "file",
+          "size": 1077
+        },
+        {
+          "name": "SN_collection-scripts",
+          "type": "dir",
+          "size": 0
+        },
+        {
+          "name": "TT_collection-scripts",
+          "type": "dir",
+          "size": 0
+        }
+      ],
+      "readme_excerpt": "# AnoMod-A-Dataset-for-Anomaly-Detection-and-Root-Cause-Analysis-in-Microservice-Systems\nCollected dataset from socialnetwork and trainticket.\n\nData has been relocated to [Zenodo](https://zenodo.org/records/18342898) only.\n\nFor more details see the paper [pdf](https://dl.acm.org/doi/pdf/10.1145/3793302.3793324).\n\nPing, K., Mazhar, H., Wang, Y., Song, Y., & Mäntylä, M. V. (2026). AnoMod: A Dataset for Anomaly Detection and Root Cause Analysis in Microservice System. In Proceedings of the 23rd International Conference on Mining Software Repositories (MSR '26), pp. 677–681. \n\n```\n@inproceedings{ping2026anomod,\n  author    = {Ping, K. and Mazhar, H. and Wang, Y. and Song, Y. and M{\\\"a}ntyl{\\\"a}, M. V.},\n  title     = {AnoMod: A Dataset for Anomaly Detection and Root Cause Analysis in Microservice System},\n  booktitle = {Proceedings of the 23rd International Conference on Mining Software Repositories},\n  pages     = {677--681},\n  year      = {2026},\n  doi       = {10.1145/3793302.3793324},\n  url       = {https://dl.acm.org/doi/pdf/10.1145/3793302.3793324}\n}\n```\n"
+    },
+    "AlshammariA/FailureLogClassifiers": {
+      "repo": "AlshammariA/FailureLogClassifiers",
+      "status_code": 200,
+      "default_branch": "main",
+      "head_sha": "af0d4e2857922a5a3bb83b06fbb38d487d9fdaf8",
+      "license": "BSD-3-Clause",
+      "pushed_at": "2024-01-20T03:23:39Z",
+      "size_kb": 61,
+      "root_items": [
+        {
+          "name": "LICENSE",
+          "type": "file",
+          "size": 1509
+        },
+        {
+          "name": "README.md",
+          "type": "file",
+          "size": 1023
+        },
+        {
+          "name": "de-duplication-approaches",
+          "type": "dir",
+          "size": 0
+        },
+        {
+          "name": "processing-dataset",
+          "type": "dir",
+          "size": 0
+        }
+      ],
+      "readme_excerpt": "# Failure Logs Classifiers\nThis is the artifact of our paper title **230,439 Test Failures Later: An Empirical Evaluation of Flaky Failure Classifiers**. The preprint will be available soon. \nAuthors: Abdulrahman Alshammari, Paul Ammann, Michael Hilton, Jonathan Bell\n\n\n# How to replicate our experiment? \n\n## Step 1) Preprocess the Dataset\n\nIn this step, we demonstrate how to process the dataset (Flaky and True Failures logs) and prepare the logs to be used as an input for the de-duplication approaches as discussed in our paper. For comprehensive guidelines on this step, please refer [Here](https://github.com/AlshammariA/FailureLogClassifiers/tree/main/processing-dataset).\n\n## Step 2) De-duplication Approaches\n\nIn this step, we show how do we apply/implmenet the three approaches we discuss in our paper: **1)text-baed matching**, **2)Failure Log Classifier**, and **1)TF-IDF**. Please refer [Here](https://github.com/AlshammariA/FailureLogClassifiers/tree/main/de-duplication-approaches) for complete guidelines. "
+    },
+    "rjust/defects4j": {
+      "repo": "rjust/defects4j",
+      "status_code": 200,
+      "default_branch": "master",
+      "head_sha": "8c16da8230843cdc918eaf4ddb449637f02b83c6",
+      "license": "MIT",
+      "pushed_at": "2026-04-07T08:58:28Z",
+      "size_kb": 150221,
+      "root_items": [
+        {
+          "name": ".github",
+          "type": "dir",
+          "size": 0
+        },
+        {
+          "name": ".gitignore",
+          "type": "file",
+          "size": 235
+        },
+        {
+          "name": "Dockerfile",
+          "type": "file",
+          "size": 1393
+        },
+        {
+          "name": "README.md",
+          "type": "file",
+          "size": 21737
+        },
+        {
+          "name": "cpanfile",
+          "type": "file",
+          "size": 278
+        },
+        {
+          "name": "developer",
+          "type": "dir",
+          "size": 0
+        },
+        {
+          "name": "docker-compose.yml",
+          "type": "file",
+          "size": 349
+        },
+        {
+          "name": "framework",
+          "type": "dir",
+          "size": 0
+        },
+        {
+          "name": "init.sh",
+          "type": "file",
+          "size": 10402
+        },
+        {
+          "name": "license.txt",
+          "type": "file",
+          "size": 1307
+        },
+        {
+          "name": "project_repos",
+          "type": "dir",
+          "size": 0
+        }
+      ],
+      "readme_excerpt": "Defects4J -- version 3.0.1 [![.github/workflows/ci.yml](https://github.com/rjust/defects4j/actions/workflows/ci.yml/badge.svg)](https://github.com/rjust/defects4j/actions/workflows/ci.yml)\n================\nDefects4J is a collection of reproducible bugs and a supporting infrastructure\nwith the goal of advancing software engineering research.\n\nContents of Defects4J\n================\n\nThe projects\n---------------\n\n[comment]: # (Do not edit; generated by framework/util/create_bugs_table.pl .)\n\nDefects4J contains 854 bugs (plus 10 deprecated bugs) from the following open-source projects:\n\n| Identifier      | Project name               | Number of active bugs | Active bug ids      | Deprecated bug ids (\\*) |\n|-----------------|----------------------------|----------------------:|---------------------|-------------------------| \n| Chart           | jfreechart                 |           26          | 1-26                | None                    |\n| Cli             | commons-cli                |           39          | 1-5,7-40            | 6                       |\n| Closure         | closure-compiler           |          174          | 1-62,64-92,94-176   | 63,93                   |\n| Codec           | commons-codec              |           18          | 1-18                | None                    |\n| Collections     | commons-collections        |           28          | 1-28                | None                    |\n| Compress        | commons-compress           |           47          | 1-47                | None                    |\n| Csv             | commons-csv                |           16          | 1-16                | None                    |\n| Gson            | gson                       |           18          | 1-18                | None                    |\n| JacksonCore     | jackson-core               |           26          | 1-26                | None                    |\n| JacksonDatabind | jackson-databind           |          110          | 1-64,66-88,90-112   | 65,89                   |\n| JacksonXml      | jackson-dataformat-xml     |            6          | 1-6                 | None                    |\n| Jsoup           | jsoup                      |           93          | 1-93                | None                    |\n| JxPath          | commons-jxpath             |           22          | 1-22                | None                    |\n| Lang            | commons-lang               |           61          | 1,3-17,19-24,26-47,49-65 | 2,18,25,48              |\n| Math            | commons-math               |          106          | 1-106               | None                    |\n| Mockito         | mockito                    |           38          | 1-38                | None                    |\n| Time            | joda-time                  |           26          | 1-20,22-27          | 21                      |\n\n\\* Due to behavioral changes introduced in newer Java versions, some bugs are no longer\nreproducible. Hence, Defects4J distinguishes between active and deprecated bugs:\n\n- Active bugs can be accessed through `active-bugs.csv`.\n\n- Deprecated bugs are removed from `active-bugs.csv`, but their metadata is\n  retained in the project directory.\n\n- Deprecated bugs can be accessed through `deprecated-bugs.csv`, which also\n  details when and why a bug was deprecated.\n\nWe do not re-enumerate active bugs because publications using Defects4J artifacts\nusually refer to bugs by their specific bug id.\n\nThe bugs\n---------------\nEach bug has the following properties:\n\n- Issue filed in the corresponding issue tracker, and issue tracker identifier\n  mentioned in the fixing commit message.\n- Fixed in a single commit.\n- Minimized: the Defects4J maintainers manually pruned out\n  irrelevant changes in the commit (e.g., refactorings or feature additions).\n- Fixed by modifying the source code (as opposed to configuration files,\n  documentation, or test files).\n- A triggering test exists that failed before the fi"
+    },
+    "soarsmu/BugsInPy": {
+      "repo": "soarsmu/BugsInPy",
+      "status_code": 200,
+      "default_branch": "master",
+      "head_sha": "11c5f1eea954a42132cfd06bf257766a7963e0fd",
+      "license": null,
+      "pushed_at": "2026-02-10T21:54:22Z",
+      "size_kb": 1254,
+      "root_items": [
+        {
+          "name": ".gitignore",
+          "type": "file",
+          "size": 37
+        },
+        {
+          "name": "Dockerfile",
+          "type": "file",
+          "size": 618
+        },
+        {
+          "name": "README.md",
+          "type": "file",
+          "size": 2195
+        },
+        {
+          "name": "framework",
+          "type": "dir",
+          "size": 0
+        },
+        {
+          "name": "projects",
+          "type": "dir",
+          "size": 0
+        },
+        {
+          "name": "update_readme.sh",
+          "type": "file",
+          "size": 7203
+        }
+      ],
+      "readme_excerpt": "# BugsInPy\nBugsInPy: A Database of Existing Bugs in Python Programs to Enable Controlled Testing and Debugging Studies.\nThe objective of this work is to support reproducible research on real-world Python projects. \n\n# Steps to set up BugsInPy\n1. Clone BugsInPy:\n    - `git clone https://github.com/soarsmu/BugsInPy`\n2. Add BugsInPy executables path:\n    - `export PATH=$PATH:<bugsinpy_path>/framework/bin`\n\n# Use Docker\nClone the repository, build the Docker image, and start a container:\n\n```shell\ndocker build -t bugsinpy .\ndocker run -dt \\\n    -v ./framework:/home/bugsinpy/framework \\\n    -v ./projects:/home/bugsinpy/projects \\\n    -v ./workspace:/home/workspace\n    --name {your_container_name} bugsinpy\ndocker exec -it {your_container_name} bash\n```\nReplace `{your_container_name}` with your preferred container name.\nWhen working inside the container, if you checkout source code to `/home/workspace/`, it will be accessible on your host machine at `./workspace` due to the mounted volume. For example:\n\n```shell\nbugsinpy-checkout -p youtube-dl -v 0 -i 2 -w /home/workspace\n```\n\nThis command checks out the specified bug to `/home/workspace` in the container, which corresponds to `./workspace` on your host.\n\n# BugsInPy Command\nCommand | Description\n--- | ---\ninfo | Get the information of a specific project or a specific bug\ncheckout\t| Checkout buggy or fixed version project from dataset\ncompile\t| Compile sources from project that have been checkout\ntest\t| Run test case that relevant with bug, single-test case from input user, or all test cases from project\ncoverage |\tRun code coverage analysis from test case that relevant with bug, single-test case from input user, or all test cases\nmutation |\tRun mutation analysis from input user or test case that relevant with bug\nfuzz | Run a test input generation from specific bug\n\n# Example BugsInPy Command\n- Help usage from checkout command:\n    - `bugsinpy-checkout --help`\n- Checkout a buggy source code version (youtube-dl, bug 2, buggy version):\n    - `bugsinpy-checkout -p youtube-dl -v 0 -i 2 -w /temp/projects`\n- Compile sources and tests, and run tests from current directory:\n    - `bugsinpy-compile`\n    - `bugsinpy-test`\n\n"
+    }
+  },
+  "crossref": {
+    "10.1145/3660805": {
+      "doi": "10.1145/3660805",
+      "status_code": 200,
+      "title": "BARO: Robust Root Cause Analysis for Microservices via Multivariate Bayesian Online Change Point Detection",
+      "container_title": "Proceedings of the ACM on Software Engineering",
+      "published": [
+        [
+          2024,
+          7,
+          12
+        ]
+      ],
+      "authors": [
+        "Luan Pham",
+        "Huong Ha",
+        "Hongyu Zhang"
+      ],
+      "abstract": "<jats:p>\n                    Detecting failures and identifying their root causes promptly and accurately is crucial for ensuring the availability of microservice systems. A typical failure troubleshooting pipeline for microservices consists of two phases: anomaly detection and root cause analysis. While various existing works on root cause analysis require accurate anomaly detection, there is no guarantee of accurate estimation with anomaly detection techniques. Inaccurate anomaly detection results can significantly affect the root cause localization results. To address this challenge, we propose\n                    <jats:italic toggle=\"yes\">BARO</jats:italic>\n                    , an end-to-end approach that integrates anomaly detection and root cause analysis for effectively troubleshooting failures in microservice systems. BARO leverages the Multivariate Bayesian Online Change Point Detection technique to model the dependency within multivariate time-series metrics data, enabling it to detect anomalies more accurately. BARO also incorporates a novel nonparametric statistical hypothesis testing technique for robustly identifying root causes, which is less sensitive to the accura"
+    },
+    "10.1145/3691620.3695485": {
+      "doi": "10.1145/3691620.3695485",
+      "status_code": 200,
+      "title": "MRCA: Metric-level Root Cause Analysis for Microservices via Multi-Modal Data",
+      "container_title": "Proceedings of the 39th IEEE/ACM International Conference on Automated Software Engineering",
+      "published": [
+        [
+          2024,
+          10,
+          27
+        ]
+      ],
+      "authors": [
+        "Yidan Wang",
+        "Zhouruixing Zhu",
+        "Qiuai Fu",
+        "Yuchi Ma",
+        "Pinjia He"
+      ],
+      "abstract": ""
+    },
+    "10.1016/j.jss.2024.112145": {
+      "doi": "10.1016/j.jss.2024.112145",
+      "status_code": 200,
+      "title": "MicroIRC: Instance-level Root Cause Localization for Microservice Systems",
+      "container_title": "Journal of Systems and Software",
+      "published": [
+        [
+          2024,
+          10
+        ]
+      ],
+      "authors": [
+        "Yuhan Zhu",
+        "Jian Wang",
+        "Bing Li",
+        "Yuqi Zhao",
+        "Zekun Zhang",
+        "Yiming Xiong",
+        "Shiping Chen"
+      ],
+      "abstract": ""
+    },
+    "10.1016/j.infsof.2025.107938": {
+      "doi": "10.1016/j.infsof.2025.107938",
+      "status_code": 200,
+      "title": "MHP-RCA: Multivariate Hawkes Process-based Root Cause Analysis in microservice systems",
+      "container_title": "Information and Software Technology",
+      "published": [
+        [
+          2026,
+          1
+        ]
+      ],
+      "authors": [
+        "Zekun Zhang",
+        "Jian Wang",
+        "Bing Li",
+        "Yu Liu",
+        "Hongyue Wu",
+        "Patrick C.K. Hung"
+      ],
+      "abstract": ""
+    },
+    "10.1109/MSR66628.2025.00022": {
+      "doi": "10.1109/MSR66628.2025.00022",
+      "status_code": 200,
+      "title": "Revisiting Defects4J for Fault Localization in Diverse Development Scenarios",
+      "container_title": "2025 IEEE/ACM 22nd International Conference on Mining Software Repositories (MSR)",
+      "published": [
+        [
+          2025,
+          4,
+          28
+        ]
+      ],
+      "authors": [
+        "Md Nakhla Rafi",
+        "An Ran Chen",
+        "Tse-Hsun Peter Chen",
+        "Shaohua Wang"
+      ],
+      "abstract": ""
+    },
+    "10.1007/s10664-024-10475-3": {
+      "doi": "10.1007/s10664-024-10475-3",
+      "status_code": 200,
+      "title": "An empirical study of fault localization in Python programs",
+      "container_title": "Empirical Software Engineering",
+      "published": [
+        [
+          2024,
+          6,
+          13
+        ]
+      ],
+      "authors": [
+        "Mohammad Rezaalipour",
+        "Carlo A. Furia"
+      ],
+      "abstract": "<jats:title>Abstract</jats:title>\n                  <jats:p>\n                    Despite its massive popularity as a programming language, especially in novel domains like data science programs, there is comparatively little research about fault localization that targets Python. Even though it is plausible that several findings about programming languages like C/C++ and Java—the most common choices for fault localization research—carry over to other languages, whether the dynamic nature of Python and how the language is used in practice affect the capabilities of classic fault localization approaches remain open questions to investigate. This paper is the first multi-family large-scale empirical study of fault localization on real-world Python programs and faults. Using Zou et al.’s recent large-scale empirical study of fault localization in Java (Zou et al. 2021) as the basis of our study, we investigated the effectiveness (i.e., localization accuracy), efficiency (i.e., runtime performance), and other features (e.g., different entity granularities) of seven well-known fault-localization techniques in four families (spectrum-based, mutation-based, predicate switching, and stack-tr"
+    },
+    "10.1145/3808110": {
+      "doi": "10.1145/3808110",
+      "status_code": 200,
+      "title": "Denoising Fault Localization with Test Line Proximity",
+      "container_title": "Proceedings of the ACM on Software Engineering",
+      "published": [
+        [
+          2026,
+          6,
+          30
+        ]
+      ],
+      "authors": [
+        "Marius Smytzek",
+        "Andreas Zeller"
+      ],
+      "abstract": "<jats:p>When a program fails, statistical fault localization (SFL) provides important debugging hints by identifying the locations whose execution most correlates with failures.  \nHowever, such correlations can be weakened if a test contains both _passing_ and _failing_ assertions, creating ambiguous and misleading associations.  \nLikewise, if multiple lines correlate with the same strength, SFL provides little guidance to disambiguate between them.</jats:p>\n                  <jats:p>This paper proposes a novel proximity-based weighting scheme for SFL that assigns different _weights_ to locations in the test subject based on temporal proximity to a failure.  \nThe more recently a subject line is executed before the test fails, the higher its weight.  \nWe operationalize a known heuristic into a lightweight statistical form compatible with existing SFL formulas.  \nOur approach applies to _any test_, from simple single-line tests (where it preserves SFL behavior), to single-assertion tests with multiple lines (where it benefits from temporal proximity), to complex multi-assertion tests (where it provides the most benefit by distinguishing failing from passing assertions).  \nOnce comput"
+    },
+    "10.3390/app13020819": {
+      "doi": "10.3390/app13020819",
+      "status_code": 200,
+      "title": "The MADAG Strategy for Fault Location Techniques",
+      "container_title": "Applied Sciences",
+      "published": [
+        [
+          2023,
+          1,
+          6
+        ]
+      ],
+      "authors": [
+        "Shih-DA Wu",
+        "Jung-Hua Lo"
+      ],
+      "abstract": "<jats:p>Spectrum-based fault localization (SBFL), which utilizes spectrum information of test cases to calculate the suspiciousness of each statement in a program, can reduce developers’ effort. However, applying redundant test cases from a test suite to fault localization incurs a heavy burden, especially in a restricted resource environment, and it is expensive and infeasible to inspect the results of each test input. Prioritizing/selecting appropriate test cases is important to enable the practical application of the SBFL technique. In addition, we must ensure that applying the selected tests to SBFL can achieve approximately the effectiveness of fault localization with whole tests. This paper presents a test case prioritization/selection strategy, namely the Minimal Aggregate of the Diversity of All Groups (MADAG). The MADAG strategy prioritizes/selects test cases using information on the diversity of the execution trace of each test case. We implemented and applied the MADAG strategy to 233 faulty versions of the Siemens and UNIX programs from the Software-artifact Infrastructure Repository. The experiments show that (1) the MADAG strategy uses only 8.99 and 14.27 test cases, "
+    }
+  },
+  "urls": {
+    "emse_publish": {
+      "url": "https://link.springer.com/journal/10664/how-to-publish-with-us",
+      "final_url": "https://link.springer.com/journal/10664/how-to-publish-with-us",
+      "status_code": 200,
+      "snippet": "<!DOCTYPE html> <html lang=\"en\" class=\"no-js\"> <head> <meta charset=\"UTF-8\"> <meta http-equiv=\"X-UA-Compatible\" content=\"IE=edge\"> <meta name=\"applicable-device\" content=\"pc,mobile\"> <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\"> <meta name=\"360-site-verification\" content=\"1268d79b5e96aecf3ff2a7dac04ad990\" /> <title>How to publish with us | Empirical Software Engineering | Springer Nature Link</title> <meta name=\"format-detection\" content=\"telephone=no\"> <link rel=\"apple-touch-icon\" sizes=\"180x180\" href=/oscar-static/img/favicons/darwin/apple-touch-icon-6ef0829b9c.png> <link rel=\"icon\" type=\"image/png\" sizes=\"192x192\" href=/oscar-static/img/favicons/darwin/android-chrome-192x192.png> <link rel=\"icon\" type=\"image/png\" sizes=\"32x32\" href=/oscar-static/img/favicons/darwi"
+    },
+    "jss_guide": {
+      "url": "https://www.sciencedirect.com/journal/journal-of-systems-and-software/publish/guide-for-authors",
+      "final_url": "https://www.sciencedirect.com/journal/journal-of-systems-and-software/publish/guide-for-authors",
+      "status_code": 403,
+      "snippet": ""
+    },
+    "ist_guide": {
+      "url": "https://www.sciencedirect.com/journal/information-and-software-technology/publish/guide-for-authors",
+      "final_url": "https://www.sciencedirect.com/journal/information-and-software-technology/publish/guide-for-authors",
+      "status_code": 403,
+      "snippet": ""
+    },
+    "tse_cfp": {
+      "url": "https://www.computer.org/digital-library/journals/ts/cfp-ieee-transactions-on-software-engineering",
+      "final_url": "https://www.computer.org/digital-library/journals/ts/cfp-ieee-transactions-on-software-engineering",
+      "status_code": 200,
+      "snippet": "<!DOCTYPE html><html lang=\"en\" class=\"__variable_b78102\"><head><meta charSet=\"utf-8\"/><meta name=\"viewport\" content=\"width=device-width, initial-scale=1\"/><link rel=\"stylesheet\" href=\"/_next/static/css/fa33f9d71dd62364.css\" data-precedence=\"next\"/><link rel=\"stylesheet\" href=\"/_next/static/css/b6a0a1ea12da0b33.css\" data-precedence=\"next\"/><link rel=\"stylesheet\" href=\"/_next/static/css/aeb6851951a04b30.css\" data-precedence=\"next\"/><link rel=\"preload\" as=\"script\" fetchPriority=\"low\" href=\"/_next/static/chunks/webpack-935bac3e3ddc13e2.js\"/><script src=\"/_next/static/chunks/fd9d1056-8fd81d9b64ad8af9.js\" async=\"\"></script><script src=\"/_next/static/chunks/7023-b31d9e1d0e9b0bba.js\" async=\"\"></script><script src=\"/_next/static/chunks/main-app-70fb7231193511ce.js\" async=\"\"></script><script src=\"/_"
+    },
+    "acm_oa_2026": {
+      "url": "https://ht.acm.org/ht2026/open-calls/submission-instructions/open-access-publishing-at-acm/",
+      "final_url": "https://ht.acm.org/ht2026/open-calls/submission-instructions/open-access-publishing-at-acm/",
+      "status_code": 200,
+      "snippet": "<!DOCTYPE html> <html lang=\"en-GB\"> <head> <meta charset=\"UTF-8\" /> <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\" /> <meta name='robots' content='max-image-preview:large' /> <title>ACM Open &amp; Publishing Costs &#8211; ACM Hypertext 2026</title> <link rel=\"alternate\" type=\"application/rss+xml\" title=\"ACM Hypertext 2026 &raquo; Feed\" href=\"https://ht.acm.org/ht2026/feed/\" /> <link rel=\"alternate\" type=\"application/rss+xml\" title=\"ACM Hypertext 2026 &raquo; Comments Feed\" href=\"https://ht.acm.org/ht2026/comments/feed/\" /> <link rel=\"alternate\" title=\"oEmbed (JSON)\" type=\"application/json+oembed\" href=\"https://ht.acm.org/ht2026/wp-json/oembed/1.0/embed?url=https%3A%2F%2Fht.acm.org%2Fht2026%2Fopen-calls%2Fsubmission-instructions%2Fopen-access-publishing-at-acm%2F\" /> <l"
+    },
+    "fse2026_site": {
+      "url": "https://operationspai.github.io/revisiting-rca-evaluation/",
+      "final_url": "https://operationspai.github.io/revisiting-rca-evaluation/",
+      "status_code": 200,
+      "snippet": "<!DOCTYPE html> <html> <head> <meta charset=\"utf-8\"> <meta name=\"description\" content=\"Deformable Neural Radiance Fields creates free-viewpoint portraits (nerfies) from casually captured videos.\"> <meta name=\"keywords\" content=\"Nerfies, D-NeRF, NeRF\"> <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\"> <title>Rethinking the Evaluation of Microservice RCA with a Fault Propagation-Aware Benchmark</title> <script> window.dataLayer = window.dataLayer || []; function gtag() { dataLayer.push(arguments); } gtag('js', new Date()); gtag('config', 'G-PYVRSFMDRL'); </script> <link href=\"https://fonts.googleapis.com/css?family=Google+Sans|Noto+Sans|Castoro\" rel=\"stylesheet\"> <link rel=\"stylesheet\" href=\"./static/css/bulma.min.css\"> <link rel=\"stylesheet\" href=\"./static/css/bulma-carou"
+    },
+    "fl_data_bitbucket": {
+      "url": "https://bitbucket.org/rjust/fault-localization-data",
+      "final_url": "https://bitbucket.org/rjust/fault-localization-data",
+      "status_code": 200,
+      "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <title>Bitbucket</title> <meta id=\"bb-bootstrap\" data-current-user=\"{&quot;isAuthenticated&quot;: false, &quot;isKbdShortcutsEnabled&quot;: true, &quot;isSshEnabled&quot;: false}\" data-target-workspace-uuid=\"21aca5a1-c601-4cc1-857d-d2ce5c384968\" /> <meta name=\"frontbucket-version\" content=\"37af0378418024c8021d06d9f9440ffe3c6a3246\"> <meta name=\"frontbucket-environment\" content=\"bifrost_production\"> <meta http-equiv=\"X-UA-Compatible\" content=\"IE=edge\"> <meta charset=\"utf-8\"> <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\"> <meta name=\"bb-env\" content=\"production\" /> <meta id=\"bb-canon-url\" name=\"bb-canon-url\" content=\"https://bitbucket.org\"> <meta name=\"bb-api-canon-url\" content=\"https://api.bitbucket.org\"> <meta name=\"bitbucket-com"
+    },
+    "hf_rcaeval": {
+      "url": "https://huggingface.co/api/datasets/phamquiluan/RCAEval",
+      "final_url": "https://huggingface.co/api/datasets/phamquiluan/RCAEval",
+      "status_code": 200,
+      "snippet": "{\"_id\":\"6a6ec7f87effe10da8d8ced7\",\"id\":\"phamquiluan/RCAEval\",\"author\":\"phamquiluan\",\"sha\":\"8b6c06a7a15bcecdbf70b611a13b789c5925dc17\",\"lastModified\":\"2026-11-21T11:21:39.000Z\",\"private\":false,\"gated\":false,\"disabled\":false,\"tags\":[\"language:en\",\"license:mit\",\"size_categories:n<1K\",\"format:parquet\",\"modality:tabular\",\"modality:text\",\"library:datasets\",\"library:pandas\",\"library:polars\",\"library:mlcroissant\",\"arxiv:2412.17015\",\"region:us\",\"arxiv:2412.17015\",\"root-cause-analysis\",\"microservices\",\"observability\",\"aiops\",\"telemetry\",\"anomaly-detection\"],\"description\":\"\\n\\t\\n\\t\\t\\n\\t\\n\\t\\n\\t\\tRCAEval: A Benchmark for Root Cause Analysis of Microservice Systems\\n\\t\\n\\nThis repository hosts the datasets of RCAEval, an open-source benchmark for root\\ncause analysis (RCA) in microservice systems. It c"
+    }
+  }
+}

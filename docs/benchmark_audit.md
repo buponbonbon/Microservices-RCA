@@ -1,34 +1,65 @@
 # Benchmark & Data Audit
 
-**Last updated:** 2026-11-28  
-**Status:** Initialized from research decision plan — empirical verification in progress (Step 2 & Step 3).
+**Last audited:** 2026-11-28  
+**Verification snapshots:** [public_metadata_snapshot.json](../artifacts/manifests/public_metadata_snapshot.json) · [extra_audit_details.json](../artifacts/manifests/extra_audit_details.json)  
+**Local Disk Constraint:** `D:\` has **28.79 GB** free (`C:\` has 158.03 GB free); GPU is NVIDIA RTX 3050 Laptop (6 GB VRAM). Raw datasets must stay in `data/raw/` (gitignored).
 
 ---
 
 ## 1. Primary RCA Benchmarks (Plans A / B / C)
 
-| Benchmark | Primary Sources | Expected Scope | Audit Status | Key Items to Verify |
-|---|---|---|---|---|
-| **RCAEval** | [GitHub](https://github.com/phamquiluan/RCAEval) · [Zenodo 14590730](https://zenodo.org/records/14590730) · [HuggingFace](https://huggingface.co/datasets/phamquiluan/RCAEval) · [arXiv:2412.17015](https://arxiv.org/abs/2412.17015) | Reported: 735 failure cases across Online Boutique, Sock Shop, Train Ticket; 11 fault types | `[PENDING]` | Exact repo commit/tag, dataset license, file sizes & checksums, suite modality breakdown, `event_time` vs `arrival_time` availability, `fault_injection_time` metadata schema, candidate service list completeness, runnable baselines |
-| **AnoMod** | [GitHub](https://github.com/EvoTestOps/AnoMod) · [arXiv:2601.22881](https://arxiv.org/abs/2601.22881) | Reported: multi-source logs/metrics/traces | `[PENDING]` | Schema compatibility, exact case count, oracle label granularity, license, download size |
-| **Fault Propagation-Aware Benchmark (FSE 2026)** | [Project Page](https://operationspai.github.io/revisiting-rca-evaluation/) · [arXiv:2510.04711](https://arxiv.org/abs/2510.04711) · [Zenodo 19494726](https://zenodo.org/records/19494726) · [Zenodo 17105974](https://zenodo.org/records/17105974) | Reported: 1,430 verified cases from 9,152 injections, 25 fault types / 6 categories, hierarchical labels | `[PENDING]` | Which Zenodo record holds actual data, total archive size, license, service-level vs code-level label mapping, timestamps |
+### 1.1 RCAEval (`phamquiluan/RCAEval`) — PRIMARY
+- **Pinned References (2026-11-28):**
+  - GitHub: `phamquiluan/RCAEval` @ `3c3e25f3f50a511beb777117b63ead4acb8fdf5a` (License: **MIT**)
+  - Zenodo: `10.5281/zenodo.14590730` (License: **CC-BY-4.0**, 9 archives, total **4,922.64 MB**)
+  - HuggingFace: `phamquiluan/RCAEval` @ `8b6c06a7a15bcecdbf70b611a13b789c5925dc17` (License: **MIT**, **735** case folders + `cases.parquet`)
+- **Verified Suite Breakdown & Sizes (Zenodo `14590730`):**
+  - **RE1 (Metric-only, 375 cases: 125 OB + 125 SS + 125 TT; 3 resource + 2 network faults):**
+    - `RE1-OB.zip`: **30.97 MB** (`md5:47cce26ed24140e8974e68f9db2a5e9c`)
+    - `RE1-SS.zip`: **79.09 MB** (`md5:d2b15cbd3bb3cf6ec5f3cc65f7fac225`)
+    - `RE1-TT.zip`: **279.66 MB** (`md5:48a26925ce47fd4bcfbedbae4f31475b`)
+  - **RE2 (Multi-source: metrics + logs + traces, 270 cases: 90 OB + 90 SS + 90 TT):**
+    - `RE2-SS.zip`: **245.63 MB** (`md5:bd747a8fc7c5be00c613e13fbf9dd74b`)
+    - `RE2-OB.zip`: **1,191.03 MB** (`md5:b9e23f8842c404b396ffd2becff15de4`)
+    - `RE2-TT.zip`: **2,801.35 MB** (`md5:a7fbcd1ada406067dcc50771ae398408`)
+  - **RE3 (Multi-source + code-level faults, 90 cases: 30 OB + 30 SS + 30 TT):**
+    - `RE3-OB.zip`: **190.84 MB** (`md5:96947589084348f9d12cba370313458e`)
+    - `RE3-SS.zip`: **101.49 MB** (`md5:467964eddb2a4fef4d6486c4679e749b`)
+    - `RE3-TT.zip`: **241.72 MB** (`md5:ae1eb5906fb4d13a16a6a5e58faaf30b`)
+- **Critical Audit Findings from Source Inspection:**
+  1. **Directory names leak ground truth:** `RCAEval/README.md` explicitly warns *"the raw case directories are named after their root cause"* (e.g., `re1ob_adservice_cpu_1`). Feature extractors MUST NEVER read directory/file names.
+  2. **Existing time/delay flags in `RCAEval/main.py`:** `main.py` already has `--length` (window length) and `--tdelta` (fixed detection delay around anomaly timestamp). Our protocol must differentiate **causal event-time prefix replay** and **detector-triggered anchors + sequential stopping** from simple symmetric `--length` / `--tdelta` sweeps.
+  3. **Subset plan for Step 3:** Download **`RE1-OB.zip` (31 MB)** and **`RE1-SS.zip` (79 MB)** (and `RE2-SS.zip` 246 MB for multi-source verification) first to verify exact column schemas (`time`, `inject_time`, log/trace timestamps, `arrival_time` presence/absence, sampling intervals) before committing larger storage.
+
+### 1.2 AnoMod (`EvoTestOps/AnoMod`, arXiv:2601.22881, MSR 2026) — EXTERNAL VALIDATION CANDIDATE
+- **Pinned References:** GitHub `EvoTestOps/AnoMod` @ `fdece0e54d9a0a0d286ed16f9fe52b493be88277` (MIT); Dataset relocated to Zenodo `10.5281/zenodo.18342898` (`AnoMod.zip`, **192.56 MB**, MD5 `30c5835190c3550c5efc34d6be4f9238`, **CC-BY-4.0**).
+- **Assessment:** Very lightweight (193 MB), 5 modalities (logs, metrics, traces, API responses, code coverage) across SocialNetwork & TrainTicket. Deferred to post-pilot external validation after RCAEval schema/gate passes.
+
+### 1.3 Fault Propagation-Aware Benchmark (FSE 2026, arXiv:2510.04711) — STRESS TEST CANDIDATE
+- **Pinned References:**
+  - Lightweight reviewer/smoke artifact: Zenodo `19494726` (`FSE_26_RCA_dataset_study_clean.tar.gz`, **2.30 MB**, Apache-2.0)
+  - Full dataset archive: Zenodo `17105974` (`rcabench-absolute_anomaly.tar.gz`, **12,824.03 MB / 12.5 GB compressed**, CC-BY-4.0, plus `rcabench-fse-26.zip` 1.4 MB and `rcabench-platform-feat-fse26.zip` 0.56 MB).
+- **Assessment:** Full dataset is too large (12.5 GB compressed) for immediate W1–W2 pilot on `D:` (28.8 GB free). Inspect lightweight `19494726` / metadata first if stress testing is needed after Week 4.
+
+---
 
 ## 2. Contingency Benchmarks (Plans D & E — 20% W1–W2 Audit)
 
-| Benchmark | Plan | Primary Sources | Audit Status | Key Items to Verify |
-|---|---|---|---|---|
-| **Alshammari et al. Flaky Failure Logs** | Plan D | [Zenodo 10531160](https://doi.org/10.5281/zenodo.10531160) · [GitHub](https://github.com/AlshammariA/FailureLogClassifiers) | `[PENDING]` | True-failure generation (PIT mutation vs real regressions), duplicate/near-duplicate clusters, project/test split feasibility, overlap with [Zenodo 23645351](https://zenodo.org/records/23645351) |
-| **IDoFT** | Plan D | [GitHub](https://github.com/TestingResearchIllinois/idoft) | `[PENDING]` | Whether usable true-failure log pairs exist |
-| **Defects4J + Existing FL Data** | Plan E | [Defects4J](https://github.com/rjust/defects4j) · [fault-localization-data](https://bitbucket.org/rjust/fault-localization-data) | `[PENDING]` | Direct downloadability of precomputed coverage matrices, bug count, method/class ground-truth mapping, test timestamps (pre-fix vs post-fix), license |
-| **BugsInPy** | Plan E | [GitHub](https://github.com/soarsmu/BugsInPy) · [arXiv:2401.15481](https://arxiv.org/abs/2401.15481) | `[PENDING]` | Precomputed spectra availability vs execution cost |
+### 2.1 Plan D — Flaky Failure Logs (`AlshammariA/FailureLogClassifiers`, Zenodo `10531160`)
+- **Pinned References:** GitHub `af0d4e2857922a5a3bb83b06fbb38d487d9fdaf8` (BSD-3-Clause); Zenodo `10531160` (24 `.tgz` files, **1,564.45 MB**, CC-BY-4.0).
+- **Audit Findings:**
+  - `processing-dataset/README.md` confirms flaky logs originate from `FlakeFlagger` while **all "True Failures" are PIT mutation runs (`<mutant>` XML blocks)**, not natural production regressions.
+  - **Novelty alert verified:** Zenodo `23645351` (*"Wang, F. (2026). Replication materials for Failure-log ranking and selective dismissal across projects"*) returned `HTTP 410` (deleted `2026-11-15`), proving that cross-project selective dismissal on this dataset has already been studied in 2026.
+  - **Contingency Risk:** **HIGH** (prior-art overlap + PIT-mutation-only oracle). Plan E appears stronger than Plan D as the independent fallback.
 
-## 3. Data Contract Compliance Checklist
+### 2.2 Plan E — Software Fault Localization (`rjust/defects4j` + `fault-localization-data`)
+- **Pinned References:** `rjust/defects4j` @ `8c16da8230843cdc918eaf4ddb449637f02b83c6` (MIT, 854 active bugs + 10 deprecated across 17 Java projects); `bitbucket.org/rjust/fault-localization-data` (`HTTP 200`).
+- **Audit Findings:** `fault-localization-data` provides `buggy-lines/` ground-truth mappings and links precomputed GZoltar coverage matrices (`matrix`, `spectra`, `tests`) hosted at `fault-localization.cs.washington.edu`, avoiding expensive Java re-execution on Windows. Step 3 light audit will verify live reachability of precomputed GZoltar spectra for 1–2 small projects (e.g., `Lang` or `Chart`).
 
-Before any benchmark enters experiments, all items below must pass and be recorded in `artifacts/manifests/`:
-- [ ] Dataset version / git commit / DOI pinned
-- [ ] Local SHA-256 checksum verified
-- [ ] License checked and compatible with research/artifact release
-- [ ] Incident independence verified (`case_id`, `system_id`, `fault_family`)
-- [ ] Timestamp semantics verified (`event_time`, `arrival_time` presence/absence, `fault_injection_time`, timezone/units)
-- [ ] Ground truth granularity isolated (service-level vs code-level never mixed)
-- [ ] Failed/corrupted cases logged explicitly (never silently dropped)
+---
+
+## 3. Next Empirical Data Audit (Step 3)
+
+1. Download `RE1-OB.zip` (31 MB), `RE1-SS.zip` (79 MB), and `RE2-SS.zip` (246 MB) into `data/raw/rcaeval/`, verify MD5 checksums against Zenodo `14590730`.
+2. Inspect raw columns, sampling cadence, `inject_time` metadata (`inject_time.txt`), presence/absence of `arrival_time` vs `event_time`, log/trace schemas in `RE2-SS`, missingness/NaNs, and service naming conventions.
+3. Verify `fault-localization.cs.washington.edu` accessibility (light 20% Plan E fallback check).

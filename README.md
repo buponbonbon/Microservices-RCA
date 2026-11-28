@@ -58,7 +58,7 @@ Microservices-RCA/
 ## Current Milestone Status
 
 - [x] **Step 1:** Initialize repository structure, documentation templates, and data hygiene rules.
-- [ ] **Step 2 (W1):** Literature & novelty matrix, journal SJR/APC verification, and benchmark audit.
+- [x] **Step 2 (W1):** Literature & novelty matrix (20 works), journal SJR/APC verification, and benchmark metadata audit.
 - [ ] **Step 3 (W1–W2):** Download & verify RCAEval sample subset + light audit of Plan D/E artifacts.
 - [ ] **Step 4 (W2–W3):** Implement data adapters, causal replay gate, CPU-friendly baselines, and policies.
 - [ ] **Step 5 (W3):** Run automated leakage, split, and metric tests.

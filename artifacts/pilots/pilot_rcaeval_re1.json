@@ -1,0 +1,196 @@
+{
+  "cohort": {
+    "total_cases": 250,
+    "train_cases": 120,
+    "val_cases": 60,
+    "test_cases": 70,
+    "missed_causal_alerts": 3,
+    "early_false_alarm_alerts": 156,
+    "post_inject_detection_delay_sec": {
+      "count": 91,
+      "median": 14.0,
+      "p95": 48.0
+    },
+    "systems": [
+      "online_boutique",
+      "sock_shop"
+    ]
+  },
+  "horizon_grid_sec": [
+    10.0,
+    30.0,
+    60.0,
+    120.0,
+    300.0
+  ],
+  "baselines": {
+    "nsigma": {
+      "plan_b_horizon_curves": {
+        "10.0": {
+          "causal_ac1": 0.2714285714285714,
+          "causal_ac3": 0.5,
+          "causal_mrr": 0.4483416700013339,
+          "oracle_anchor_ac1": 0.4857142857142857,
+          "plan_c_anchor_bias_ac1": {
+            "mean_diff": 0.21428571428571427,
+            "ci_low": 0.05714285714285714,
+            "ci_high": 0.34285714285714286
+          }
+        },
+        "30.0": {
+          "causal_ac1": 0.2714285714285714,
+          "causal_ac3": 0.4714285714285714,
+          "causal_mrr": 0.44563193342605106,
+          "oracle_anchor_ac1": 0.7142857142857143,
+          "plan_c_anchor_bias_ac1": {
+            "mean_diff": 0.44285714285714284,
+            "ci_low": 0.3142857142857143,
+            "ci_high": 0.5789285714285711
+          }
+        },
+        "60.0": {
+          "causal_ac1": 0.38571428571428573,
+          "causal_ac3": 0.5857142857142857,
+          "causal_mrr": 0.5371554834054835,
+          "oracle_anchor_ac1": 0.6857142857142857,
+          "plan_c_anchor_bias_ac1": {
+            "mean_diff": 0.3,
+            "ci_low": 0.16392857142857156,
+            "ci_high": 0.42857142857142855
+          }
+        },
+        "120.0": {
+          "causal_ac1": 0.38571428571428573,
+          "causal_ac3": 0.5714285714285714,
+          "causal_mrr": 0.529663887699602,
+          "oracle_anchor_ac1": 0.7142857142857143,
+          "plan_c_anchor_bias_ac1": {
+            "mean_diff": 0.32857142857142857,
+            "ci_low": 0.2,
+            "ci_high": 0.44285714285714284
+          }
+        },
+        "300.0": {
+          "causal_ac1": 0.4142857142857143,
+          "causal_ac3": 0.7,
+          "causal_mrr": 0.5856062191776478,
+          "oracle_anchor_ac1": 0.6285714285714286,
+          "plan_c_anchor_bias_ac1": {
+            "mean_diff": 0.21428571428571427,
+            "ci_low": 0.08571428571428572,
+            "ci_high": 0.34285714285714286
+          }
+        }
+      },
+      "plan_a_vs_fixed_tmax": {
+        "fixed_tmax_ac1": 0.4142857142857143,
+        "seq_ac1": 0.44285714285714284,
+        "seq_abstain_rate": 0.2714285714285714,
+        "seq_coverage": 0.7285714285714285,
+        "paired_ac1_diff_seq_minus_fixed": {
+          "mean_diff": 0.02857142857142857,
+          "ci_low": -0.04285714285714286,
+          "ci_high": 0.08571428571428572
+        },
+        "paired_latency_diff_seq_minus_fixed": {
+          "mean_diff": -120.85714285714286,
+          "ci_low": -149.36785714285713,
+          "ci_high": -93.40714285714287
+        },
+        "seq_latency_stats": {
+          "p50": 120.0,
+          "p95": 300.0,
+          "mean": 179.14285714285714
+        },
+        "seq_brier_top3": 0.22940533438807387
+      }
+    },
+    "robust_mad": {
+      "plan_b_horizon_curves": {
+        "10.0": {
+          "causal_ac1": 0.2857142857142857,
+          "causal_ac3": 0.4857142857142857,
+          "causal_mrr": 0.44481244215266774,
+          "oracle_anchor_ac1": 0.34285714285714286,
+          "plan_c_anchor_bias_ac1": {
+            "mean_diff": 0.05714285714285714,
+            "ci_low": -0.08571428571428572,
+            "ci_high": 0.20749999999999968
+          }
+        },
+        "30.0": {
+          "causal_ac1": 0.22857142857142856,
+          "causal_ac3": 0.5,
+          "causal_mrr": 0.42603899337921897,
+          "oracle_anchor_ac1": 0.6142857142857143,
+          "plan_c_anchor_bias_ac1": {
+            "mean_diff": 0.38571428571428573,
+            "ci_low": 0.24964285714285728,
+            "ci_high": 0.5074999999999996
+          }
+        },
+        "60.0": {
+          "causal_ac1": 0.2714285714285714,
+          "causal_ac3": 0.5571428571428572,
+          "causal_mrr": 0.4694184783470499,
+          "oracle_anchor_ac1": 0.6,
+          "plan_c_anchor_bias_ac1": {
+            "mean_diff": 0.32857142857142857,
+            "ci_low": 0.21428571428571427,
+            "ci_high": 0.44285714285714284
+          }
+        },
+        "120.0": {
+          "causal_ac1": 0.2714285714285714,
+          "causal_ac3": 0.5571428571428572,
+          "causal_mrr": 0.46673949066806214,
+          "oracle_anchor_ac1": 0.5714285714285714,
+          "plan_c_anchor_bias_ac1": {
+            "mean_diff": 0.3,
+            "ci_low": 0.18571428571428572,
+            "ci_high": 0.4142857142857143
+          }
+        },
+        "300.0": {
+          "causal_ac1": 0.3142857142857143,
+          "causal_ac3": 0.6571428571428571,
+          "causal_mrr": 0.5252154195011338,
+          "oracle_anchor_ac1": 0.5142857142857142,
+          "plan_c_anchor_bias_ac1": {
+            "mean_diff": 0.2,
+            "ci_low": 0.09250000000000015,
+            "ci_high": 0.3142857142857143
+          }
+        }
+      },
+      "plan_a_vs_fixed_tmax": {
+        "fixed_tmax_ac1": 0.3142857142857143,
+        "seq_ac1": 0.35714285714285715,
+        "seq_abstain_rate": 0.2,
+        "seq_coverage": 0.8,
+        "paired_ac1_diff_seq_minus_fixed": {
+          "mean_diff": 0.04285714285714286,
+          "ci_low": 0.0,
+          "ci_high": 0.1
+        },
+        "paired_latency_diff_seq_minus_fixed": {
+          "mean_diff": -142.71428571428572,
+          "ci_low": -175.08214285714286,
+          "ci_high": -112.69285714285716
+        },
+        "seq_latency_stats": {
+          "p50": 120.0,
+          "p95": 300.0,
+          "mean": 157.28571428571428
+        },
+        "seq_brier_top3": 0.21332978577498285
+      }
+    }
+  },
+  "failed_cases_count": 0,
+  "failed_cases_sample": [],
+  "resource_usage": {
+    "wall_clock_sec": 287.159,
+    "rss_mb": 717.96
+  }
+}

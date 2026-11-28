@@ -1,0 +1,6 @@
+horizon_sec,action,calibrated_confidence,top_service,margin,records_processed,reason
+10.0,WAIT,0.2,cartservice,54.2605,861,"Waiting at 10.0s (q=0.200, stable=1)"
+30.0,WAIT,0.2,cartservice,48.3089,881,"Waiting at 30.0s (q=0.200, stable=2)"
+60.0,WAIT,0.2,cartservice,47.8092,911,"Waiting at 60.0s (q=0.200, stable=3)"
+120.0,WAIT,0.2,cartservice,39.5254,971,"Waiting at 120.0s (q=0.200, stable=4)"
+300.0,ABSTAIN,0.2,cartservice,30.0481,1151,Abstained at T_max=300.0s (q=0.200<0.60 or unstable)

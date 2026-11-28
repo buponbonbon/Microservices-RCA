@@ -1,1 +1,1 @@
-\"\"\"Fixed-window, threshold, and sequential STOP/WAIT/ABSTAIN policies.\"\"\"
+"""Fixed-window, threshold, and sequential STOP/WAIT/ABSTAIN policies."""

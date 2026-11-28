@@ -1,1 +1,1 @@
-\"\"\"Dataset adapters, schema validators, and incident-level splitters.\"\"\"
+"""Dataset adapters, schema validators, and incident-level splitters."""

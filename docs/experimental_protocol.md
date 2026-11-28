@@ -53,3 +53,10 @@ Paired comparison isolating single protocol assumptions while holding incident c
 - **Reliability:** Risk–coverage curves, selective error rate, Brier score / ECE on held-out incidents.
 - **Resource cost:** Telemetry records/bytes processed, wall-clock seconds, peak RAM/CPU utilization.
 - **Inference:** Paired effect sizes and 95% bootstrap confidence intervals resampled at the `case_id` level (clustered by system/cohort where appropriate), with multiple-comparison control and pre-registered margins after pilot variance estimation.
+
+## 5. Pre-Registered Pilot Variance & Equivalence Margins (RE1 Pilot, n_test = 70)
+
+Based on the `RE1-OB + RE1-SS` pilot (`artifacts/pilots/pilot_rcaeval_re1.json`, `train=120 / val=60 / test=70`), before evaluating `RE2`/`RE3` or cross-system LOSO:
+- **Non-inferiority margin for Plan A `Accuracy@1` (`seq - fixed_Tmax`):** $\Delta_{\text{NI}} = -0.05$ (5 percentage points). In the RE1 pilot, `nsigma` achieved `+0.029` (95% CI `[-0.043, +0.086]`) and `robust_mad` achieved `+0.043` (95% CI `[0.000, +0.100]`), both satisfying non-inferiority.
+- **Minimum meaningful latency reduction for Plan A:** $\ge 60\text{s}$ mean reduction vs. $T_{\max} = 300\text{s}$ (pilot observed `-120.9s` and `-142.7s`).
+- **Minimum meaningful anchor-bias threshold for Plan C:** $|\Delta_{\text{anchor}}| \ge 0.10$ AC@1 with 95% CI excluding 0 (pilot observed `+0.443` at `30s` and `+0.214` at `300s` for `nsigma`).

@@ -1,1 +1,1 @@
-\"\"\"Microservices-RCA empirical research framework.\"\"\"
+"""Microservices-RCA empirical research framework."""

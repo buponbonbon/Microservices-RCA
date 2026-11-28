@@ -60,6 +60,10 @@
 
 ## 3. Next Empirical Data Audit (Step 3)
 
-1. Download `RE1-OB.zip` (31 MB), `RE1-SS.zip` (79 MB), and `RE2-SS.zip` (246 MB) into `data/raw/rcaeval/`, verify MD5 checksums against Zenodo `14590730`.
-2. Inspect raw columns, sampling cadence, `inject_time` metadata (`inject_time.txt`), presence/absence of `arrival_time` vs `event_time`, log/trace schemas in `RE2-SS`, missingness/NaNs, and service naming conventions.
-3. Verify `fault-localization.cs.washington.edu` accessibility (light 20% Plan E fallback check).
+1. Downloaded `RE1-OB.zip` (30.97 MB, MD5 `47cce26ed24140e8974e68f9db2a5e9c` ✓) and `RE1-SS.zip` (79.09 MB, MD5 `d2b15cbd3bb3cf6ec5f3cc65f7fac225` ✓) into `data/raw/rcaeval/` (`250` cases total, `0` failed).
+2. **Observed raw schema & quirks:**
+   - Directory layout is 3-level: `{suite}/{service}_{fault}/{run_id}/data.csv` + `inject_time.txt`.
+   - `RE1-OB` includes a duplicate timestamp column `time.1` alongside `time`, plus `PassthroughCluster_*` and `main_*`; `time.1` is explicitly stripped by `src/data/rcaeval_adapter.py`.
+   - `RE1-SS` includes cumulative counter columns (`*-total`, e.g., `node-disk-written-bytes-total`) which cause 100% early false alarms under naive expanding baselines; `detect_causal_alert_onset` handles this via rolling change-point detection excluding cumulative `-total` counters.
+   - Neither `RE1-OB` nor `RE1-SS` contains `arrival_time`; replay claims are strictly bounded to *event-time causal replay* (`has_arrival_time=False`).
+3. **Plan E light audit:** `http://fault-localization.cs.washington.edu/` (`HTTP 200`) and `bitbucket.org/rjust/fault-localization-data` (`HTTP 200`) confirmed reachable as backup; `RE2-SS.zip` (245.63 MB) queued for next multi-modality step.

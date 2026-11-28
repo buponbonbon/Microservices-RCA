@@ -1,1 +1,1 @@
-\"\"\"Paired metrics, calibration diagnostics, latency, and incident bootstrap CIs.\"\"\"
+"""Paired metrics, calibration diagnostics, latency, and incident bootstrap CIs."""

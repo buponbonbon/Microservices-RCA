@@ -39,7 +39,7 @@
 |---|---|---|---|---|
 | Setup | 2026-11-28 | `DONE` | [README.md](../README.md), [experimental_protocol.md](experimental_protocol.md) | Repository scaffolding & anti-leakage rules created |
 | W1 (Part A: Lit & Venue) | 2026-11-28 | `PASS (Provisional)` | [literature_matrix.csv](literature_matrix.csv), [journal_verification.md](journal_verification.md) | 20 works audited; EMSE verified APC=0 (`HTTP 200`); candidate gap narrowed to causal prefix replay + sequential STOP/WAIT/ABSTAIN calibration (differentiated from BARO/RCAEval/CROC/EASE-RCA/Too Many Cooks) |
-| W1 (Part B: Data Sample) | — | `IN PROGRESS` | [benchmark_audit.md](benchmark_audit.md) | Next: download `RE1-OB`/`RE1-SS`/`RE2-SS`, verify MD5, audit timestamps & labels |
-| W2 | — | `OPEN` | — | Pending baseline execution & Plan E spectra reachability check |
-| W3–4 | — | `OPEN` | — | Pending automated tests & pilot runs A/B/C |
-| W5–6 | — | `OPEN` | — | Pending hard Go/No-Go decision memo |
+| W1 (Part B: Data Sample) | 2026-11-28 | `PASS` | [rcaeval_sample_download.json](../artifacts/manifests/rcaeval_sample_download.json), [benchmark_audit.md](benchmark_audit.md) | `RE1-OB` (30.97 MB, 125 cases) & `RE1-SS` (79.09 MB, 125 cases) MD5-verified; schema audited (`time` + service metrics, `inject_time.txt` isolated, `time.1` stripped) |
+| W2 | 2026-11-28 | `PASS` | [pilot_rcaeval_re1.json](../artifacts/pilots/pilot_rcaeval_re1.json), [extra_audit_details.json](../artifacts/manifests/extra_audit_details.json) | `nsigma` & `robust_mad` reproduced end-to-end (`250` cases, `0` failed, CPU `287.2s`, `718 MB` RAM); Plan E (`bitbucket.org/rjust/fault-localization-data` + `fault-localization.cs.washington.edu` `HTTP 200`) confirmed reachable as backup |
+| W3–4 | 2026-11-28 | `PASS` | [test_no_leakage.py](../tests/test_no_leakage.py), [pilot_rcaeval_re1.json](../artifacts/pilots/pilot_rcaeval_re1.json), [online_boutique_5763527ffb4f_trace.json](../artifacts/traces/online_boutique_5763527ffb4f_trace.json) | `7/7` anti-leakage & policy tests pass; Plan A seq policy cuts latency by `-120.9s` (`nsigma`) / `-142.7s` (`robust_mad`) while maintaining AC@1 (`+0.029` / `+0.043`); Plan C detects `+0.386..+0.443` oracle-anchor bias at `30s` |
+| W5–6 | — | `OPEN` | — | Next: expand to `RE2-SS` multi-modality, run LOSO + cost sensitivity, issue final Go/No-Go memo |

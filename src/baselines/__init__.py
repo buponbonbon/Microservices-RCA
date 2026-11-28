@@ -1,1 +1,1 @@
-\"\"\"Uniform RCA ranking contracts and reproducible baseline wrappers.\"\"\"
+"""Uniform RCA ranking contracts and reproducible baseline wrappers."""

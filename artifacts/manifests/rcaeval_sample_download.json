@@ -1,0 +1,18 @@
+{
+  "zenodo_record": "14590730",
+  "files": {
+    "RE1-OB.zip": {
+      "size_bytes": 30966778,
+      "md5": "47cce26ed24140e8974e68f9db2a5e9c",
+      "md5_verified": true,
+      "extract_dir": "data\\raw\\rcaeval\\RE1-OB"
+    },
+    "RE1-SS.zip": {
+      "size_bytes": 79089075,
+      "md5": "d2b15cbd3bb3cf6ec5f3cc65f7fac225",
+      "md5_verified": true,
+      "extract_dir": "data\\raw\\rcaeval\\RE1-SS"
+    }
+  },
+  "plan_e_fl_data_http": 200
+}

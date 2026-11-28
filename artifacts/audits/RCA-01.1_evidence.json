@@ -1,0 +1,112 @@
+{
+  "audit_id": "RCA-01.1",
+  "date": "2026-11-28",
+  "baseline_commit": "827ebdebdb938ddf19fff8fa42c33354cd1589a2",
+  "head_commit": "827ebdebdb938ddf19fff8fa42c33354cd1589a2",
+  "working_tree_clean": true,
+  "overall_validity": "INVALID",
+  "findings": [
+    {
+      "id": "F-01",
+      "title": "ABSTAIN outcomes credited with T_max rankings in seq_ac1",
+      "severity": "critical",
+      "status": "confirmed",
+      "locations": [
+        "src/policies/decision_policy.py:196-207",
+        "scripts/run_pilot.py:151"
+      ],
+      "evidence": {
+        "n_test": 70,
+        "nsigma": {
+          "fixed_tmax_ac1": 0.4142857142857143,
+          "reported_seq_ac1": 0.44285714285714284,
+          "seq_abstain_rate": 0.2714285714285714,
+          "seq_coverage": 0.7285714285714285,
+          "unconditional_seq_ac1_bounds_if_abstain_zero": [0.17142857142857143, 0.44285714285714284]
+        },
+        "robust_mad": {
+          "fixed_tmax_ac1": 0.3142857142857143,
+          "reported_seq_ac1": 0.35714285714285715,
+          "seq_abstain_rate": 0.2,
+          "seq_coverage": 0.8,
+          "unconditional_seq_ac1_bounds_if_abstain_zero": [0.15714285714285714, 0.35714285714285715]
+        }
+      }
+    },
+    {
+      "id": "F-02",
+      "title": "Calibration targets Top-3 while policy and evaluation target Top-1",
+      "severity": "high",
+      "status": "confirmed",
+      "locations": [
+        "scripts/run_pilot.py:106",
+        "scripts/run_pilot.py:155",
+        "scripts/run_pilot.py:167",
+        "src/policies/decision_policy.py:123",
+        "src/policies/decision_policy.py:142-150"
+      ]
+    },
+    {
+      "id": "F-03",
+      "title": "Sequential and fixed-window policies compared under unequal coverage",
+      "severity": "high",
+      "status": "confirmed",
+      "locations": [
+        "src/policies/decision_policy.py:85-115",
+        "src/policies/decision_policy.py:118-207",
+        "scripts/run_pilot.py:140-166"
+      ]
+    },
+    {
+      "id": "F-04",
+      "title": "Selective accuracy, selective risk, coverage, and unconditional success not distinguished",
+      "severity": "high",
+      "status": "confirmed",
+      "locations": [
+        "src/evaluation/metrics.py:1-66",
+        "scripts/run_pilot.py:157-169"
+      ]
+    },
+    {
+      "id": "F-05",
+      "title": "Non-inferiority conclusions unjustified due to inflated seq_ac1 and pilot-derived margin",
+      "severity": "critical",
+      "status": "confirmed",
+      "locations": [
+        "docs/experimental_protocol.md:57-60",
+        "docs/go_no_go.md:44",
+        "artifacts/pilots/pilot_rcaeval_re1.json:85-94",
+        "artifacts/pilots/pilot_rcaeval_re1.json:166-175"
+      ]
+    },
+    {
+      "id": "F-06",
+      "title": "Latency and resource-cost calculations omit compute_time_sec and repeated processing",
+      "severity": "medium",
+      "status": "confirmed",
+      "locations": [
+        "scripts/run_pilot.py:152-153",
+        "src/policies/decision_policy.py:141",
+        "src/policies/decision_policy.py:170",
+        "src/policies/decision_policy.py:204"
+      ]
+    },
+    {
+      "id": "F-07",
+      "title": "Empty rankings, tied scores, and zero-evidence confidence handling defects",
+      "severity": "medium",
+      "status": "confirmed",
+      "locations": [
+        "src/baselines/ranking.py:39-55",
+        "src/policies/decision_policy.py:78-82",
+        "src/policies/decision_policy.py:144-150",
+        "src/policies/decision_policy.py:196"
+      ]
+    }
+  ],
+  "tests_executed": {
+    "pytest": "not_installed_in_active_env",
+    "unittest_discover": "failed_missing_numpy_pandas",
+    "isolated_reproduction": "passed_stdlib_verification"
+  }
+}

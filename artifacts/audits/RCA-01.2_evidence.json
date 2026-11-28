@@ -1,0 +1,193 @@
+{
+  "audit_id": "RCA-01.2",
+  "baseline_commit": "291d20e398791f122e9bf079fcbf753ca80b5fee",
+  "phase1_dataset_oracle": {
+    "checksums": {
+      "RE1-OB.zip": {
+        "exists": true,
+        "expected_md5": "47cce26ed24140e8974e68f9db2a5e9c",
+        "actual_md5": "47cce26ed24140e8974e68f9db2a5e9c",
+        "md5_match": true,
+        "expected_size_bytes": 30966778,
+        "actual_size_bytes": 30966778,
+        "size_match": true
+      },
+      "RE1-SS.zip": {
+        "exists": true,
+        "expected_md5": "d2b15cbd3bb3cf6ec5f3cc65f7fac225",
+        "actual_md5": "d2b15cbd3bb3cf6ec5f3cc65f7fac225",
+        "md5_match": true,
+        "expected_size_bytes": 79089075,
+        "actual_size_bytes": 79089075,
+        "size_match": true
+      }
+    },
+    "suite_counts": {
+      "RE1-OB": {
+        "loaded": 125,
+        "failed": 0
+      },
+      "RE1-SS": {
+        "loaded": 125,
+        "failed": 0
+      }
+    },
+    "total_loaded": 250,
+    "total_failed": 0,
+    "unique_case_ids": 250,
+    "non_monotonic_telemetry": 5,
+    "duplicate_timestamps_cases": 5,
+    "total_nan_cells": 212486,
+    "median_sampling_interval_sec": NaN,
+    "pre_inject_sec": {
+      "min": 360.0,
+      "median": 360.0,
+      "max": 2100.0
+    },
+    "post_inject_sec": {
+      "min": NaN,
+      "median": NaN,
+      "max": NaN
+    },
+    "inject_outside_telemetry": 5,
+    "root_not_in_candidates": [],
+    "fault_families": {
+      "cpu": 50,
+      "delay": 50,
+      "disk": 50,
+      "loss": 50,
+      "mem": 50
+    },
+    "system_counts": {
+      "online_boutique": 125,
+      "sock_shop": 125
+    },
+    "distinct_scenarios": 50,
+    "runs_per_scenario_counts": {
+      "5": 50
+    },
+    "split_counts": {
+      "train": 120,
+      "val": 60,
+      "test": 70
+    },
+    "scenario_overlap_train_test": 36,
+    "scenario_overlap_val_test": 28
+  },
+  "phase2_alert_detector": {
+    "total_cases": 250,
+    "early_false_alarms": 156,
+    "post_inject_alerts": 91,
+    "missed_alerts": 3,
+    "early_delay_sec": {
+      "min": -1979.0,
+      "p25": -1705.0,
+      "median": -218.0,
+      "p75": -146.0,
+      "max": -3.0
+    },
+    "post_delay_sec": {
+      "min": 1.0,
+      "median": 14.0,
+      "p95": 48.0,
+      "max": 78.0
+    },
+    "complete_horizons_before_inject": {
+      "10": 153,
+      "30": 151,
+      "60": 143,
+      "120": 129,
+      "300": 47
+    },
+    "early_by_system": {
+      "online_boutique": 74,
+      "sock_shop": 82
+    },
+    "early_by_fault_family": {
+      "cpu": 44,
+      "delay": 22,
+      "disk": 26,
+      "mem": 40,
+      "loss": 24
+    },
+    "top_early_metric_types": [
+      [
+        "node-memory-active-bytes",
+        93
+      ],
+      [
+        "istio-latency-99",
+        56
+      ],
+      [
+        "latency",
+        55
+      ],
+      [
+        "cpu",
+        48
+      ],
+      [
+        "latency-90",
+        45
+      ],
+      [
+        "istio-latency-95",
+        12
+      ],
+      [
+        "istio-latency-90",
+        6
+      ],
+      [
+        "istio-bytes-95",
+        4
+      ],
+      [
+        "istio-bytes-99",
+        4
+      ],
+      [
+        "mem",
+        3
+      ]
+    ]
+  },
+  "phase3_leakage_checks": {
+    "real_re1_prefix_invariance_failures": 0,
+    "detector_accepts_ingestion_delay_param": false,
+    "detector_returns_event_time_not_available_time": true,
+    "nan_event_time_excluded_by_gate": true,
+    "nan_event_time_detector_returns": 1685201438.0
+  },
+  "rca_01_1_runtime_verification": {
+    "nsigma": {
+      "fixed_tmax_ac1": 0.4142857142857143,
+      "buggy_seq_ac1": 0.44285714285714284,
+      "unconditional_seq_ac1_abstain_zero": 0.34285714285714286,
+      "selective_seq_ac1_stop_only": 0.47058823529411764,
+      "abstained_cases_count": 19,
+      "abstained_cases_tmax_ac1": 0.3684210526315789,
+      "paired_uncond_diff_seq_minus_fixed": {
+        "mean_diff": -0.07142857142857142,
+        "ci_low": -0.17142857142857143,
+        "ci_high": 0.014285714285714285
+      },
+      "seq_brier_top1_using_top3_calibrator": 0.35381034221298663
+    },
+    "robust_mad": {
+      "fixed_tmax_ac1": 0.3142857142857143,
+      "buggy_seq_ac1": 0.35714285714285715,
+      "unconditional_seq_ac1_abstain_zero": 0.2857142857142857,
+      "selective_seq_ac1_stop_only": 0.35714285714285715,
+      "abstained_cases_count": 14,
+      "abstained_cases_tmax_ac1": 0.35714285714285715,
+      "paired_uncond_diff_seq_minus_fixed": {
+        "mean_diff": -0.02857142857142857,
+        "ci_low": -0.11428571428571428,
+        "ci_high": 0.05035714285714253
+      },
+      "seq_brier_top1_using_top3_calibrator": 0.33378342802169747
+    }
+  }
+}

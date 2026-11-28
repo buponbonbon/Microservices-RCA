@@ -1,0 +1,55 @@
+# Experimental Protocol (Shared Foundation for Plans A, B, and C)
+
+**Last updated:** 2026-11-28  
+**Status:** Draft protocol locked prior to final test evaluation; pilot calibration parameters will be frozen at Week 5–6.
+
+---
+
+## 1. Data Contract & Anti-Leakage Guarantees
+
+1. **Unit of independence:** Each failure incident (`case_id`) is one statistical unit. Windows or time prefixes sampled from the same incident are **never** treated as independent observations and **never** split across train, validation, and test sets.
+2. **Metadata isolation:** Each incident carries `case_id`, `system_id`, `fault_family`, `dataset_version`, and ground-truth `root_cause_service`. Code-level labels are never mixed into service-level metrics.
+3. **Timestamp separation:**
+   - `event_time`: timestamp recorded inside the telemetry event/metric/span/log.
+   - `arrival_time`: timestamp when the collector/pipeline receives the record (if absent in a dataset, claims are strictly bounded to *event-time causal replay* or explicitly parameterized *simulated ingestion delay*, never claiming production real-time ingestion).
+   - `decision_time`: simulated wall-clock evaluation point $t$ relative to the alert anchor $t_{\text{anchor}}$.
+   - `fault_injection_time`: oracle reference metadata ONLY. Never exposed to any feature extractor, detector, or RCA baseline under deployment-like protocols.
+4. **Forbidden feature sources:** `fault_injection_time`, file paths, scenario/directory names, ground-truth labels, records with `available_time > t`, and normalization statistics computed on validation/test incidents.
+
+## 2. Splits & Evaluation Regimes
+
+- **Primary incident split:** Stratified by `(system_id, fault_family)` at the `case_id` level (`train` / `validation` / `test`), with deterministic random seed logged in config.
+- **Cross-system generalization:** Leave-one-system-out (LOSO) evaluation reported whenever compatible across the benchmark's systems (e.g., Online Boutique, Sock Shop, Train Ticket in RCAEval).
+- **Hyperparameters & calibration:** All thresholds, confidence calibrators, and policy parameters are fitted strictly on `train` + `validation` before touching `test`.
+
+## 3. Formulations by Plan
+
+### Plan A — Time-Aware Sequential Decision Policy
+For incident $i$, candidate services $S_i$, ground-truth service $y_i$, and decision time $t \ge t_{\text{anchor}}$:
+- Causal evidence prefix: $E_i(t) = \{e : \text{available\_time}(e) \le t\}$.
+- Backend ranking: $r_i(t) = f(E_i(t))$.
+- Calibrated top-$k$ correctness confidence: $q_i(t) \in [0, 1]$ (calibrated on `validation`; raw anomaly scores are not treated as probabilities).
+- Sequential stopping rule: $\tau_i = \min \{t \in \mathcal{T} : q_i(t) \ge \theta \land \text{constraints}(E_i(t))\}$; otherwise `ABSTAIN` at $T_{\max}$.
+- Scenario cost sensitivity:
+  $$L_i = c_{\text{wrong}} \cdot \mathbb{I}[\text{stop} \land \text{incorrect}] + c_{\text{wait}} \cdot \text{elapsed\_time}_i + c_{\text{data}} \cdot \text{processed\_data}_i + c_{\text{abstain}} \cdot \mathbb{I}[\text{abstain}]$$
+  Reported across Pareto frontiers and explicit cost scenarios (never tuned on test).
+
+### Plan B — Limits of Early RCA
+- **B1 (Horizon curves):** Accuracy@$k$ / MRR vs. observation horizon $t \in \mathcal{T}$ on identical incident cohorts, anchors, and candidate sets.
+- **B2 (Modality value):** Paired delta when adding metrics/logs/traces on the exact same multi-modality-complete incident subset (eliminating sample composition confounding).
+- **B3 (Stratification & equivalence):** Subgroup breakdown by fault family, propagation depth, and system; if near-zero deltas appear, evaluate predefined equivalence/non-inferiority margins with 95% CIs (never treating $p > 0.05$ as equivalence).
+
+### Plan C — Temporal Evaluation Bias Audit
+Paired comparison isolating single protocol assumptions while holding incident cohort and RCA backend fixed:
+1. **Anchor:** Oracle `fault_injection_time` vs. causal detector `alert_onset`.
+2. **Horizon:** Full-incident hindsight vs. causal prefix $E_i(t)$.
+3. **Telemetry completeness:** Complete clean traces/metrics vs. predefined missingness / ingestion delay masks.
+4. **Generalization scope:** Same-system split vs. held-out system (LOSO).
+
+## 4. Metrics & Statistical Inference
+
+- **Localization:** `Accuracy@1`, `Accuracy@3`, `Accuracy@5`, `Avg@5`, `MRR` (multi-root set metrics if oracle has multiple roots).
+- **Decision latency:** Elapsed time from $t_{\text{anchor}}$, decomposed into observation waiting time, compute wall-clock time, and simulated ingestion delay; report `p50`, `p95`, and deadline coverage (never exclude abstentions to artificially lower latency).
+- **Reliability:** Risk–coverage curves, selective error rate, Brier score / ECE on held-out incidents.
+- **Resource cost:** Telemetry records/bytes processed, wall-clock seconds, peak RAM/CPU utilization.
+- **Inference:** Paired effect sizes and 95% bootstrap confidence intervals resampled at the `case_id` level (clustered by system/cohort where appropriate), with multiple-comparison control and pre-registered margins after pilot variance estimation.

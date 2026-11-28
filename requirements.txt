@@ -1,0 +1,15 @@
+# Core scientific & data processing dependencies
+numpy>=1.26
+pandas>=2.2
+scipy>=1.11
+scikit-learn>=1.4
+networkx>=3.2
+matplotlib>=3.8
+seaborn>=0.13
+psutil>=5.9
+tqdm>=4.66
+pyyaml>=6.0
+pyarrow>=15.0
+requests>=2.31
+huggingface_hub>=0.23
+pytest>=8.0

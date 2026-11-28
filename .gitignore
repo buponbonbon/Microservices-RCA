@@ -179,3 +179,34 @@ cython_debug/
 #  refer to https://docs.cursor.com/context/ignore-files
 .cursorignore
 .cursorindexingignore
+
+# Raw datasets & large binary artifacts (never commit raw telemetry data)
+data/raw/
+data/downloads/
+data/extracted/
+data/external/
+*.parquet
+*.feather
+*.arrow
+*.tar
+*.tar.gz
+*.tgz
+*.zip
+*.7z
+*.rar
+*.h5
+*.hdf5
+*.pkl
+*.pickle
+*.npy
+*.npz
+*.pt
+*.pth
+*.onnx
+
+# Large experiment caches / temporary runs
+artifacts/runs/
+artifacts/cache/
+artifacts/large/
+tmp/
+logs/

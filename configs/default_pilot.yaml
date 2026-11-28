@@ -1,0 +1,16 @@
+# Baseline and pilot configuration defaults
+seed: 42
+split:
+  train_ratio: 0.5
+  val_ratio: 0.25
+  test_ratio: 0.25
+  stratify_by:
+    - system_id
+    - fault_family
+replay:
+  horizon_seconds: [10, 30, 60, 120, 300]
+  simulated_ingestion_delay_seconds: 0.0
+evaluation:
+  top_k: [1, 3, 5]
+  bootstrap_resamples: 1000
+  confidence_level: 0.95

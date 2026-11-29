@@ -1,0 +1,248 @@
+{
+  "audit_id": "RCA-01.4",
+  "date": "2026-11-29",
+  "baseline_commit": "96962018faa673a1f7e2f17448363e0f94760939",
+  "audit_status": "CLOSED",
+  "scientific_gate": "HOLD",
+  "remediation_status": "OPEN",
+  "original_finding_ids": [
+    "F-01",
+    "F-02",
+    "F-03",
+    "F-04",
+    "F-05",
+    "F-06",
+    "F-07",
+    "D-01",
+    "D-02",
+    "A-01",
+    "A-02",
+    "L-01",
+    "R-01",
+    "R-02",
+    "R-03",
+    "R-04",
+    "R-05",
+    "R-06",
+    "R-07",
+    "R-08",
+    "R-09"
+  ],
+  "original_severity_counts": {
+    "critical": 3,
+    "high": 11,
+    "medium": 7
+  },
+  "primary_mapping_complete": true,
+  "claims": [
+    {
+      "claim": "Plan A unconditional Top-1 non-inferiority",
+      "status": "NOT_ESTABLISHED_SUPERSEDES_PILOT",
+      "evidence": "NSigma 24/70 vs 29/70, paired difference -0.0714 CI [-0.1714,+0.0143]; RobustMAD 20/70 vs 22/70, -0.0286 CI [-0.1143,+0.0504]. Both lower bounds below candidate -0.05; detector/calibration still uncorrected."
+    },
+    {
+      "claim": "Plan A latency/cost benefit",
+      "status": "OBSERVATION_HORIZON_ONLY",
+      "evidence": "Historical reductions 120.9/142.7s reflect observation horizon, not measured end-to-end latency/cost; trace 4775 cumulative row-visits vs 1151 last prefix."
+    },
+    {
+      "claim": "Plan A calibrated reliability",
+      "status": "NOT_ESTABLISHED",
+      "evidence": "Top-3 confidence target vs Top-1 decision; default CLI unfitted prior 0.2."
+    },
+    {
+      "claim": "Plan B temporal limit and Plan C oracle anchor bias",
+      "status": "CONFOUNDED_EXPLORATORY",
+      "evidence": "156/250 first alerts before injection; 151/250 30s windows strictly before injection, including 36/70 test. 9/70 and 12/70 pre-injection STOPs. Do not treat as proof prior work is biased."
+    },
+    {
+      "claim": "RE1 dataset readiness",
+      "status": "CONDITIONAL",
+      "evidence": "Checksums/counts 250 and candidate membership verified locally; 472 non-finite timestamp rows in 5 incidents; grouped split feasible but not evaluated."
+    },
+    {
+      "claim": "Causal leakage and generalization",
+      "status": "PARTIAL_ONLY",
+      "evidence": "7/7 tests and sampled invariance pass, but R-06 vacuous ranking test confirmed, 10 real truncation cases only OB, scenario overlap 36/50 train/test; not proof of direct leakage."
+    }
+  ],
+  "packages": [
+    {
+      "id": "RCA-02",
+      "title": "Decision semantics, metrics and comparators",
+      "primary": [
+        "F-01",
+        "F-03",
+        "F-04",
+        "F-06",
+        "F-07",
+        "R-04"
+      ],
+      "related": [
+        "F-05",
+        "F-02",
+        "R-07"
+      ],
+      "deps": [],
+      "priority": "P0",
+      "owner": "ChatGPT code/design; Antigravity local tests if needed",
+      "scope": "src/evaluation/metrics.py, src/policies/decision_policy.py, focused tests; runner integration only where necessary; coordinate shared policy API with RCA-03/06.",
+      "acceptance": [
+        "Separate internal ranking correctness from committed diagnostic success; ABSTAIN and NO_ALERT receive zero unconditional success, no committed ranking, and are excluded from selective denominator; preserve diagnostic rankings for audit. Report coverage, selective accuracy/risk (null at zero coverage), unconditional success, counts, and explicit no-alert/abstain outcomes.",
+        "Validate input lengths, finite confidence, horizon grid, parameters and no-evidence/tie handling; do not convert absent evidence to a confident STOP. Document deterministic tie treatment; fixed always-stop is a ranking comparator with an explicit no-evidence policy.",
+        "Implement or specify fixed-window, fixed selective and confidence-only early-stop comparators using identical backends, cohort, horizon and confidence target. Choose thresholds using development data only; report realized coverage, risk–coverage and paired unconditional contrasts; do not force matched test coverage by tuning on test labels.",
+        "Distinguish observation horizon, decision availability and compute/row-visit semantics; preserve historical offline results and label precomputed mode. Provide regression tests on mixed STOP/ABSTAIN/NO_ALERT, zero coverage, wrong STOP, ties, empty/invalid inputs and identical comparator semantics; final lazy instrumentation belongs to RCA-06."
+      ],
+      "status": "OPEN"
+    },
+    {
+      "id": "RCA-03",
+      "title": "Top-1 calibration and confidence lifecycle",
+      "primary": [
+        "F-02",
+        "R-02"
+      ],
+      "related": [
+        "F-03",
+        "F-07",
+        "R-07",
+        "R-01",
+        "R-03"
+      ],
+      "deps": [
+        "RCA-02"
+      ],
+      "priority": "P0",
+      "owner": "ChatGPT design/code; Antigravity local verification",
+      "scope": "ConfidenceCalibrator, serialization contract, CLI/pilot integration; no calibration on test.",
+      "acceptance": [
+        "Primary confidence is P(top-1 correct | available evidence); distinguish top-3 as secondary if retained; report Top-1 Brier, ECE with documented bins and coverage, risk–coverage; no misleading evaluation of ABSTAIN as committed predictions.",
+        "Separate fitting/calibration and threshold selection via disjoint development groups or documented cross-fitting. No test labels or target-system data in LOSO fitting unless a separate adaptation regime is declared. Single-class/small-data fallback must be explicit and non-misleading.",
+        "Persist safe versioned calibration parameters/target/backend/config/split provenance, validate compatibility; CLI refuses absent/incompatible model for calibrated mode or explicitly labels uncalibrated diagnostic mode; identical policy parameters with runner.",
+        "Synthetic fitted calibration, invalid labels, absent artifact, mismatch, degenerate data and round-trip tests; local real CLI verification after integration."
+      ],
+      "status": "OPEN"
+    },
+    {
+      "id": "RCA-05",
+      "title": "Dataset integrity, candidate mapping, grouped splits and meaningful leakage tests",
+      "primary": [
+        "D-01",
+        "D-02",
+        "R-06",
+        "R-07"
+      ],
+      "related": [
+        "R-03",
+        "R-05",
+        "R-08",
+        "L-01"
+      ],
+      "deps": [],
+      "priority": "P0",
+      "owner": "Antigravity local dataset checks; ChatGPT design/review",
+      "scope": "Dataset adapter, candidate mapping, split manifests, test fixtures; development data boundary before detector tuning.",
+      "acceptance": [
+        "Filter/quarantine non-finite event_time with per-case counts; verify finite order, coverage, labels, duplicates and extraction inventory. Reconcile 250 RE1 cases and the five affected incidents (472 rows), no silent exclusions. Define behavior for nonnumeric telemetry and incomplete prefixes.",
+        "Use schema-aware service mapping, including underscores, avoiding oracle leakage; assert positive root score and strict separation in both backends on synthetic positive controls, with future mutation/truncation and sensitivity to past anomalies. Verify real candidate membership; do not assume membership alone proves mapping correctness.",
+        "Include suite/version namespace in ID, preserve historical mapping, reject duplicate IDs, sort canonical IDs before seeded splitting; export full split IDs and all pairwise overlaps. Keep incident-disjoint regime for repeatability and scenario-grouped regime for unseen scenario generalization; verify group split coverage (candidate RE1 150/50/50), LOSO separate and no train/val/test overlap.",
+        "Test both systems with representative and synthetic edge cases; use grouped/cluster-aware statistical design where scenarios repeat. Previously audited RE1 is exploratory regardless of re-split; no confirmatory claims."
+      ],
+      "status": "OPEN"
+    },
+    {
+      "id": "RCA-04",
+      "title": "Causal detector quality, alert lifecycle and time semantics",
+      "primary": [
+        "A-01",
+        "A-02",
+        "L-01"
+      ],
+      "related": [
+        "R-07",
+        "R-08",
+        "F-06"
+      ],
+      "deps": [
+        "RCA-05"
+      ],
+      "priority": "P0",
+      "owner": "Antigravity local experiments; ChatGPT review",
+      "scope": "Detector and gate, pilot/CLI alert contract, bounded development-only ablation; no RE2/RE3 acquisition.",
+      "acceptance": [
+        "Reproduce original detector baseline with explicit split and denominators. Use train/validation only for ablation of persistence, thresholds, robust scale, metric filtering, reset/rearm or candidate alert policy. Verify metric types from metadata where possible; do not infer counter/gauge solely from monotonicity.",
+        "Report pre-injection first-alert fraction as injection-relative proxy, not production false-positive rate; report alert opportunities/exposure, missed detection, timely detection, conditional delay distribution and per-system/family outcomes, with no arbitrary favorable cohort filtering. Justify and freeze a joint operating criterion from development requirements before untouched evaluation; no fixed 10% target asserted as validated.",
+        "No oracle-based alert selection or artificial fallback at indices 30/120. NO_ALERT must be explicit, with coverage and observation deadline; distinguish first alert, pre-injection alert and causal rearm semantics. Report strictly-before and exactly-at injection separately and pre-injection STOP in offline evaluation.",
+        "Causal prefix invariance on truncation and future changes, across OB/SS and synthetic boundary cases; detector and gate consistent with event/available time under fixed simulated delay (no double-count), non-finite/empty/constant streams, and confirmation step. No real arrival-time claim.",
+        "If no defensible detector operating point exists, report FAIL/HOLD and revisit estimand/Plan A/B/C; do not tune test set or invent positive evidence."
+      ],
+      "status": "OPEN"
+    },
+    {
+      "id": "RCA-06",
+      "title": "Reproducible runner, CLI, manifest, resources and regression gate",
+      "primary": [
+        "R-01",
+        "R-03",
+        "R-05",
+        "R-08",
+        "R-09"
+      ],
+      "related": [
+        "R-02",
+        "R-04",
+        "F-06",
+        "R-07"
+      ],
+      "deps": [
+        "RCA-02",
+        "RCA-03",
+        "RCA-04",
+        "RCA-05"
+      ],
+      "priority": "P0",
+      "owner": "ChatGPT code/docs; Antigravity local end-to-end smoke",
+      "scope": "Config loader, runner/CLI, manifests and measurement, environment record; allow minimal validated config/run scaffolding early to support RCA-04 development.",
+      "acceptance": [
+        "One validated effective config controls suites, seed, split regime, horizons, detector, policy, calibration, metrics and bootstrap; YAML/CLI overrides tested; hash and serialize effective config. Distinguish requested ratios from realized counts and bootstrap unit from resample count.",
+        "Versioned manifests include Git commit/dirty state, Python/platform/dependency versions or lock, dataset source/hash/extraction inventory, cohort/failure ledger, split IDs, calibration metadata, all per-incident outcomes, seed and config hash. Reject missing required suites unless explicit subset mode; no historical overwrite, strict JSON null for unavailable values.",
+        "Measure actual peak RSS with method/sampling interval, observation waiting, detector/slicing/ranking/policy computation, unique vs cumulative row visits and bytes with clear definitions; lazy online mode must not rank later horizons after STOP, or label offline simulation separately. No double-counted delay. Same cohort for all compared policies.",
+        "CLI error handling, missing artifact, invalid index/threshold, provenance and output paths; script and manifest smoke tests. Reproducibility of non-timing metrics and IDs across identical runs; artifact script strict JSON/denominators; preserve historical artifacts and document older NaN.",
+        "Regression matrix covering all F/D/A/L/R findings; independent local pytest and smoke with actual commands/outputs. All P0 implementation tests pass or gate stays HOLD. No requirement to fabricate positive research signal."
+      ],
+      "status": "OPEN"
+    }
+  ],
+  "governance": {
+    "id": "F-05",
+    "status": "OPEN_SCIENTIFIC_INFERENCE",
+    "current_action": "supersede historical claims and gates",
+    "future": "RCA-07/RCA-13 author-approved prospective protocol and untouched evidence"
+  },
+  "gate": {
+    "W1": "PROVISIONAL_REVIEW_REQUIRED",
+    "W2": "EXECUTED_REPRODUCIBILITY_REVIEW_REQUIRED",
+    "W3_4": "HOLD_SUPERSEDES_PASS",
+    "W5_6": "HOLD"
+  },
+  "runtime": {
+    "local_verification_commit": "96962018faa673a1f7e2f17448363e0f94760939",
+    "reported_pytest_passed": 7,
+    "reported_pytest_duration_sec": 20.97,
+    "reported_r06_reproduced": true,
+    "reported_cli_confidence": 0.2,
+    "reported_cli_action": "ABSTAIN",
+    "raw_smoke_trace_committed": false,
+    "independent_runtime_this_task": false
+  },
+  "next": [
+    "RCA-02",
+    "RCA-05 (parallel if file scopes disjoint)"
+  ],
+  "constraints": [
+    "No core implementation changes in RCA-01.4",
+    "RE1 exploratory only",
+    "No expansion or scientific PASS until technical gates and independent protocol readiness",
+    "No new tests executed in closure"
+  ]
+}

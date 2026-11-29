@@ -1,7 +1,7 @@
 # Experimental Protocol (Shared Foundation for Plans A, B, and C)
 
-**Last updated:** 2026-11-28  
-**Status:** Draft protocol locked prior to final test evaluation; pilot calibration parameters will be frozen at Week 5–6.
+**Last updated:** 2026-11-29  
+**Status:** Exploratory draft; NOT locked for confirmatory evaluation. The historical RE1 pilot and its margins are superseded as scientific claims. See the audit disposition below.
 
 ---
 
@@ -54,9 +54,15 @@ Paired comparison isolating single protocol assumptions while holding incident c
 - **Resource cost:** Telemetry records/bytes processed, wall-clock seconds, peak RAM/CPU utilization.
 - **Inference:** Paired effect sizes and 95% bootstrap confidence intervals resampled at the `case_id` level (clustered by system/cohort where appropriate), with multiple-comparison control and pre-registered margins after pilot variance estimation.
 
-## 5. Pre-Registered Pilot Variance & Equivalence Margins (RE1 Pilot, n_test = 70)
+## 5. Historical Pilot Variance & Candidate Margins (RE1 Pilot, n_test = 70; superseded)
+
+The following is retained as historical pilot text, not a valid current inference or a pre-registration.
 
 Based on the `RE1-OB + RE1-SS` pilot (`artifacts/pilots/pilot_rcaeval_re1.json`, `train=120 / val=60 / test=70`), before evaluating `RE2`/`RE3` or cross-system LOSO:
 - **Non-inferiority margin for Plan A `Accuracy@1` (`seq - fixed_Tmax`):** $\Delta_{\text{NI}} = -0.05$ (5 percentage points). In the RE1 pilot, `nsigma` achieved `+0.029` (95% CI `[-0.043, +0.086]`) and `robust_mad` achieved `+0.043` (95% CI `[0.000, +0.100]`), both satisfying non-inferiority.
 - **Minimum meaningful latency reduction for Plan A:** $\ge 60\text{s}$ mean reduction vs. $T_{\max} = 300\text{s}$ (pilot observed `-120.9s` and `-142.7s`).
 - **Minimum meaningful anchor-bias threshold for Plan C:** $|\Delta_{\text{anchor}}| \ge 0.10$ AC@1 with 95% CI excluding 0 (pilot observed `+0.443` at `30s` and `+0.214` at `300s` for `nsigma`).
+
+## 6. Audit disposition and remediation requirements (2026-11-29)
+
+[RCA-01.4 closure](audits/RCA-01.4_audit_closure.md) supersedes positive pilot claims. Correct STOP counts are 24/70 and 20/70; neither baseline establishes NI with historical -0.05 candidate. Observation horizon is not end-to-end latency. All RE1 is exploratory after audit. First alert pre-injection in 156/250 is an injection-relative proxy, not production false-alarm rate. Separate incident repeatability, scenario-grouped generalization, and LOSO; account for repeated scenario dependence in inference. Distinguish internal ranking accuracy, correct committed diagnosis, coverage/selective risk, NO_ALERT and ABSTAIN. Align primary confidence to Top-1; compare policies fairly using development-only threshold selection. Freeze justified margins, detector quality criteria and protocol before independently verifying an untouched compatible confirmatory cohort. No operational use of injection time. These are remediation requirements, not claims of implementation or new frozen thresholds.

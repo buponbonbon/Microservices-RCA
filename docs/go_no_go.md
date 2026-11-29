@@ -1,7 +1,7 @@
 # Go / No-Go Gate Criteria & Decision Log
 
 **Hard Decision Deadline:** End of Week 6  
-**Current Phase:** Step 2 Complete (Literature, Journal & Metadata Audit) -> Step 3 (Benchmark Sample Acquisition & Schema Audit)
+**Current Phase:** RCA-01 audit CLOSED; RCA-02–06 remediation OPEN. W3–4 and W5–6 **HOLD** (see superseding log below).
 
 ---
 
@@ -43,3 +43,16 @@
 | W2 | 2026-11-28 | `PASS` | [pilot_rcaeval_re1.json](../artifacts/pilots/pilot_rcaeval_re1.json), [extra_audit_details.json](../artifacts/manifests/extra_audit_details.json) | `nsigma` & `robust_mad` reproduced end-to-end (`250` cases, `0` failed, CPU `287.2s`, `718 MB` RAM); Plan E (`bitbucket.org/rjust/fault-localization-data` + `fault-localization.cs.washington.edu` `HTTP 200`) confirmed reachable as backup |
 | W3–4 | 2026-11-28 | `PASS` | [test_no_leakage.py](../tests/test_no_leakage.py), [pilot_rcaeval_re1.json](../artifacts/pilots/pilot_rcaeval_re1.json), [online_boutique_5763527ffb4f_trace.json](../artifacts/traces/online_boutique_5763527ffb4f_trace.json) | `7/7` anti-leakage & policy tests pass; Plan A seq policy cuts latency by `-120.9s` (`nsigma`) / `-142.7s` (`robust_mad`) while maintaining AC@1 (`+0.029` / `+0.043`); Plan C detects `+0.386..+0.443` oracle-anchor bias at `30s` |
 | W5–6 | — | `OPEN` | — | Next: expand to `RE2-SS` multi-modality, run LOSO + cost sensitivity, issue final Go/No-Go memo |
+
+## Superseding decision — 2026-11-29 (RCA-01.4)
+
+The rows above are historical, not current approvals. [Audit closure](audits/RCA-01.4_audit_closure.md) and [remediation backlog](audits/RCA-01.4_remediation_backlog.md) govern current work.
+
+| Gate | Current decision | Rationale |
+|---|---|---|
+| W1 | `PROVISIONAL / REVIEW REQUIRED` | Full novelty/venue evidence not locked; RE1 dataset sample usable with hygiene remediation. |
+| W2 | `EXECUTED / REVIEW REQUIRED` | Original baseline execution evidenced, but deterministic provenance and independent fallback pilot readiness not established. |
+| W3–4 | `HOLD` (supersedes historical PASS) | ABSTAIN credit invalidated NI, detector anchor confounding, narrow tests and reproducibility defects. |
+| W5–6 | `HOLD` | RCA-02–06 remediation and RCA-07 corrected exploratory pilot pending; untouched confirmatory evidence and prospective protocol required before final decision. |
+
+No automatic expansion to RE2/RE3. Historical candidate margins are not approved confirmatory thresholds. Author approval and novelty verification remain required for final Go/No-Go.

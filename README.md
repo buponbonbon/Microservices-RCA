@@ -57,6 +57,8 @@ Microservices-RCA/
 
 ## Current Milestone Status
 
+**Current decision (2026-11-29):** RCA-01 research integrity audit CLOSED; RCA-02–06 remediation OPEN. W3–4 and W5–6 HOLD. The historical RE1 pilot is exploratory and its positive claims are superseded. See [audit closure](docs/audits/RCA-01.4_audit_closure.md), [remediation backlog](docs/audits/RCA-01.4_remediation_backlog.md) and [current gate log](docs/go_no_go.md). The checklist below tracks original milestones, not scientific approval.
+
 - [x] **Step 1:** Initialize repository structure, documentation templates, and data hygiene rules.
 - [x] **Step 2 (W1):** Literature & novelty matrix (20 works), journal SJR/APC verification, and benchmark metadata audit.
 - [ ] **Step 3 (W1–W2):** Download & verify RCAEval sample subset + light audit of Plan D/E artifacts.

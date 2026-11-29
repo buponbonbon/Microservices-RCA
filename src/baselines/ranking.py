@@ -55,6 +55,11 @@ def _finalize_ranking(
     )
 
 
+def _finite_metric_values(values: pd.Series) -> np.ndarray:
+    numeric = pd.to_numeric(values, errors="coerce").to_numpy(dtype=float, na_value=np.nan)
+    return numeric[np.isfinite(numeric)]
+
+
 class NSigmaBaseline:
     """Simple causal N-sigma anomaly baseline comparing post-anchor vs pre-anchor prefix."""
 
@@ -72,21 +77,21 @@ class NSigmaBaseline:
         if len(pre) < 5 or len(post) < 1:
             return _finalize_ranking({s: 0.0 for s in candidate_services}, t0, len(prefix_df))
 
+        candidates = set(candidate_services)
         col_scores: dict[str, float] = {}
         for col in prefix_df.columns:
-            if col == "event_time":
+            if extract_service_from_metric_col(col) not in candidates:
                 continue
-            pre_vals = pre[col].to_numpy(dtype=float)
-            post_vals = post[col].to_numpy(dtype=float)
-            if np.isfinite(pre_vals).sum() < 2 or np.isfinite(post_vals).sum() < 1:
-                col_scores[col] = 0.0
+            pre_vals = _finite_metric_values(pre[col])
+            post_vals = _finite_metric_values(post[col])
+            if len(pre_vals) < 2 or not len(post_vals):
                 continue
-            mu = np.nanmean(pre_vals)
-            sd = np.nanstd(pre_vals)
+            mu = np.mean(pre_vals)
+            sd = np.std(pre_vals)
             if not np.isfinite(mu) or not np.isfinite(sd) or sd < 1e-6:
                 col_scores[col] = 0.0
             else:
-                z = np.nanmax(np.abs((post_vals - mu) / sd))
+                z = np.max(np.abs((post_vals - mu) / sd))
                 col_scores[col] = float(z) if np.isfinite(z) else 0.0
 
         svc_scores = _aggregate_service_scores(col_scores, candidate_services)
@@ -110,23 +115,23 @@ class RobustMADBaseline:
         if len(pre) < 5 or len(post) < 1:
             return _finalize_ranking({s: 0.0 for s in candidate_services}, t0, len(prefix_df))
 
+        candidates = set(candidate_services)
         col_scores: dict[str, float] = {}
         for col in prefix_df.columns:
-            if col == "event_time":
+            if extract_service_from_metric_col(col) not in candidates:
                 continue
-            pre_vals = pre[col].to_numpy(dtype=float)
-            post_vals = post[col].to_numpy(dtype=float)
-            if np.isfinite(pre_vals).sum() < 2 or np.isfinite(post_vals).sum() < 1:
-                col_scores[col] = 0.0
+            pre_vals = _finite_metric_values(pre[col])
+            post_vals = _finite_metric_values(post[col])
+            if len(pre_vals) < 2 or not len(post_vals):
                 continue
-            med = np.nanmedian(pre_vals)
-            mad = np.nanmedian(np.abs(pre_vals - med))
-            scale = 1.4826 * mad if mad > 1e-6 else np.nanstd(pre_vals)
+            med = np.median(pre_vals)
+            mad = np.median(np.abs(pre_vals - med))
+            scale = 1.4826 * mad if mad > 1e-6 else np.std(pre_vals)
             if not np.isfinite(med) or not np.isfinite(scale) or scale < 1e-6:
                 col_scores[col] = 0.0
             else:
                 # Robust upper-quantile shift rather than single-point spike
-                q_shift = np.nanpercentile(np.abs((post_vals - med) / scale), 90)
+                q_shift = np.percentile(np.abs((post_vals - med) / scale), 90)
                 col_scores[col] = float(q_shift) if np.isfinite(q_shift) else 0.0
 
         svc_scores = _aggregate_service_scores(col_scores, candidate_services)

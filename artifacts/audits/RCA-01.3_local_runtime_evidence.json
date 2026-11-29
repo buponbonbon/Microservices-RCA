@@ -1,0 +1,49 @@
+{
+  "audit_id": "RCA-01.3-local-runtime",
+  "date": "2026-11-29",
+  "synchronized_commit": "4f9baf5fbe4d00d3ab71b3ff207dc6b89379461f",
+  "interpreter": "Microservices-RCA\\.venv\\Scripts\\python.exe",
+  "python_version": "3.11.4",
+  "dependencies": {
+    "numpy": "2.4.6",
+    "pandas": "3.1.1",
+    "scipy": "1.17.1",
+    "scikit-learn": "1.9.1",
+    "psutil": "7.2.2",
+    "pytest": "9.2.0"
+  },
+  "pytest": {
+    "command": ".\\.venv\\Scripts\\python.exe -m pytest -q",
+    "exit_code": 0,
+    "passed": 7,
+    "failed": 0,
+    "duration_sec": 20.97
+  },
+  "artifact_check": {
+    "command": ".\\.venv\\Scripts\\python.exe scripts/audits/check_rca_01_3_artifacts.py",
+    "exit_code": 0,
+    "artifact_checks": "PASS",
+    "r06_zero_score_defect_reproduced": true
+  },
+  "cli_smoke": {
+    "command": ".\\.venv\\Scripts\\python.exe -m scripts.replay_cli --suite RE1-OB --case-index 0 --out-dir artifacts/audits/rca_01_3_local_smoke",
+    "exit_code": 0,
+    "case_id": "online_boutique_5763527ffb4f",
+    "final_action": "ABSTAIN",
+    "decision_horizon_sec": 300.0,
+    "calibrated_confidence": [0.2, 0.2, 0.2, 0.2, 0.2],
+    "top_5_predicted": [
+      "cartservice",
+      "recommendationservice",
+      "productcatalogservice",
+      "emailservice",
+      "frontend"
+    ]
+  },
+  "cli_error_checks": {
+    "oob_index_9999": {"exit_code": 1, "error": "IndexError: case-index 9999 out of range (loaded 125)"},
+    "negative_index_minus_1": {"exit_code": 1, "error": "IndexError: list index out of range"},
+    "missing_suite": {"exit_code": 1, "error": "FileNotFoundError: Suite directory not found"}
+  },
+  "closure_status": "CLOSED_AS_AUDIT_TRANSFERRED_TO_RCA_01_4"
+}

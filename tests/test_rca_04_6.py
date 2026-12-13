@@ -66,3 +66,32 @@ def test_censor_bounds_and_unmatched():
     e=runner.primary_contrast(a,b)
     assert e["delta"]==1 and e["censor_bounds"]==[0,1]
     with pytest.raises(ValueError):runner.primary_contrast(a,b[:-1])
+
+
+def test_cli_exports_complete_ledger(tmp_path,monkeypatch):
+    from src.data.rcaeval_adapter import IncidentOracle,IncidentBundle
+    def acquire(key,dest):
+        assert key=="tt"
+        with zipfile.ZipFile(dest,"w"): pass
+        return {"sha256":runner.ARCHIVE_SHA}
+    monkeypatch.setattr(runner,"acquire",acquire)
+    monkeypatch.setattr(runner,"inventory",lambda z:{str(i):None for i in range(125)})
+    monkeypatch.setattr(runner,"load_baro",lambda *a:object())
+    monkeypatch.setattr(runner,"synthetic_upstream_check",lambda *a:[{"pass":True}])
+    monkeypatch.setattr(runner,"checks_for",lambda *a:[{"pass":True}])
+    def load_one(z,entry,cid,stage):
+        t=np.arange(401,dtype=float)
+        r=IncidentRecord(cid,"train_ticket",pd.DataFrame({"event_time":t,"a_cpu":np.sin(t)}),("a",))
+        o=IncidentOracle(cid,"train_ticket","cpu","a",200.)
+        return IncidentBundle(r,o)
+    monkeypatch.setattr(runner,"load_one",load_one)
+    monkeypatch.setattr(runner,"detect",lambda r,d:210.)
+    monkeypatch.setattr(runner,"evaluate_case",lambda r,o,alert,b,baro:[
+        {"deadline":d,"arm":a,"status":"CORRECT" if a=="O" else "WRONG"}
+        for d in DEADLINES for a in ARMS])
+    out=tmp_path/"output"
+    assert runner.main(["--upstream",str(tmp_path),"--output",str(out)])==0
+    e=json.loads((out/"RCA-04.6_evidence.json").read_text())
+    assert e["ledger_rows"]==11250 and e["tt_cases_evaluated"]==125
+    assert e["original_ob_ss_test_cases_evaluated"]==0 and e["scientific_gate"]=="HOLD"
+    assert len((out/"RCA-04.6_partial_ledger.jsonl").read_text().splitlines())==11250

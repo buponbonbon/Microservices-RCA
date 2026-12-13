@@ -74,7 +74,7 @@ def metric_clock(data):
         return {"schema":str(schema),"supported":False}
     df=p.read(columns=["time","service_name"]).to_pandas()
     t=pd.to_datetime(df.time,utc=True).dropna()
-    u=np.unique(t.astype("int64").to_numpy().astype(float)*{"s":1.,"ms":1e-3,"us":1e-6,"ns":1e-9}[schema.field("time").type.unit])
+    u=np.unique(t.dt.as_unit("ns").astype("int64").to_numpy().astype(float)*1e-9)
     if not len(u): return {"supported":False}
     return {"supported":True,"rows":len(df),"time_min":float(u[0]),"time_max":float(u[-1]),
             "unique_times":len(u),"max_gap_sec":float(np.diff(u).max()) if len(u)>1 else None,
@@ -103,9 +103,6 @@ def fse_inventory(path):
                 lines=raw.decode("utf-8",errors="replace").splitlines()
                 docs[p.name]={"sha256":hashlib.sha256(raw).hexdigest(),
                     "relevant_lines":[l[:350] for l in lines if any(k in l.lower() for k in ("license","zenodo","reduced","subset","sampled","raw-data","raw data","selection","dataset"))][:35]}
-            if len(parts)==7 and tuple(parts[1:5])==("reproduction","data","rcabench-platform-v2","data") and parts[5]=="rcabench":
-                # Path structure with folder + file has eight components; handled below.
-                pass
             if len(parts)!=8 or tuple(parts[1:6])!=("reproduction","data","rcabench-platform-v2","data","rcabench"): continue
             folder=parts[6]
             groups[folder].setdefault("files",[]).append(p.name)

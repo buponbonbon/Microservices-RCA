@@ -1,0 +1,57 @@
+name: RCA-00C cloud readiness
+on:
+  push:
+    branches: [rca-00c-cloud-readiness]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  readiness:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    env:
+      PYTHONHASHSEED: "0"
+      OMP_NUM_THREADS: "1"
+      OPENBLAS_NUM_THREADS: "1"
+      MKL_NUM_THREADS: "1"
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Environment and dependencies
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p cloud-evidence
+          git rev-parse HEAD > cloud-evidence/commit.txt
+          python --version > cloud-evidence/python.txt
+          uname -a > cloud-evidence/platform.txt
+          free -m > cloud-evidence/memory.txt
+          df -h . > cloud-evidence/disk.txt
+          python -m pip install -r requirements.txt 2>&1 | tee cloud-evidence/install.log
+          python -m pip check
+          python -m pip freeze > cloud-evidence/dependencies.txt
+      - name: Existing regression suite (not scientific approval)
+        shell: bash
+        run: |
+          set -euo pipefail
+          python -m pytest --junitxml=cloud-evidence/pytest.xml 2>&1 | tee cloud-evidence/pytest.log
+      - name: Verified RE1 download and bounded loader smoke
+        if: ${{ !cancelled() }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p cloud-evidence
+          /usr/bin/time -v -o cloud-evidence/download-resource.txt python scripts/cloud_readiness.py download 2>&1 | tee cloud-evidence/download.log
+          /usr/bin/time -v -o cloud-evidence/smoke-resource.txt python scripts/cloud_readiness.py smoke 2>&1 | tee cloud-evidence/smoke.log
+      - name: Upload only generated readiness evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: rca-00c-readiness-${{ github.run_id }}-${{ github.run_attempt }}
+          path: cloud-evidence/
+          if-no-files-found: error
+          retention-days: 14

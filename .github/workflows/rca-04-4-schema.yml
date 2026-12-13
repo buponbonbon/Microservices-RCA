@@ -1,0 +1,60 @@
+name: RCA-04.4 blind independent cohort schema audit
+on:
+  push:
+    branches: [research/rca-04-4]
+    paths:
+      - 'scripts/audits/run_rca_04_4_schema.py'
+      - 'tests/test_rca_04_4.py'
+      - '.github/workflows/rca-04-4-schema.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  schema:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    env:
+      OMP_NUM_THREADS: "1"
+      OPENBLAS_NUM_THREADS: "1"
+      PYTHONHASHSEED: "0"
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install and capture dependencies
+        run: |
+          set -euo pipefail
+          mkdir -p cloud-evidence
+          git rev-parse HEAD > cloud-evidence/commit.txt
+          python -m pip install -r requirements.txt
+          python -m pip check
+          python -m pip freeze > cloud-evidence/dependencies.txt
+      - name: Schema tests and regression
+        run: |
+          set -euo pipefail
+          python -m pytest -q tests/test_rca_04_4.py --junitxml=cloud-evidence/rca044.xml
+          python -m pytest -q --junitxml=cloud-evidence/regression.xml
+      - name: Inspect public archive structure only
+        run: |
+          set -euo pipefail
+          /usr/bin/time -v -o cloud-evidence/schema-resource.txt python -m scripts.audits.run_rca_04_4_schema --output cloud-evidence/schema 2>&1 | tee cloud-evidence/schema.log
+      - name: No outcome execution gate
+        run: |
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          e=json.loads(Path("cloud-evidence/schema/RCA-04.4_schema_evidence.json").read_text())
+          assert e["scientific_gate"]=="HOLD" and e["ranking_outcomes_evaluated"]==0 and e["original_test_cases_evaluated"]==0
+          assert all("audit" in e[k] for k in ("tt","fse"))
+          print("Schema evidence generated; no approval or empirical confirmation inferred.")
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: rca044-schema-${{ github.run_id }}
+          path: cloud-evidence/
+          retention-days: 14
+          if-no-files-found: error

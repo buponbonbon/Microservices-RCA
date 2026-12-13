@@ -1,0 +1,61 @@
+name: RCA-02 regression gate
+on:
+  push:
+    branches: [work/rca-02-cloud]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  tests:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install and record environment
+        run: |
+          set -euo pipefail
+          mkdir -p cloud-evidence
+          git rev-parse HEAD > cloud-evidence/commit.txt
+          python -m pip install -r requirements.txt
+          python -m pip check
+          python -m pip freeze > cloud-evidence/dependencies.txt
+      - name: Focused RCA-02 tests
+        run: |
+          set -euo pipefail
+          python -m pytest -q tests/test_rca_02.py --junitxml=cloud-evidence/rca02.xml 2>&1 | tee cloud-evidence/rca02.log
+      - name: Full regression suite
+        if: ${{ !cancelled() }}
+        run: |
+          set -euo pipefail
+          python -m pytest -q --junitxml=cloud-evidence/regression.xml 2>&1 | tee cloud-evidence/regression.log
+      - name: Versioned technical evidence
+        if: always()
+        run: |
+          python - <<'PY'
+          import json, xml.etree.ElementTree as ET
+          from pathlib import Path
+          p=Path("cloud-evidence")
+          p.mkdir(exist_ok=True)
+          result={"schema_version":1,"audit_id":"RCA-02","scientific_gate":"HOLD","commit":(p/"commit.txt").read_text().strip() if (p/"commit.txt").exists() else None,"suites":{}}
+          for f in ("rca02.xml","regression.xml"):
+              if (p/f).exists():
+                  root=ET.parse(p/f).getroot()
+                  suites=[root] if root.tag=="testsuite" else list(root.findall("testsuite"))
+                  result["suites"][f]={k:sum(int(s.get(k,0)) for s in suites) for k in ("tests","failures","errors","skipped")}
+          result["technical_tests_passed"]=len(result["suites"])==2 and all(x["tests"]>0 and not(x["failures"] or x["errors"] or x["skipped"]) for x in result["suites"].values())
+          (p/"rca02-evidence.json").write_text(json.dumps(result,indent=2))
+          print(json.dumps(result,indent=2))
+          if not result["technical_tests_passed"]: raise SystemExit("Missing or failed test evidence")
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: rca02-regression-${{ github.run_id }}
+          path: cloud-evidence/
+          retention-days: 14
+          if-no-files-found: error

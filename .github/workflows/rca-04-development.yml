@@ -1,0 +1,64 @@
+name: RCA-04 development-only detector gate
+on:
+  push:
+    branches: [work/rca-04-cloud]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  development:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    env:
+      PYTHONHASHSEED: "0"
+      OMP_NUM_THREADS: "1"
+      OPENBLAS_NUM_THREADS: "1"
+      MKL_NUM_THREADS: "1"
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Record environment
+        run: |
+          set -euo pipefail
+          mkdir -p cloud-evidence
+          git rev-parse HEAD > cloud-evidence/commit.txt
+          python -m pip install -r requirements.txt
+          python -m pip check
+          python -m pip freeze > cloud-evidence/dependencies.txt
+      - name: Targeted and full regression
+        run: |
+          set -euo pipefail
+          python -m pytest -q tests/test_rca_04.py --junitxml=cloud-evidence/rca04.xml 2>&1 | tee cloud-evidence/rca04.log
+          python -m pytest -q --junitxml=cloud-evidence/regression.xml 2>&1 | tee cloud-evidence/regression.log
+      - name: Verified RE1 acquisition
+        run: |
+          set -euo pipefail
+          /usr/bin/time -v -o cloud-evidence/download-resource.txt python scripts/cloud_readiness.py download 2>&1 | tee cloud-evidence/download.log
+      - name: Development-only frozen ablation
+        run: |
+          set -euo pipefail
+          /usr/bin/time -v -o cloud-evidence/ablation-resource.txt python -m scripts.audits.run_rca_04_development --output-dir cloud-evidence/rca04 2>&1 | tee cloud-evidence/ablation.log
+      - name: Evidence integrity gate
+        run: |
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          p=Path("cloud-evidence/rca04")
+          e=json.loads((p/"RCA-04_evidence.json").read_text())
+          assert e["scientific_gate"]=="HOLD"
+          assert e["development_cases"]==200 and e["test_cases_evaluated"]==0
+          assert e["invariance_pass"]
+          assert e["engineering_screen"] in ("PASS","HOLD")
+          print("Technical evidence valid; engineering screen:",e["engineering_screen"])
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: rca04-development-${{ github.run_id }}-${{ github.run_attempt }}
+          path: cloud-evidence/
+          retention-days: 14
+          if-no-files-found: error

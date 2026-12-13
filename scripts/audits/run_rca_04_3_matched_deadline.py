@@ -20,13 +20,13 @@ def detect(record,detector):
             min_anomalous_cols=2,consecutive_steps=1,baseline_window=120,recent_window=5,exclude_cumulative=True)
     return detect_first_alert(record,scale="std",metric_filter="service",threshold=6.,persistence=3).available_time
 
-def main():
+def main(argv=None):
     p=argparse.ArgumentParser()
     p.add_argument("--upstream",required=True,type=Path)
     p.add_argument("--output-dir",required=True,type=Path)
-    a=p.parse_args()
-    a.output_dir.mkdir(parents=True,exist_ok=False)
-    baro=load_baro(a.upstream)
+    args=p.parse_args(argv)
+    args.output_dir.mkdir(parents=True,exist_ok=False)
+    baro=load_baro(args.upstream)
     rows=[]; checks=[]; counts=Counter(); variants=Counter()
     manifest=json.loads(SPLIT.read_text())
     with tempfile.TemporaryDirectory() as stage:
@@ -62,6 +62,8 @@ def main():
     assert all([counts[p,d,c] for c in ("early","exact","timely","late","missed")]==v for (p,d),v in expected.items()),"RCA-04 detector evidence mismatch"
     assert len(rows)==200*len(DETECTORS)*len(BACKENDS)*len(DEADLINES)*len(ARMS)
     assert len({(r["case_id"],r["detector"],r["backend"],r["deadline"],r["arm"]) for r in rows})==len(rows)
+    # Preserve the validated ledger before aggregate analysis or reporting.
+    (args.output_dir/"RCA-04.3_incidents.json").write_text(json.dumps(rows,indent=2,allow_nan=False))
     failures=sum(r["status"]=="EXECUTION_FAILURE" for r in rows)
     def select(detector,backend,d,arm,part=None,system=None,family=None):
         return [r for r in rows if r["detector"]==detector and r["backend"]==backend and r["deadline"]==d and r["arm"]==arm and (part is None or r["partition"]==part) and (system is None or r["system"]==system) and (family is None or r["family"]==family)]
@@ -93,8 +95,7 @@ def main():
             "rank_reversals":reversals,"gap_screen":gap_screen,"reversal_screen":reversal_screen,
             "exploratory_signal":"REVIEW" if (gap_screen or reversal_screen) and not failures and invariance else "HOLD",
             "split_sha256":hashlib.sha256(SPLIT.read_bytes()).hexdigest()}
-    for name,payload in (("RCA-04.3_evidence.json",result),("RCA-04.3_incidents.json",rows)):
-        (a.output_dir/name).write_text(json.dumps(payload,indent=2,allow_nan=False))
+    (args.output_dir/"RCA-04.3_evidence.json").write_text(json.dumps(result,indent=2,allow_nan=False))
     compact={k:{b:{arm:{"success":v["overall"]["success_lower"],"counts":v["overall"]["counts"],"conditional":v["overall"]["conditional_accuracy"]} for arm,v in arms.items()} for b,arms in val.items()} for k,val in summary.items() if k.endswith("/120")}
     print(json.dumps({"scientific_gate":"HOLD","signal":result["exploratory_signal"],"gap_screen":gap_screen,
         "reversal_screen":reversal_screen,"reversals":reversals,"failure_rows":failures,"invariance":invariance,

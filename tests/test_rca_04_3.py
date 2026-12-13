@@ -72,3 +72,52 @@ def test_upstream_prefix_adapter():
         return {"scores":{"a_cpu":5.,"b_mem":2.}}
     assert rank_at(r,200.,230.,"baro_upstream",fake)["top"]=="a"
     assert len(calls)==1
+
+
+def test_main_exports_complete_ledger_and_evidence(tmp_path, monkeypatch):
+    """Exercise CLI, loops, aggregate analysis and actual JSON writes without RE1."""
+    import json
+    from types import SimpleNamespace
+    from scripts.audits import run_rca_04_3_matched_deadline as runner
+    from src.evaluation import matched_deadline as engine
+
+    # Match the historical detector-category integrity guard with synthetic IDs.
+    parts = {"train": [], "validation": []}
+    alerts = {}
+    profiles = {
+        ("train", "legacy"): [91, 0, 56, 0, 3],
+        ("train", "std"): [36, 0, 94, 3, 17],
+        ("validation", "legacy"): [32, 0, 18, 0, 0],
+        ("validation", "std"): [13, 0, 27, 1, 9],
+    }
+    for part, n in (("train", 150), ("validation", 50)):
+        for i in range(n):
+            r, o = record()
+            cid = f"{part}-{i}"
+            system = "online_boutique" if i < n//2 else "sock_shop"
+            r = replace(r, case_id=cid, system_id=system)
+            o = replace(o, case_id=cid, system_id=system)
+            parts[part].append(SimpleNamespace(record=r, oracle=o, load_audit=None))
+        for detector in runner.DETECTORS:
+            times = [v for v, count in zip((100.,200.,210.,330.,None),profiles[part,detector]) for _ in range(count)]
+            for b, alert in zip(parts[part],times):
+                alerts[b.record.case_id,detector] = alert
+
+    split = tmp_path/"split.json"
+    split.write_text("{}")
+    monkeypatch.setattr(runner,"SPLIT",split)
+    monkeypatch.setattr(runner,"load_dev",lambda *a: (parts["train"],parts["validation"]))
+    monkeypatch.setattr(runner,"load_baro",lambda *a: object())
+    monkeypatch.setattr(runner,"detect",lambda r,d: alerts[r.case_id,d])
+    def fake_rank(record,anchor,cutoff,backend,baro):
+        return {"top":"a","rows":int((record.telemetry.event_time<=cutoff).sum()),"error":None}
+    monkeypatch.setattr(runner,"rank_at",fake_rank)
+    monkeypatch.setattr(engine,"rank_at",fake_rank)
+    out = tmp_path/"export"
+    assert runner.main(["--upstream",str(tmp_path),"--output-dir",str(out)]) == 0
+    evidence = json.loads((out/"RCA-04.3_evidence.json").read_text())
+    ledger = json.loads((out/"RCA-04.3_incidents.json").read_text())
+    assert evidence["ledger_rows"] == len(ledger) == 18000
+    assert evidence["scientific_gate"] == "HOLD"
+    assert evidence["test_cases_evaluated"] == 0
+    assert evidence["execution_failure_rows"] == 0

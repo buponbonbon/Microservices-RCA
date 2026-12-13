@@ -1,0 +1,64 @@
+name: RCA-05 independent cloud verification
+on:
+  push:
+    branches: [verify/rca-05-cloud]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    env:
+      PYTHONHASHSEED: "0"
+      OMP_NUM_THREADS: "1"
+      OPENBLAS_NUM_THREADS: "1"
+      MKL_NUM_THREADS: "1"
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install dependencies and record environment
+        run: |
+          set -euo pipefail
+          mkdir -p cloud-evidence
+          git rev-parse HEAD > cloud-evidence/commit.txt
+          python -m pip install -r requirements.txt
+          python -m pip check
+          python -m pip freeze > cloud-evidence/dependencies.txt
+      - name: Fresh verified RE1 download
+        run: |
+          set -euo pipefail
+          /usr/bin/time -v -o cloud-evidence/download-resource.txt python scripts/cloud_readiness.py download 2>&1 | tee cloud-evidence/download.log
+      - name: Execute existing RCA-05 verification
+        run: |
+          set -euo pipefail
+          /usr/bin/time -v -o cloud-evidence/verification-resource.txt python -m scripts.audits.run_rca_05_verification --output-dir cloud-evidence/rca05 2>&1 | tee cloud-evidence/verification.log
+      - name: Compare reproduced split and ID manifests
+        run: |
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          out = Path("cloud-evidence/rca05")
+          results = {}
+          for name in ("RCA-05_RE1_incident_split_v1.json", "RCA-05_RE1_grouped_split_v1.json", "RCA-05_RE1_loso_split_v1.json", "RCA-05_case_id_mapping_v1.json"):
+              historical = Path("artifacts") / ("audits" if "mapping" in name else "manifests") / name
+              results[name] = json.loads((out / name).read_text(encoding="utf-8")) == json.loads(historical.read_text(encoding="utf-8"))
+          evidence = json.loads((out / "RCA-05_evidence.json").read_text(encoding="utf-8"))
+          results["technical_acceptance_met"] = evidence["technical_acceptance_met"] is True
+          results["scientific_validation_still_HOLD"] = evidence["scientific_validation"] == "HOLD"
+          Path("cloud-evidence/comparison.json").write_text(json.dumps(results, indent=2))
+          print(json.dumps(results, indent=2))
+          if not all(results.values()):
+              raise SystemExit("Independent reproduction mismatch")
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: rca-05-cloud-${{ github.run_id }}-${{ github.run_attempt }}
+          path: cloud-evidence/
+          retention-days: 14
+          if-no-files-found: error

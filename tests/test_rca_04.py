@@ -17,7 +17,12 @@ CFG={"baseline_window":60,"min_baseline":30,"recent_window":3,"threshold":5.,"pe
 def test_confirmation_and_delay(scale):
     rec=record()
     a=detect_first_alert(rec,scale=scale,**CFG)
-    assert a.status=="ALERT" and a.event_time==104.
+    # Trailing median of [1,20,20] first crosses at 101; three hits: 101,102,103.
+    t,_,z,_=score_stream(rec,scale=scale,baseline_window=60,min_baseline=30,recent_window=3)
+    hits=(z>=5.).sum(axis=1)>=2
+    assert not hits[t<101].any()
+    assert hits[(t>=101)&(t<=103)].tolist()==[True,True,True]
+    assert a.status=="ALERT" and a.event_time==103.
     b=detect_first_alert(rec,scale=scale,delay=3.,**CFG)
     assert b.event_time==a.event_time and b.available_time==a.event_time+3.
     prefix=prefix_at(rec,b.available_time,3.)
@@ -42,7 +47,7 @@ def test_nonfinite_metrics_and_timestamps():
     r=record()
     df=r.telemetry.copy(); df.loc[3,"event_time"]=np.nan; df.loc[7,"a_cpu"]=np.inf
     a=detect_first_alert(replace(r,telemetry=df),**CFG)
-    assert a.event_time==104.
+    assert a.event_time==103.
     assert len(prefix_at(replace(r,telemetry=df),50.))==50
 
 def test_refuses_invalid_order_and_delay():

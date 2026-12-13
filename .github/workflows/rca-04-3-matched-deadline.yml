@@ -1,0 +1,71 @@
+name: RCA-04.3 matched deadline exploratory replay
+on:
+  push:
+    branches: [research/rca-04-3]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  replay:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    env:
+      PYTHONHASHSEED: "0"
+      OMP_NUM_THREADS: "1"
+      OPENBLAS_NUM_THREADS: "1"
+      MKL_NUM_THREADS: "1"
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Dependencies and environment
+        run: |
+          set -euo pipefail
+          mkdir -p cloud-evidence
+          git rev-parse HEAD > cloud-evidence/commit.txt
+          python -m pip install -r requirements.txt
+          python -m pip check
+          python -m pip freeze > cloud-evidence/dependencies.txt
+      - name: Targeted and regression tests
+        run: |
+          set -euo pipefail
+          python -m pytest -q tests/test_rca_04_3.py --junitxml=cloud-evidence/rca043.xml 2>&1 | tee cloud-evidence/rca043.log
+          python -m pytest -q --junitxml=cloud-evidence/regression.xml 2>&1 | tee cloud-evidence/regression.log
+      - name: Checkout pinned BARO source
+        run: |
+          set -euo pipefail
+          git init "$RUNNER_TEMP/rcaeval"
+          git -C "$RUNNER_TEMP/rcaeval" remote add origin https://github.com/phamquiluan/RCAEval.git
+          git -C "$RUNNER_TEMP/rcaeval" fetch --depth=1 origin 3c3e25f3f50a511beb777117b63ead4acb8fdf5a
+          git -C "$RUNNER_TEMP/rcaeval" checkout --detach FETCH_HEAD
+          test "$(git -C "$RUNNER_TEMP/rcaeval" rev-parse HEAD)" = 3c3e25f3f50a511beb777117b63ead4acb8fdf5a
+          git -C "$RUNNER_TEMP/rcaeval" rev-parse HEAD > cloud-evidence/upstream-commit.txt
+          cp "$RUNNER_TEMP/rcaeval/LICENSE" cloud-evidence/upstream-LICENSE.txt
+      - name: Checksum verified RE1 acquisition
+        run: |
+          set -euo pipefail
+          /usr/bin/time -v -o cloud-evidence/download-resource.txt python scripts/cloud_readiness.py download 2>&1 | tee cloud-evidence/download.log
+      - name: Development-only paired replay
+        run: |
+          set -euo pipefail
+          /usr/bin/time -v -o cloud-evidence/replay-resource.txt python -m scripts.audits.run_rca_04_3_matched_deadline --upstream "$RUNNER_TEMP/rcaeval" --output-dir cloud-evidence/rca043 2>&1 | tee cloud-evidence/replay.log
+      - name: Evidence gate
+        run: |
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          e=json.loads(Path("cloud-evidence/rca043/RCA-04.3_evidence.json").read_text())
+          assert e["scientific_gate"]=="HOLD" and e["development_cases"]==200 and e["test_cases_evaluated"]==0
+          assert e["ledger_rows"]==18000 and e["execution_failure_rows"]==0 and e["invariance_pass"]
+          print("Exploratory signal:",e["exploratory_signal"],"; scientific HOLD retained")
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: rca043-matched-deadline-${{ github.run_id }}
+          path: cloud-evidence/
+          retention-days: 14
+          if-no-files-found: error

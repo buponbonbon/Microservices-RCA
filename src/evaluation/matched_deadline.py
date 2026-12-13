@@ -15,6 +15,7 @@ BLOBS={"RCAEval/e2e/baro.py":"5244266f605aea4e48711867d0c047cd9927ce58",
 ARMS=("H","O","G","A","P")
 DEADLINES=(30,60,120)
 BACKENDS=("nsigma","robust_mad","baro_upstream")
+BARO_DATASETS={"online_boutique":"re1-ob","sock_shop":"re1-ss","train_ticket":"re1-tt"}
 HISTORY=120.
 WAIT=30.
 
@@ -47,7 +48,7 @@ def rank_at(record,anchor,cutoff,backend,baro=None):
         if backend=="baro_upstream":
             if baro is None: raise ValueError("Missing pinned upstream")
             out=baro(prefix.rename(columns={"event_time":"time"}),inject_time=anchor,
-                     dataset="re1-ob" if record.system_id=="online_boutique" else "re1-ss",
+                     dataset=BARO_DATASETS[record.system_id],
                      dk_select_useful=False)
             scores={}
             for col,v in out["scores"].items():

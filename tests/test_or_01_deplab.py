@@ -18,7 +18,7 @@ class TestOR01(unittest.TestCase):
         e,ledger=audit(rows,False)
         self.assertEqual(e["overall"]["n"],2)
         self.assertEqual(e["overall"]["forward_rate"],1)
-        self.assertEqual(e["overall"]["reverse_rate"],.5)
+        self.assertEqual(e["overall"]["reverse_rate"],1.0)  # One newer-version pass, one reverse failure.
         self.assertEqual(ledger[0]["closure"],"same")
         self.assertEqual(ledger[0]["wheels"],"changed")
         self.assertEqual(ledger[1]["closure"],"changed")

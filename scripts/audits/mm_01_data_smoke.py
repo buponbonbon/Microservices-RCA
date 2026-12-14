@@ -15,7 +15,7 @@ def sha(p):
   for b in iter(lambda:f.read(1024*1024),b""):h.update(b)
  return h.hexdigest()
 def save(name,x): (OUT/name).write_text(json.dumps(x,indent=2,allow_nan=False,default=str)+"\n")
-api=HfApi();info=api.dataset_info(REPO,files_metadata=True);rev=info.sha
+api=HfApi();info=api.dataset_info(REPO,revision="8b6c06a7a15bcecdbf70b611a13b789c5925dc17",files_metadata=True);rev=info.sha
 files={s.rfilename:s.size for s in info.siblings}
 if not rev or not re.fullmatch(r"[0-9a-f]{40}",rev):raise ValueError("Missing immutable revision")
 def get(path,cap):
@@ -63,7 +63,17 @@ for r in selected:
    if ts not in cols:raise ValueError("No timestamp:"+name)
    # Inspect only one bounded batch, not full raw table. Values never exported.
    batch=next(pf.iter_batches(batch_size=4096));d=batch.to_pandas()
-   t=pd.to_numeric(d[ts],errors="coerce")
+   raw=d[ts]
+   t=pd.to_numeric(raw,errors="coerce")
+   if name=="traces" and not np.isfinite(t).any():
+    parsed=pd.to_datetime(raw,errors="coerce",utc=True,format="mixed")
+    t=pd.Series(np.where(parsed.notna(),parsed.astype("int64")/1e9,np.nan),index=raw.index)
+   if name=="traces" and np.isfinite(t).any():
+    for scale in (1,1e3,1e6,1e9):
+     candidate=t/scale
+     if candidate.between(float(r["inject_time"])-86400,float(r["inject_time"])+86400).sum()==int(np.isfinite(t).sum()):
+      t=candidate;break
+    else:raise ValueError("Trace timestamp epoch incompatible with index anchor")
    finite=int(np.isfinite(t).sum())
    feature={}
    if name=="metrics":

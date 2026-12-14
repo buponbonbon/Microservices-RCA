@@ -9,3 +9,8 @@
 - Run 49363545235 failed, artifact 16794299908, 13303 bytes, SHA256 a97105aa191a50bbf0d7da4220e763752c84f6ce1b2920c731b70ce564155ecf verified with ZIP CRC. 2/6 PASS, 4/4 trace clocks incompatible; zero heldout telemetry downloaded per summary.
 - Trace time Arrow large_string, parsed min=max per batch around epoch 1797231420–1797280500 (Dec 2026), whereas metrics are Jan 2024. Suspect implicit date insertion on time-only strings, not proven without raw clock samples. Do not infer an offset or claim alignment.
 - Commit bc847f99ef25020d107869bad1ec0f9d9b097b8b rejects implicit date parsing and adds bounded clock samples, schema and explicit span-start alternatives diagnostics. Next: inspect push-triggered run; establish source timestamp semantics before any alignment or MM-02. No new model metrics.
+
+## Fourth run — 2026-12-15
+- Run 49388099128 failed; artifact 16805229988, 13568 bytes, SHA256 fa1cab1e4d69a6adc87b6d1a184b4c186d401d96162545fdae39086c7eee00ce independently verified with ZIP CRC. 2/6 PASS; zero heldout telemetry downloaded per summary.
+- Confirmed raw trace time is HH:MM in all four sampled cases. Explicit startTime integer clock uniquely scales by 1e6 into observed metrics interval in all four batches. startTimeMillis exists in schema but values not yet verified. No arbitrary offset.
+- Repair 3aba3c13195421f914aa6b9f4405f28b02775850 selects startTime microseconds, requires startTimeMillis agreement within 1.01 ms and all sampled spans inside metric interval. Strict check may expose legitimate boundary differences; inspect rather than silently relax. This is unvalidated code, not PASS. Next inspect push-triggered run, then service mapping and full-window coverage before MM-02. No training or SOTA scores.

@@ -75,3 +75,11 @@ See [final scientific decision](audits/RCA-08_final_scientific_decision_20261214
 | Journal-level scientific gate | HOLD |
 
 No new RCA tuning, cohort expansion, result selection or publication claim. Preserve all existing artifacts and the sealed original OB/SS test. The Plan E fallback requires a new scoped novelty and data feasibility gate; failure is a valid outcome. No merge to main or repository creation implied.
+
+
+## RCA-12 / RCA-13 decision review — 2026-12-14
+
+- [Plan E pilot closure](audits/RCA-12_result_closure_20261214.md): technical COMPLETE; 24/24 Lang bugs, 4/4 synthetic tests; strict stability observable in only 32/2400 random consecutive comparisons, actual early stop 8/480 runs on one bug, no stable-wrong or unstable observations. NO-GO for current strict-stability research investment; inconclusive hypothesis, not refutation.
+- [Plan D fallback and portfolio review](audits/RCA-13_plan_d_fallback_and_portfolio_decision_20261214.md): desk review COMPLETE; original real-regression selective triage NO-GO for investment on current evidence; alternative operational validation-outcome framing HOLD pending distinct claim and data validation. No D experiment performed.
+- A/B/C+ disposition unchanged; no remaining original option meets scientific gate. Stop automatic fallback expansion. Recommend fresh oracle-first topic selection before new implementation.
+- Scientific gate HOLD, formal owner ratification not recorded, main untouched. No original RCA test access or new cohort, no new repository.

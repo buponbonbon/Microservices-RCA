@@ -70,7 +70,7 @@ for r in selected:
     t=pd.Series((parsed-pd.Timestamp("1970-01-01",tz="UTC")).dt.total_seconds(),index=raw.index)
    else:
     t=pd.to_numeric(raw,errors="coerce")
-    if name=="traces" and not np.isfinite(t).any():
+    if name=="traces" and not np.isfinite(t).any() and raw.dropna().astype(str).str.contains(r"\d{4}-\d{2}-\d{2}").all():
      parsed=pd.to_datetime(raw,errors="coerce",utc=True,format="mixed")
      t=(parsed-pd.Timestamp("1970-01-01",tz="UTC")).dt.total_seconds()
    if name=="traces":
@@ -79,6 +79,15 @@ for r in selected:
     lo=metric["timestamp_min"]-86400;hi=metric["timestamp_max"]+86400
     valid=int(np.isfinite(t).sum())
     entry["trace_clock_diagnostic"]={"dtype":str(raw.dtype),"arrow_type":str(pf.schema_arrow.field(ts).type),"numeric_min":float(t.min()) if valid else None,"numeric_max":float(t.max()) if valid else None,"metric_clock_bounds":[lo,hi],"index_anchor":str(r["inject_time"])}
+    # Inspect explicit span-start columns and raw clock representation; never infer today's date.
+    entry["trace_clock_diagnostic"]["schema"]={f.name:str(f.type) for f in pf.schema_arrow}
+    entry["trace_clock_diagnostic"]["clock_samples"]=raw.dropna().astype(str).head(5).tolist()
+    for alt in ("startTime","start_time","startTimeUnixNano","timestamp"):
+     if alt not in d:continue
+     a=pd.to_numeric(d[alt],errors="coerce")
+     n=int(np.isfinite(a).sum())
+     scales=[s for s in (1,1e3,1e6,1e9) if n==len(d) and int((a/s).between(metric["timestamp_min"],metric["timestamp_max"]).sum())==n]
+     entry["trace_clock_diagnostic"].setdefault("alternatives",{})[alt]={"min":float(a.min()) if n else None,"max":float(a.max()) if n else None,"scales":scales}
     matches=[scale for scale in (1,1e3,1e6,1e9) if valid and int((t/scale).between(lo,hi).sum())==valid]
     if len(matches)!=1:raise ValueError("Trace clock not uniquely compatible with metrics")
     t=t/matches[0]

@@ -1,0 +1,41 @@
+name: MM-01 multimodal data smoke
+on:
+  push:
+    branches: [research/mm-restart]
+    paths:
+      - '.github/workflows/mm-01-data.yml'
+      - 'scripts/audits/mm_01_data_smoke.py'
+permissions:
+  contents: read
+jobs:
+  data-smoke:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    env:
+      HF_HUB_DISABLE_TELEMETRY: '1'
+      HF_HUB_DISABLE_IMPLICIT_TOKEN: '1'
+      OPENBLAS_NUM_THREADS: '1'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Install pinned CPU dependencies
+        run: |
+          mkdir -p cloud-evidence
+          git rev-parse HEAD > cloud-evidence/commit.txt
+          pip install numpy==1.26.4 pandas==2.2.3 pyarrow==19.0.1 huggingface_hub==0.29.3
+          pip freeze > cloud-evidence/dependencies.txt
+          python -m py_compile scripts/audits/mm_01_data_smoke.py
+      - name: Bounded actual multimodal dataset smoke
+        run: |
+          set -o pipefail
+          /usr/bin/time -v -o cloud-evidence/resources.txt python scripts/audits/mm_01_data_smoke.py 2>&1 | tee cloud-evidence/run.log
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: mm01-data-${{ github.run_id }}
+          path: cloud-evidence/
+          retention-days: 14

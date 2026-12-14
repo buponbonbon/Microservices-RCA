@@ -1,7 +1,7 @@
 import numpy as np
 import pandas as pd
 import pytest
-from rca_12_pilot import assess, evaluate, load_matrix, replay, scores
+from scripts.audits.rca_12_pilot import assess, evaluate, load_matrix, replay, scores
 
 def test_pessimistic_ties_and_no_evidence():
     s=np.array([1.,1.,0.]);root=np.array([True,False,False])

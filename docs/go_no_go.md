@@ -56,3 +56,22 @@ The rows above are historical, not current approvals. [Audit closure](audits/RCA
 | W5–6 | `HOLD` | RCA-02–06 remediation and RCA-07 corrected exploratory pilot pending; untouched confirmatory evidence and prospective protocol required before final decision. |
 
 No automatic expansion to RE2/RE3. Historical candidate margins are not approved confirmatory thresholds. Author approval and novelty verification remain required for final Go/No-Go.
+
+
+## RCA-08 decision recommendation — 2026-12-14
+
+See [final scientific decision](audits/RCA-08_final_scientific_decision_20261214.md). This supersedes the research-branch investment recommendation, not main history or an author signature.
+
+| Item | Disposition |
+|---|---|
+| RCA-08 decision review | COMPLETE |
+| Plan A | NO-GO for current research investment; no validated policy benefit |
+| Plan B | NO-GO with existing evidence; no demonstrated distinct actionable limit/equivalence |
+| Plan C/C+ | NO-GO for current generalized-Q1 claim; confirmation screen 1/3, inconclusive |
+| RCA-06/07 and RCA-09–11 | STOP/DEFER under current direction; not completed or passed |
+| Plan E / RCA-12 light pilot | Priority conditional feasibility, not approved full study |
+| Plan D | Secondary fallback |
+| Formal owner ratification / historical RCA-13 | Not recorded |
+| Journal-level scientific gate | HOLD |
+
+No new RCA tuning, cohort expansion, result selection or publication claim. Preserve all existing artifacts and the sealed original OB/SS test. The Plan E fallback requires a new scoped novelty and data feasibility gate; failure is a valid outcome. No merge to main or repository creation implied.

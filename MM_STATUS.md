@@ -4,3 +4,8 @@
 - Second run at ac7311880932dc0ec5d6bc68a3f55b3ecd9af7fb: 2/6 passed (SS metrics/logs); 4/6 failed (OB/TT trace timestamp epoch incompatible with index anchor). Metrics/logs successfully read for all six. No training; zero heldout telemetry downloaded per artifact.
 - Repair commit 639b4a401cc4545408f64b62622de8370d802e8a: explicitly convert datetime resolution to seconds, compare trace clock to observed metric clock rather than assuming index anchor units, record Arrow dtype and numeric range and require unique scaling. This is a diagnostic repair, not validated alignment. Push-triggered workflow configured; new run not yet visible at last check.
 - Next: inspect Actions for repair commit, verify artifact, then check exact time overlap, anchor units and service mapping before MM-02. If clock still fails, inspect recorded diagnostics and source schema, do not guess offset. MM-02–05 pending. No main changes or paid resources.
+
+## Third run — 2026-12-15
+- Run 49363545235 failed, artifact 16794299908, 13303 bytes, SHA256 a97105aa191a50bbf0d7da4220e763752c84f6ce1b2920c731b70ce564155ecf verified with ZIP CRC. 2/6 PASS, 4/4 trace clocks incompatible; zero heldout telemetry downloaded per summary.
+- Trace time Arrow large_string, parsed min=max per batch around epoch 1797231420–1797280500 (Dec 2026), whereas metrics are Jan 2024. Suspect implicit date insertion on time-only strings, not proven without raw clock samples. Do not infer an offset or claim alignment.
+- Commit bc847f99ef25020d107869bad1ec0f9d9b097b8b rejects implicit date parsing and adds bounded clock samples, schema and explicit span-start alternatives diagnostics. Next: inspect push-triggered run; establish source timestamp semantics before any alignment or MM-02. No new model metrics.

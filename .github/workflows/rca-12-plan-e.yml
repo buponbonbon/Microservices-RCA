@@ -1,0 +1,65 @@
+name: RCA-12 bounded Plan E feasibility
+on:
+  push:
+    branches: [research/rca-12-plan-e]
+    paths:
+      - '.github/workflows/rca-12-plan-e.yml'
+permissions:
+  contents: read
+jobs:
+  pilot:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Record source and build isolated environment
+        run: |
+          set -euo pipefail
+          mkdir -p cloud-evidence
+          git rev-parse HEAD > cloud-evidence/commit.txt
+          ctx="$(mktemp -d)"
+          cat > "$ctx/Dockerfile" <<'EOF'
+          FROM python:3.10-slim
+          RUN pip install --no-cache-dir numpy==1.24.4 pandas==1.5.3 pytest==8.3.5
+          EOF
+          docker build -t rca12-pilot "$ctx"
+          docker image inspect rca12-pilot --format '{{.Id}}' > cloud-evidence/image-id.txt
+          docker run --rm --network none --read-only --cap-drop ALL --security-opt no-new-privileges rca12-pilot python -m pip freeze > cloud-evidence/dependencies.txt
+      - name: Synthetic leakage and metric tests
+        run: |
+          set -euo pipefail
+          docker run --rm --network none --read-only --cap-drop ALL --security-opt no-new-privileges --pids-limit 64 --memory 2g --cpus 2 --user "$(id -u):$(id -g)" --tmpfs /tmp:rw,noexec,nosuid,size=128m -e PYTHONPATH=/work -e PYTHONDONTWRITEBYTECODE=1 -e OPENBLAS_NUM_THREADS=1 -v "$PWD/scripts/audits/rca_12_pilot.py:/work/scripts/audits/rca_12_pilot.py:ro" -v "$PWD/tests/test_rca_12_pilot.py:/work/tests/test_rca_12_pilot.py:ro" rca12-pilot python -m pytest -q -p no:cacheprovider /work/tests/test_rca_12_pilot.py 2>&1 | tee cloud-evidence/tests.log
+      - name: Acquire frozen input blobs
+        run: |
+          set -euo pipefail
+          python scripts/audits/rca_12_acquire.py --manifest artifacts/manifests/RCA-12_FDG_Lang_pilot_manifest.json --out "$RUNNER_TEMP/rca12-input"
+          cp "$RUNNER_TEMP/rca12-input/verified_inputs.json" cloud-evidence/
+          cp "$RUNNER_TEMP/rca12-input/LICENSE" cloud-evidence/upstream-LICENSE.txt
+          cp artifacts/manifests/RCA-12_FDG_Lang_pilot_manifest.json cloud-evidence/
+          cp docs/audits/RCA-12_plan_e_feasibility_protocol_20261214.md cloud-evidence/
+      - name: Isolated development-only replay
+        run: |
+          set -euo pipefail
+          /usr/bin/time -v -o cloud-evidence/replay-resource.txt docker run --rm --network none --read-only --cap-drop ALL --security-opt no-new-privileges --pids-limit 64 --memory 5g --cpus 2 --user "$(id -u):$(id -g)" --tmpfs /tmp:rw,noexec,nosuid,size=128m -e PYTHONDONTWRITEBYTECODE=1 -e OPENBLAS_NUM_THREADS=1 -e OMP_NUM_THREADS=1 -v "$PWD/scripts/audits/rca_12_pilot.py:/work/pilot.py:ro" -v "$RUNNER_TEMP/rca12-input:/input:ro" -v "$PWD/cloud-evidence:/output:rw" rca12-pilot python /work/pilot.py --input /input --output /output 2>&1 | tee cloud-evidence/replay.log
+      - name: Evidence gate
+        run: |
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          e=json.loads(Path("cloud-evidence/RCA-12_evidence.json").read_text())
+          assert e["attempted_bugs"]==24 and e["eligible_bugs"]>=20
+          assert e["original_rca_test_cases_evaluated"]==0 and e["scientific_gate"]=="HOLD"
+          print("Pilot review only; no scientific pass.")
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: rca12-plan-e-${{ github.run_id }}
+          path: cloud-evidence/
+          retention-days: 14
+          if-no-files-found: error

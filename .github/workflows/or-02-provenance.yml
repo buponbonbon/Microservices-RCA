@@ -1,0 +1,52 @@
+name: OR-02 historical compatibility evidence audit
+on:
+  push:
+    branches: [research/or-02-evidence-reproduction]
+    paths:
+      - '.github/workflows/or-02-provenance.yml'
+      - 'scripts/audits/or_02_provenance.py'
+      - 'tests/test_or_02_provenance.py'
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Synthetic evidence checks
+        run: |
+          set -euo pipefail
+          mkdir -p cloud-evidence
+          git rev-parse HEAD > cloud-evidence/commit.txt
+          python --version > cloud-evidence/python.txt
+          python -m unittest discover -s tests -p 'test_or_0*_*.py' -v 2>&1 | tee cloud-evidence/tests.log
+          cp docs/audits/OR-02_provenance_reproduction_protocol_20261214.md cloud-evidence/
+      - name: Verify pinned historical records and public wheel metadata
+        run: |
+          set -euo pipefail
+          /usr/bin/time -v -o cloud-evidence/resource.txt python -m scripts.audits.or_02_provenance --download "$RUNNER_TEMP/development.jsonl" --output cloud-evidence/or02 2>&1 | tee cloud-evidence/audit.log
+      - name: Enforce reproduction boundary
+        run: |
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          e=json.loads(Path("cloud-evidence/or02/OR-02_evidence.json").read_text())
+          assert e["development_records"]==21490 and e["same_wheel_forward_failures"]==67
+          assert e["selected_failures"]<=8 and e["selected_controls"]<=8
+          assert e["new_package_executions"]==0 and e["validation_records_evaluated"]==0
+          assert e["historical_replay_authorized"] is False and e["scientific_gate"]=="HOLD"
+          print(e["decision"])
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: or02-provenance-${{ github.run_id }}
+          path: cloud-evidence/
+          retention-days: 14
+          if-no-files-found: error

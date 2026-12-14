@@ -83,3 +83,10 @@ No new RCA tuning, cohort expansion, result selection or publication claim. Pres
 - [Plan D fallback and portfolio review](audits/RCA-13_plan_d_fallback_and_portfolio_decision_20261214.md): desk review COMPLETE; original real-regression selective triage NO-GO for investment on current evidence; alternative operational validation-outcome framing HOLD pending distinct claim and data validation. No D experiment performed.
 - A/B/C+ disposition unchanged; no remaining original option meets scientific gate. Stop automatic fallback expansion. Recommend fresh oracle-first topic selection before new implementation.
 - Scientific gate HOLD, formal owner ratification not recorded, main untouched. No original RCA test access or new cohort, no new repository.
+
+
+## PORT-01 consolidated recommendation — 2026-12-14
+
+See [portfolio final decision](audits/PORT-01_final_portfolio_decision_20261214.md) and [verified artifact inventory](../artifacts/manifests/PORT-01_artifact_inventory_20261214.md).
+
+PORT-01 COMPLETE for consolidation and current artifact preservation. Plan A/B/C+/D/E and OR-01–05: STOP further investment under current proposed Q1 designs; OR-03 controlled diagnostic PASS remains valid in its selected scope; C+ confirmation did not meet the frozen screen. OR-04 read-only reanalysis reproduced identical JSON. All 19 currently listed Actions artifacts verified and bundled privately, including failed attempts. Scientific gate HOLD; no Q1-ready topic established, no new topic approved, no formal owner ratification, no main merge. No automatic OR-06, renewed RCA experiment, or forced manuscript combining unrelated units. Retain existing Q1/APC=0 goal unless owner explicitly changes it.

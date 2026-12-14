@@ -89,9 +89,21 @@ for r in selected:
      scales=[s for s in (1,1e3,1e6,1e9) if n==len(d) and int((a/s).between(metric["timestamp_min"],metric["timestamp_max"]).sum())==n]
      entry["trace_clock_diagnostic"].setdefault("alternatives",{})[alt]={"min":float(a.min()) if n else None,"max":float(a.max()) if n else None,"scales":scales}
     matches=[scale for scale in (1,1e3,1e6,1e9) if valid and int((t/scale).between(lo,hi).sum())==valid]
-    if len(matches)!=1:raise ValueError("Trace clock not uniquely compatible with metrics")
-    t=t/matches[0]
-    entry["trace_clock_diagnostic"]["scale"]=matches[0]
+    # Fourth-run evidence: display time is HH:MM; startTime is epoch microseconds.
+    # Require explicit independent millisecond clock agreement, no inferred offset.
+    if "startTime" not in d or "startTimeMillis" not in d:
+     raise ValueError("Missing explicit span clocks")
+    us=pd.to_numeric(d["startTime"],errors="coerce")
+    ms=pd.to_numeric(d["startTimeMillis"],errors="coerce")
+    if not np.isfinite(us).all() or not np.isfinite(ms).all():
+     raise ValueError("Nonfinite span clocks")
+    t=us/1e6
+    delta=(t-ms/1e3).abs()
+    entry["trace_clock_diagnostic"].update({"selected_clock":"startTime","scale":1e6,"max_clock_delta_seconds":float(delta.max()),"display_clock_ignored":True})
+    if not delta.le(.00101).all():
+     raise ValueError("Span microsecond/millisecond clocks disagree")
+    if not t.between(metric["timestamp_min"],metric["timestamp_max"]).all():
+     raise ValueError("Span starts outside observed metrics window")
    finite=int(np.isfinite(t).sum())
    feature={}
    if name=="metrics":

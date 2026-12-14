@@ -1,0 +1,49 @@
+name: OR-01 bounded oracle-first candidate audit
+on:
+  push:
+    branches: [research/oracle-first-reset]
+    paths:
+      - '.github/workflows/or-01-deplab.yml'
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Verify synthetic audit contracts
+        run: |
+          set -euo pipefail
+          mkdir -p cloud-evidence
+          git rev-parse HEAD > cloud-evidence/commit.txt
+          python --version > cloud-evidence/python.txt
+          python -m unittest discover -s tests -p test_or_01_deplab.py -v 2>&1 | tee cloud-evidence/tests.log
+          cp docs/audits/OR-01_oracle_first_scope_reset_20261214.md cloud-evidence/
+      - name: Read only pinned development JSONL
+        run: |
+          set -euo pipefail
+          /usr/bin/time -v -o cloud-evidence/resource.txt python -m scripts.audits.or_01_deplab --download "$RUNNER_TEMP/deplab-development.jsonl" --output cloud-evidence/or01 2>&1 | tee cloud-evidence/audit.log
+      - name: Evidence boundary
+        run: |
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          e=json.loads(Path("cloud-evidence/or01/OR-01_evidence.json").read_text())
+          assert e["integrity_pass"] and e["raw_records"]==21490
+          assert e["scientific_gate"]=="HOLD"
+          assert e["validation_records_evaluated"]==0 and e["new_package_executions"]==0
+          print("Technical support screen:",e["technical_support_screen"])
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: or01-deplab-${{ github.run_id }}
+          path: cloud-evidence/
+          retention-days: 14
+          if-no-files-found: error

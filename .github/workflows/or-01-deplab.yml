@@ -4,6 +4,8 @@ on:
     branches: [research/oracle-first-reset]
     paths:
       - '.github/workflows/or-01-deplab.yml'
+      - 'tests/test_or_01_deplab.py'
+      - 'scripts/audits/or_01_deplab.py'
 permissions:
   contents: read
 jobs:

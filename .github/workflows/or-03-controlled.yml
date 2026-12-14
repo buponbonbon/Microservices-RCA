@@ -1,0 +1,75 @@
+name: OR-03 controlled interpreter diagnostic
+on:
+  push:
+    branches: [research/or-03-controlled-runtime]
+    paths:
+      - '.github/workflows/or-03-controlled.yml'
+      - 'scripts/audits/or_03_*.py'
+      - 'tests/test_or_03_controlled.py'
+permissions:
+  contents: read
+  actions: read
+jobs:
+  diagnostic:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Preflight synthetic contracts
+        run: |
+          set -euo pipefail
+          mkdir -p cloud-evidence
+          git rev-parse HEAD > cloud-evidence/commit.txt
+          python -m unittest discover -s tests -p 'test_or_0*_*.py' -v 2>&1 | tee cloud-evidence/tests.log
+          cp docs/audits/OR-03_controlled_runtime_protocol_20261214.md cloud-evidence/
+          sha256sum scripts/audits/or_03_*.py > cloud-evidence/probe-and-runner-sha256.txt
+      - name: Acquire original frozen OR-02 evidence
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          gh api /repos/${{ github.repository }}/actions/artifacts/16742530329/zip > "$RUNNER_TEMP/or02.zip"
+          echo "9ac5c5fdc49c774cc759673b643478169f95c0e969acb49770b2fbe1af2b05da  $RUNNER_TEMP/or02.zip" | sha256sum -c -
+          python - <<'PY'
+          import os
+          from pathlib import Path
+          from scripts.audits.or_03_controlled import load_sample
+          s,w=load_sample(Path(os.environ["RUNNER_TEMP"])/"or02.zip")
+          print("Frozen sample verified:",len(s),"pairs,",len(w),"wheels")
+          PY
+      - name: Acquire and pin exact official runtime images
+        run: |
+          set -euo pipefail
+          for v in 3.13.14 3.14.6; do
+            tag="python:$v-slim-bookworm"
+            docker pull --platform linux/amd64 "$tag"
+            docker image inspect "$tag" --format '{{.Id}}' > "cloud-evidence/image-$v.id"
+            docker image inspect "$tag" --format '{{json .RepoDigests}}' > "cloud-evidence/image-$v.digests.json"
+          done
+      - name: Controlled no-network runtime diagnostic
+        run: |
+          set -euo pipefail
+          /usr/bin/time -v -o cloud-evidence/diagnostic-resource.txt python -m scripts.audits.or_03_controlled --archive "$RUNNER_TEMP/or02.zip" --work "$RUNNER_TEMP/or03-work" --output cloud-evidence/or03 --image-313 "$(cat cloud-evidence/image-3.13.14.id)" --image-314 "$(cat cloud-evidence/image-3.14.6.id)" 2>&1 | tee cloud-evidence/diagnostic.log
+      - name: Evidence boundary and scientific screen
+        run: |
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          e=json.loads(Path("cloud-evidence/or03/OR-03_evidence.json").read_text())
+          assert e["attempted_runs"]==64 and e["pairs"]==16 and e["wheels_verified"]==35
+          assert e["historical_reproduction"] is False and e["scientific_gate"]=="HOLD"
+          assert e["validation_records_evaluated"]==0 and e["prior_rca_test_cases_evaluated"]==0
+          print(e["decision"],"failure matches",e["matched_failure_pairs"],"control matches",e["matched_control_pairs"])
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: or03-controlled-${{ github.run_id }}
+          path: cloud-evidence/
+          retention-days: 14
+          if-no-files-found: error

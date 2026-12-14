@@ -64,16 +64,25 @@ for r in selected:
    # Inspect only one bounded batch, not full raw table. Values never exported.
    batch=next(pf.iter_batches(batch_size=4096));d=batch.to_pandas()
    raw=d[ts]
-   t=pd.to_numeric(raw,errors="coerce")
-   if name=="traces" and not np.isfinite(t).any():
-    parsed=pd.to_datetime(raw,errors="coerce",utc=True,format="mixed")
-    t=pd.Series(np.where(parsed.notna(),parsed.astype("int64")/1e9,np.nan),index=raw.index)
-   if name=="traces" and np.isfinite(t).any():
-    for scale in (1,1e3,1e6,1e9):
-     candidate=t/scale
-     if candidate.between(float(r["inject_time"])-86400,float(r["inject_time"])+86400).sum()==int(np.isfinite(t).sum()):
-      t=candidate;break
-    else:raise ValueError("Trace timestamp epoch incompatible with index anchor")
+   # Arrow datetime integer representation depends on resolution; convert explicitly.
+   if pd.api.types.is_datetime64_any_dtype(raw.dtype):
+    parsed=pd.to_datetime(raw,errors="coerce",utc=True)
+    t=pd.Series((parsed-pd.Timestamp("1970-01-01",tz="UTC")).dt.total_seconds(),index=raw.index)
+   else:
+    t=pd.to_numeric(raw,errors="coerce")
+    if name=="traces" and not np.isfinite(t).any():
+     parsed=pd.to_datetime(raw,errors="coerce",utc=True,format="mixed")
+     t=(parsed-pd.Timestamp("1970-01-01",tz="UTC")).dt.total_seconds()
+   if name=="traces":
+    # Diagnose against independently observed metrics clock, not an assumed anchor unit.
+    metric=entry["modalities"]["metrics"]
+    lo=metric["timestamp_min"]-86400;hi=metric["timestamp_max"]+86400
+    valid=int(np.isfinite(t).sum())
+    entry["trace_clock_diagnostic"]={"dtype":str(raw.dtype),"arrow_type":str(pf.schema_arrow.field(ts).type),"numeric_min":float(t.min()) if valid else None,"numeric_max":float(t.max()) if valid else None,"metric_clock_bounds":[lo,hi],"index_anchor":str(r["inject_time"])}
+    matches=[scale for scale in (1,1e3,1e6,1e9) if valid and int((t/scale).between(lo,hi).sum())==valid]
+    if len(matches)!=1:raise ValueError("Trace clock not uniquely compatible with metrics")
+    t=t/matches[0]
+    entry["trace_clock_diagnostic"]["scale"]=matches[0]
    finite=int(np.isfinite(t).sum())
    feature={}
    if name=="metrics":

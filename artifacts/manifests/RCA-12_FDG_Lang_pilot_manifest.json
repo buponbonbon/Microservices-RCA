@@ -1,0 +1,284 @@
+{
+  "repository": "agb94/FDG-artifact",
+  "commit": "5142005e7d9958d6f5b3f70ae7e6f30c4a179b9c",
+  "project": "Lang",
+  "bugs": [
+    1,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20,
+    21,
+    22,
+    24,
+    25,
+    26
+  ],
+  "files": [
+    {
+      "path": "LICENSE",
+      "sha": "73fd8ce7ee6757ed167c97638add6592f1f3f755",
+      "size": 1070
+    },
+    {
+      "path": "Defects4J-human-written-tests/data/coverage_matrix/Lang.tar.bz2aa",
+      "sha": "60d7fcf9037bc70a3d26fd810e6b359b969c149a",
+      "size": 12640428
+    },
+    {
+      "path": "Defects4J-human-written-tests/data/failing_tests/Lang/1",
+      "sha": "7599d7ac1b68d8dae3d4bdf1c89e278119a1aff5",
+      "size": 57
+    },
+    {
+      "path": "Defects4J-human-written-tests/data/buggy_methods/Lang-1",
+      "sha": "408a5bc4f41b1208a67448d0c9e82ced4c5eff5e",
+      "size": 75
+    },
+    {
+      "path": "Defects4J-human-written-tests/data/failing_tests/Lang/3",
+      "sha": "f43ebedcbeb9c9833a0468ffdfaf4cd8462d4dcf",
+      "size": 89
+    },
+    {
+      "path": "Defects4J-human-written-tests/data/buggy_methods/Lang-3",
+      "sha": "408a5bc4f41b1208a67448d0c9e82ced4c5eff5e",
+      "size": 75
+    },
+    {
+      "path": "Defects4J-human-written-tests/data/failing_tests/Lang/4",
+      "sha": "4647122325228797bc4e712de13c455e43eede82",
+      "size": 72
+    },
+    {
+      "path": "Defects4J-human-written-tests/data/buggy_methods/Lang-4",
+      "sha": "8dcefd669ec51ce3c3a333e550f3793e8f2616ae",
+      "size": 202
+    },
+    {
+      "path": "Defects4J-human-written-tests/data/failing_tests/Lang/5",
+      "sha": "35b0cc6d06465df100ad786bb8927e44b6929cf5",
+      "size": 52
+    },
+    {
+      "path": "Defects4J-human-written-tests/data/buggy_methods/Lang-5",
+      "sha": "39423fe66fc5715cf44aea3e783bd1f444ea0564",
+      "size": 66
+    },
+    {
+      "path": "Defects4J-human-written-tests/data/failing_tests/Lang/6",
+      "sha": "01dff523e7ee494ffdc7a3b53d805f6303883319",
+      "size": 65
+    },
+    {
+      "path": "Defects4J-human-written-tests/data/buggy_methods/Lang-6",
+      "sha": "47eb53ec4f530963768c1192f4ef60c09f1f4b6f",
+      "size": 115
+    },
+    {
+      "path": "Defects4J-human-written-tests/data/failing_tests/Lang/7",
+      "sha": "4b1a9b838bd26f99e971dc9904b91db8e1f35e6b",
+      "size": 62
+    },
+    {
+      "path": "Defects4J-human-written-tests/data/buggy_methods/Lang-7",
+      "sha": "fef64f6935aec75ee0a0f6bd21f1e345bc89270a",
+      "size": 154
+    },
+    {
+      "path": "Defects4J-human-written-tests/data/failing_tests/Lang/8",
+      "sha": "1e5c31ff299cbbd96ca0c4d4ff4a4bffebc44bfc",
+      "size": 166
+    },
+    {
+      "path": "Defects4J-human-written-tests/data/buggy_methods/Lang-8",
+      "sha": "d6edb13200c8cb6e1ab5c33dc0da4c1c94b24e2d",
+      "size": 309
+    },
+    {
+      "path": "Defects4J-human-written-tests/data/failing_tests/Lang/9",
+      "sha": "18d6c0fb845fa815118f10afdb319d0cc2f442aa",
+      "size": 130
+    },
+    {
+      "path": "Defects4J-human-written-tests/data/buggy_methods/Lang-9",
+      "sha": "6e77b86ebf8902d90b6acb2d8ab0f8fc892a932d",
+      "size": 52
+    },
+    {
+      "path": "Defects4J-human-written-tests/data/failing_tests/Lang/10",
+      "sha": "8ca6a4d67f2bcf810ec40adefce80e085ebe7f0a",
+      "size": 130
+    },
+    {
+      "path": "Defects4J-human-written-tests/data/buggy_methods/Lang-10",
+      "sha": "da89ef731823ec48c1d78ea22ee3aba56e412c45",
+      "size": 103
+    },
+    {
+      "path": "Defects4J-human-written-tests/data/failing_tests/Lang/11",
+      "sha": "5ed073401a035001558e15e01f6b719687fffb02",
+      "size": 58
+    },
+    {
+      "path": "Defects4J-human-written-tests/data/buggy_methods/Lang-11",
+      "sha": "492663942995058c4a8b1c08a4b261e779253929",
+      "size": 77
+    },
+    {
+      "path": "Defects4J-human-written-tests/data/failing_tests/Lang/12",
+      "sha": "1cbe0f21ddf963d3115bad93df7ff51d3f1e52c7",
+      "size": 120
+    },
+    {
+      "path": "Defects4J-human-written-tests/data/buggy_methods/Lang-12",
+      "sha": "5d32cb3f87b1ffd136875ebb7527f675bd59d7a9",
+      "size": 148
+    },
+    {
+      "path": "Defects4J-human-written-tests/data/failing_tests/Lang/13",
+      "sha": "724c968a94db7e78b0adf70ae73139df38af4eec",
+      "size": 83
+    },
+    {
+      "path": "Defects4J-human-written-tests/data/buggy_methods/Lang-13",
+      "sha": "0cfc084ab61a4b6b592e7e67d7e4c96fec679a1c",
+      "size": 251
+    },
+    {
+      "path": "Defects4J-human-written-tests/data/failing_tests/Lang/14",
+      "sha": "1adc21803a4857a26368224c97bc58ce69a37bc5",
+      "size": 64
+    },
+    {
+      "path": "Defects4J-human-written-tests/data/buggy_methods/Lang-14",
+      "sha": "92081b8bf47390e81bf25c7356238e13002da4b8",
+      "size": 94
+    },
+    {
+      "path": "Defects4J-human-written-tests/data/failing_tests/Lang/15",
+      "sha": "622157567cc682560718816af277c67c66dcd6d2",
+      "size": 131
+    },
+    {
+      "path": "Defects4J-human-written-tests/data/buggy_methods/Lang-15",
+      "sha": "daec5e50690e42a2edb8161999b91f04c7fc16fb",
+      "size": 245
+    },
+    {
+      "path": "Defects4J-human-written-tests/data/failing_tests/Lang/16",
+      "sha": "4b1a9b838bd26f99e971dc9904b91db8e1f35e6b",
+      "size": 62
+    },
+    {
+      "path": "Defects4J-human-written-tests/data/buggy_methods/Lang-16",
+      "sha": "408a5bc4f41b1208a67448d0c9e82ced4c5eff5e",
+      "size": 75
+    },
+    {
+      "path": "Defects4J-human-written-tests/data/failing_tests/Lang/17",
+      "sha": "83ba420261b5153d211bafd8665d89c91a316e37",
+      "size": 58
+    },
+    {
+      "path": "Defects4J-human-written-tests/data/buggy_methods/Lang-17",
+      "sha": "47eb53ec4f530963768c1192f4ef60c09f1f4b6f",
+      "size": 115
+    },
+    {
+      "path": "Defects4J-human-written-tests/data/failing_tests/Lang/18",
+      "sha": "1c03437e02777cc6411c4641e2f8dda21b85db78",
+      "size": 59
+    },
+    {
+      "path": "Defects4J-human-written-tests/data/buggy_methods/Lang-18",
+      "sha": "1b84a0e5d51711a759505c1af8fb9ffa454a6ecf",
+      "size": 60
+    },
+    {
+      "path": "Defects4J-human-written-tests/data/failing_tests/Lang/19",
+      "sha": "9145fd5ae96d1a9af5f8552973112807fee4ea93",
+      "size": 170
+    },
+    {
+      "path": "Defects4J-human-written-tests/data/buggy_methods/Lang-19",
+      "sha": "ab08b857d93072d79de277c4e1810ad5a4862496",
+      "size": 116
+    },
+    {
+      "path": "Defects4J-human-written-tests/data/failing_tests/Lang/20",
+      "sha": "1c13bcc8d29a2547c35ab468d82cc1ab778a2cb1",
+      "size": 121
+    },
+    {
+      "path": "Defects4J-human-written-tests/data/buggy_methods/Lang-20",
+      "sha": "fd6159552f9938a2bd1ddd8b6d87582d8808dfc3",
+      "size": 149
+    },
+    {
+      "path": "Defects4J-human-written-tests/data/failing_tests/Lang/21",
+      "sha": "4aab5950f13069f0ebed0d1471871f79968cbcb2",
+      "size": 67
+    },
+    {
+      "path": "Defects4J-human-written-tests/data/buggy_methods/Lang-21",
+      "sha": "15ca38c7e6c6ca794a81cf22f362927027fea91c",
+      "size": 98
+    },
+    {
+      "path": "Defects4J-human-written-tests/data/failing_tests/Lang/22",
+      "sha": "f5249d4f3b91f090b9e9c0eca609e0e5624316b7",
+      "size": 123
+    },
+    {
+      "path": "Defects4J-human-written-tests/data/buggy_methods/Lang-22",
+      "sha": "b44534e3149188e0bd87764a34dce2ae22603811",
+      "size": 65
+    },
+    {
+      "path": "Defects4J-human-written-tests/data/failing_tests/Lang/24",
+      "sha": "d418f57c1a85e04efbc74913e4ea79b37573b1df",
+      "size": 58
+    },
+    {
+      "path": "Defects4J-human-written-tests/data/buggy_methods/Lang-24",
+      "sha": "a0c0189fdcaa95ae83c6ce61c32fa725773e3b49",
+      "size": 71
+    },
+    {
+      "path": "Defects4J-human-written-tests/data/failing_tests/Lang/25",
+      "sha": "c437a8ef3077454019f2b2b5e473d92fabd8baa6",
+      "size": 77
+    },
+    {
+      "path": "Defects4J-human-written-tests/data/buggy_methods/Lang-25",
+      "sha": "48143d652de7c724bfd8858a120bf1c072789e26",
+      "size": 72
+    },
+    {
+      "path": "Defects4J-human-written-tests/data/failing_tests/Lang/26",
+      "sha": "5c9b33ec5a7bc4e22ff46ccac8a9b9b8cbfcab42",
+      "size": 60
+    },
+    {
+      "path": "Defects4J-human-written-tests/data/buggy_methods/Lang-26",
+      "sha": "2a739ab3ef9a406f35574997c7c09626e03e4f32",
+      "size": 70
+    }
+  ],
+  "scope": "development only; no FDG precomputed results; archive author release for replication; raw redistribution not authorized"
+}

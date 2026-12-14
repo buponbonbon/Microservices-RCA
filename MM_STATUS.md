@@ -1,9 +1,6 @@
-# MM status — 2026-12-14
-
-- Scope: mandatory multimodal Microservice RCA; original Q1/APC=0 objective.
-- MM-00 scope reset: COMPLETE, prior results archived. See docs/research/MM_RESTART_PLAN.md.
-- MM-01: RUNNING — real dataset smoke, pinned source revision at acquisition, group split manifest, six training-only cases (two per RE2 system), inspect metric/log/trace features. No training or measured SOTA results yet. Script scripts/audits/mm_01_data_smoke.py, workflow .github/workflows/mm-01-data.yml.
-- Active Actions run: https://github.com/buponbonbon/Microservices-RCA/actions/runs/49313000297 (executed commit 2c9a90369cafc7d6cd419b20b36a0242980ec0c0). Inspect job and artifact before any new launch. If failed, fix actual cause without changing scope or selecting by outcomes.
-- MM-02–05: pending. Next after successful smoke: validate full sample service/time mapping; reproduce TORAI/multisource BARO and strongest feasible comparable baselines; no result claim until actual evidence.
-- No held-out telemetry downloaded by design, no main changes. Prior PORT-01 negative/positive results retained.
-- Recurring research task created to progress from HEAD, avoid duplicate jobs and write results. GPU/local machine availability unverified; use CPU first.
+# MM status — 2026-12-15
+- Scope: mandatory multimodal RCA; Q1/APC=0. MM-00 complete.
+- MM-01 remains FAIL / repair verification pending. First run 49313000297 artifact 16772533140; second run [49338360828](https://github.com/buponbonbon/Microservices-RCA/actions/runs/49338360828) artifact 16782328461 (13062 bytes, SHA256 f4aef6410de9567b0573a031f982a25f0929897f591e91515defc28a854d86e5; downloaded, hash and CRC verified).
+- Second run at ac7311880932dc0ec5d6bc68a3f55b3ecd9af7fb: 2/6 passed (SS metrics/logs); 4/6 failed (OB/TT trace timestamp epoch incompatible with index anchor). Metrics/logs successfully read for all six. No training; zero heldout telemetry downloaded per artifact.
+- Repair commit 639b4a401cc4545408f64b62622de8370d802e8a: explicitly convert datetime resolution to seconds, compare trace clock to observed metric clock rather than assuming index anchor units, record Arrow dtype and numeric range and require unique scaling. This is a diagnostic repair, not validated alignment. Push-triggered workflow configured; new run not yet visible at last check.
+- Next: inspect Actions for repair commit, verify artifact, then check exact time overlap, anchor units and service mapping before MM-02. If clock still fails, inspect recorded diagnostics and source schema, do not guess offset. MM-02–05 pending. No main changes or paid resources.

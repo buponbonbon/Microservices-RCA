@@ -1,0 +1,23 @@
+# MM-06 — retained-evidence reproduction and preservation (2026-12-15)
+Read-only scientific follow-up to the terminal MM-05 HOLD at f764e39562ce81f07a0ba96d9154e3f49ce730bf. MM-06 is a documentation/reproduction checkpoint, not a new experimental phase or a revision to the frozen rule. No active Actions at preflight; main unchanged. No new telemetry, no test access, no tuning, no new model selection, no baseline reexecution.
+## Actual independent replay
+Downloaded the 32 missing ZIPs in the two committed receipt registries and reused the 2 already retained ZIPs (manifest and pilot). All 34 original archives, 4,052,323 bytes, 290 nested ZIP members: SHA256, CRC, embedded commits and train/validation membership checks passed. 147 RE2 train records (146 strictly supported), 147 corresponding raw-train records, 66 RE2 validation cases in 22 groups; train/validation groups disjoint. Replayed validation range accounting: 25,467,388 bytes, 1,701 requests, 285 unique selected members. No raw validation or original test telemetry downloaded. The original freeze file at 252fec5191ca21a90ac633d40d65589c857baa84 is byte-identical to the current file, blob 5aac9361b26801f0093abcfd938f519c9e699fc4.
+A minimal independent reconstruction of the fixed feature transforms and estimators from mm_03d.py, mm_03d_revision.py, mm_05_freeze.py and mm_05_score.py at the pinned source commit was executed locally, not a new model search. Python 3.13.5 vs original 3.12.16; NumPy 2.3.5, SciPy 1.17.0 and sklearn 1.8.0, single-thread BLAS. All 21/21 rebuilt model serialized byte sizes and SHA256s matched the original frozen registry. Only after all model hashes matched, re-scored retained validation features and recounted official rankings. Recreated all 330 incident-condition rows × 9 methods (2,970 ranks), private validation_ledger.json SHA256 801f69ddcf6d076926c828bdf931796326bdd2c7bc997f37a99b11919e8c3156 exactly matched original byte-for-byte. Replay wall 13.064 seconds in local container (not a benchmark). No untrusted pickle deserialization. Replay code SHA256 5cb1fb08529743154d4ed9b12ca287e3309fdba15a220409f69366b2975c31a5, integrity report SHA256 4eedea8f84a748e3db4a20804145f1927348e350a60253341eae8133d57a3348.
+## Reconfirmed frozen decision
+| Method | Clean hits/66 | Four stress hits/264 |
+|---|---:|---:|
+| REV |53|215|
+| TORAI |47|192|
+| MS_BARO |49|198|
+| B_M |54|216|
+| B_ML |53|207|
+| B_MT |53|211|
+| B_CHECK |53|212|
+| MARGIN |52|212|
+| LAG |52|208|
+
+Independently recounted all ten frozen predicates. Nine pass; positive_B_M fails (7 wins, 8 losses; -0.3788 pp stressed, -1.5152 pp clean). REV vs TORAI +9.0909 pp clean and +8.7121 pp stress, +7.5758/+8.3333 crediting official exceptions on supported inputs. No change to thresholds. HOLD reproduced. The 330 repeated condition records are not independent experiments. A replay of retained derived inputs and official rankings does not independently validate original preprocessing, newly rerun upstream baselines, establish cross-corpus generalization or prove global SOTA/novelty. See original decision and prior-art limitations.
+## Private preservation
+Delivered user private archive MM06_Reproduction_Evidence_20261215.zip (4,046,748 bytes; SHA256 52b4822acea6762c327a5a876aa938297db8ce83b8fecad157ecdcf392903e04), 38 entries: 34 original registered ZIPs, replay.py, integrity.json, reproduced validation_ledger.json, README.txt. Outer CRC verified. Scope is the two receipt registries, not all historical Actions artifacts or full Git repository, no original raw telemetry or original serialized estimators. No case-level archive or private ledger uploaded to GitHub; source rights unchanged, no public redistribution authorization inferred.
+## Next scientific action
+No unfinished training under MM-05. Preserve terminal HOLD, validation spent, original test (72 total, 57 RE2) and all RE3 telemetry unopened. Any further multimodal model research requires a new prospective protocol with genuinely distinct mechanism and untouched evaluation evidence, not retuning the current validation failure cases or consuming original test to rescue REV. A metrics-only pivot is not permitted by user scope. Candidate future direction: conditional utility of logs/traces when metrics are insufficient, with a label-free confidence/coverage selector, controlled metrics degradation designed before new evaluation, fixed same-learner ablation, and compatible independent corpus feasibility. This is a research hypothesis only, not an authorized new experiment, novelty claim or proposed change to MM-05. No Codex run or DOT configuration change here.

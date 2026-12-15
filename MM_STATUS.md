@@ -90,3 +90,7 @@ Runs 49526367745, 49526612966, 49526910472, 49527746543 retained partial failure
 
 ## MM-03D · first round done
 180 fits, 2964 seed-ensemble rankings, no seed disagreement. LOCAL clean 47/57 equals TORAI, BOOST 53/57. Strict processed path and separate RAW/DIRECTED. See MM_03D_ROUND1.md. No live jobs.
+
+
+## MM-03D · completed, MM-04 analysis
+Round 2 complete, 135 fits. Both rounds exhausted. REV 54/57 clean, B_ML 53/57, TORAI 47/57, MS_BARO 45/57. Proceed with fixed evidence and prior-art comparison only. No live jobs or validation/test access.

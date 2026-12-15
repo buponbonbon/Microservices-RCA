@@ -32,7 +32,7 @@ def spans(df,ob):
     d=df[valid].copy()
     if ob: d['serviceName']=d.serviceName.replace({'frontendservice':'frontend'})
     d['post']=d.t>=0
-    d['us']=np.log1p(d.duration)
+    d['us']=np.log1p(d.duration.astype('float64'))
     d['bad']=d.statusCode.between(400,599).astype(float)
     activity={}
     for s,g in d.groupby('serviceName'):
@@ -65,6 +65,7 @@ def main(manifest,shard,out):
     files={s.rfilename:s for s in info.siblings}
     errors=0
     for i,c in enumerate(cases):
+        if c['system']!='TT': continue
         row=dict(case=c['case'],files={},logs={},traces={},edges=[],errors={})
         for mod,cols in [('logs',['timestamp','container_name','message']),
                          ('traces',['startTime','startTimeMillis','traceID','spanID','parentSpanID','serviceName','duration','statusCode'])]:
@@ -101,6 +102,17 @@ def main(manifest,shard,out):
                 errors+=1
                 import traceback
                 print('failed',i,mod,type(exc).__name__,traceback.extract_tb(exc.__traceback__)[-1].lineno,flush=True)
+        # Nonfinite measurements are missing, never serialize NaN as a number.
+        missing=Counter()
+        for source in ('logs','traces','edges'):
+            vectors=row[source] if source=='edges' else row[source].values()
+            for vec in vectors:
+                for j,x in enumerate(vec):
+                    if isinstance(x,float) and not np.isfinite(x):
+                        missing[source+str(j)]+=1
+                        vec[j]=None
+        row['missing']=dict(missing)
+        print('undefined',row['missing'],flush=True)
         with (out/'raw.jsonl').open('a') as f: print(json.dumps(row,allow_nan=False),file=f)
         print(i,c['system'],len(row['logs']),len(row['traces']),len(row['edges']),row['errors'],flush=True)
     if errors: raise RuntimeError('Raw input failures')

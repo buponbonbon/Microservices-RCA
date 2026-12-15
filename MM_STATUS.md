@@ -86,3 +86,7 @@ Run 49527746543 found 258 nonfinite timestamps, 3 blank, no reversal in OB pilot
 
 ## MM-03C · complete with recorded failures, MM-03D active
 Runs 49526367745, 49526612966, 49526910472, 49527746543 retained partial failures, 49527356951 and 49528021913 successful. See MM_03C_RESULTS.md and digest registry. Strict support 146/147 incl all 57 development cases. Both official methods evaluated, four TORAI assertions. No live extraction.
+
+
+## MM-03D · first round done
+180 fits, 2964 seed-ensemble rankings, no seed disagreement. LOCAL clean 47/57 equals TORAI, BOOST 53/57. Strict processed path and separate RAW/DIRECTED. See MM_03D_ROUND1.md. No live jobs.

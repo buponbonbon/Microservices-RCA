@@ -1,0 +1,51 @@
+name: MM-03C clock and ARMOR source audit
+on:
+  push:
+    branches: [research/mm-restart]
+    paths:
+      - '.github/workflows/mm-03c-probe.yml'
+      - 'scripts/audits/mm_03c_probe.py'
+permissions:
+  contents: read
+  actions: read
+jobs:
+  features:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    env:
+      HF_HUB_DISABLE_TELEMETRY: '1'
+      HF_HUB_DISABLE_IMPLICIT_TOKEN: '1'
+      OPENBLAS_NUM_THREADS: '1'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Install and test feature contract
+        run: |
+          set -euo pipefail
+          mkdir -p cloud-evidence/mmraw
+          git rev-parse HEAD > cloud-evidence/commit.txt
+          pip install numpy==1.26.4 pandas==2.2.3 pyarrow==19.0.1 huggingface_hub==0.29.3
+          pip freeze > cloud-evidence/dependencies.txt
+          python -m unittest discover -s tests -p test_mm_03c_probe.py -v 2>&1 | tee cloud-evidence/tests.log
+      - name: Retrieve verified original manifest
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          gh api /repos/${{ github.repository }}/actions/artifacts/16837696255/zip > "$RUNNER_TEMP/mm01.zip"
+          echo "424bd9925b4c577e4b3cae7c535375cef03a4badf46b7bc96be4d55d68c1b3a0  $RUNNER_TEMP/mm01.zip" | sha256sum -c -
+      - name: Inspect source and isolated clock
+        run: |
+          set -euo pipefail
+          cp "$RUNNER_TEMP/mm01.zip" manifest.zip
+          python -u -m scripts.audits.mm_03c_probe | tee cloud-evidence/probe.txt
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: mmprobe-${{ github.run_id }}
+          path: cloud-evidence/
+          retention-days: 14

@@ -70,3 +70,7 @@ Processed job 49526367745 active, seven shards past upstream install. Separate r
 
 ## MM-03C · selective TT recovery
 Raw run 49526612966 failed on strict JSON nonfinite at first TT row in six jobs. All seven ZIPs CRC and digest verified, retain 102 OB/SS rows. Shard 3 success. Recovery restricts to 45 TT rows, records nulls and counts, forces double log duration. Processed 49526367745 still active. Six local tests passed.
+
+
+## MM-03C · raw provenance
+Recovery 49526910472 retained all 45 TT records. Job 152480746793 failed one raw log two-sided window check, no replacement. All 13 raw archives verified by CRC and digest. Exclude raw status features across systems, TT has no observed status codes, 2052 edges with undefined change. Numeric latency and counts remain usable. Processed run 49526367745 underway.

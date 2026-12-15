@@ -1,0 +1,32 @@
+name: MM08-A2 AnoMod archive feasibility
+on:
+  push:
+    branches: [research/mm-08-telemetry]
+    paths:
+      - '.github/workflows/mm08-anomod-probe.yml'
+      - 'scripts/audits/anomod_archive_probe.py'
+permissions:
+  contents: read
+jobs:
+  anomod:
+    runs-on: ubuntu-22.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Verify archive and inspect inventory
+        run: |
+          set -euo pipefail
+          mkdir -p cloud-evidence/mm08-anomod
+          git rev-parse HEAD > cloud-evidence/commit.txt
+          python -m scripts.audits.anomod_archive_probe cloud-evidence/mm08-anomod "$RUNNER_TEMP/anomod" 2>&1 | tee cloud-evidence/run.log
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: mm08-anomod-${{ github.run_id }}
+          path: cloud-evidence/
+          retention-days: 14

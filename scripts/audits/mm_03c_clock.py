@@ -14,7 +14,13 @@ def sorted_cut(d,a,metric=False):
           'reversals',int((t.diff()<0).sum()),'duplicates',int(t.duplicated().sum()),flush=True)
     d=d[~blank].copy()
     d['time']=pd.to_numeric(d.time,errors='coerce')
-    if not np.isfinite(d.time).all(): raise ValueError('unresolved missing timestamp')
+    if not np.isfinite(d.time).all():
+        if not metric: raise ValueError('unresolved missing timestamp')
+        d=d[np.isfinite(d.time)]
+        inside=d.time.between(a-120,a+120,inclusive='left')
+        grid=np.sort(d.time[inside].to_numpy())
+        print('sensitivity only, timed observations',len(grid),flush=True)
+        if not np.array_equal(grid,np.arange(a-120,a+120)): raise ValueError('Incomplete exact 1Hz grid')
     d=d.drop_duplicates().sort_values('time',kind='stable')
     inside=d.time.between(a-120,a+120,inclusive='left')
     if d.time[inside].duplicated().any(): raise ValueError('conflicting timestamp')

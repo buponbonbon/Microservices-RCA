@@ -78,3 +78,7 @@ Recovery 49526910472 retained all 45 TT records. Job 152480746793 failed one raw
 
 ## MM-03C · clock audit
 Probe 49527356951 completed. One TT log has 146141 rows but 0/0 inside the window, so mask it without offsets. ARMOR v2 MD5 matched, D1/D2 pickle pipeline only. Processed 49526367745 shard 3 failed invalid metric time in one OB case. Reread only this incident under the same 20 MB cap, no timestamp imputation, preserve failures.
+
+
+## MM-03C · fit-only clock sensitivity
+Run 49527746543 found 258 nonfinite timestamps, 3 blank, no reversal in OB pilot repeat. Strict primary retains the failure. Check if independently timed rows alone provide the entire unique 240-point grid for sensitivity only. Tests accepted 240 points and rejected 239. Same 20 MB range limit, this one incident only, no imputation.

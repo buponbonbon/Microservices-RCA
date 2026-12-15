@@ -74,3 +74,7 @@ Raw run 49526612966 failed on strict JSON nonfinite at first TT row in six jobs.
 
 ## MM-03C · raw provenance
 Recovery 49526910472 retained all 45 TT records. Job 152480746793 failed one raw log two-sided window check, no replacement. All 13 raw archives verified by CRC and digest. Exclude raw status features across systems, TT has no observed status codes, 2052 edges with undefined change. Numeric latency and counts remain usable. Processed run 49526367745 underway.
+
+
+## MM-03C · clock audit
+Probe 49527356951 completed. One TT log has 146141 rows but 0/0 inside the window, so mask it without offsets. ARMOR v2 MD5 matched, D1/D2 pickle pipeline only. Processed 49526367745 shard 3 failed invalid metric time in one OB case. Reread only this incident under the same 20 MB cap, no timestamp imputation, preserve failures.

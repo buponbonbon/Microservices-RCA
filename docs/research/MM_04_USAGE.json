@@ -1,0 +1,452 @@
+[
+  {
+    "fold": 0,
+    "n": 60,
+    "blocks": {
+      "metric": {
+        "splits": 183,
+        "changed_rank": 39,
+        "lost": 34,
+        "gained": 0,
+        "lost_clean": 7,
+        "lost_by_regime": [
+          7,
+          7,
+          6,
+          7,
+          7
+        ]
+      },
+      "log": {
+        "splits": 41,
+        "changed_rank": 0,
+        "lost": 0,
+        "gained": 0,
+        "lost_clean": 0,
+        "lost_by_regime": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "trace": {
+        "splits": 118,
+        "changed_rank": 0,
+        "lost": 0,
+        "gained": 0,
+        "lost_clean": 0,
+        "lost_by_regime": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "margin": {
+        "splits": 14,
+        "changed_rank": 0,
+        "lost": 0,
+        "gained": 0,
+        "lost_clean": 0,
+        "lost_by_regime": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "lag": {
+        "splits": 22,
+        "changed_rank": 0,
+        "lost": 0,
+        "gained": 0,
+        "lost_clean": 0,
+        "lost_by_regime": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "joint": {
+        "splits": 36,
+        "changed_rank": 0,
+        "lost": 0,
+        "gained": 0,
+        "lost_clean": 0,
+        "lost_by_regime": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      }
+    }
+  },
+  {
+    "fold": 1,
+    "n": 60,
+    "blocks": {
+      "metric": {
+        "splits": 197,
+        "changed_rank": 33,
+        "lost": 24,
+        "gained": 3,
+        "lost_clean": 4,
+        "lost_by_regime": [
+          4,
+          6,
+          4,
+          5,
+          5
+        ]
+      },
+      "log": {
+        "splits": 73,
+        "changed_rank": 2,
+        "lost": 0,
+        "gained": 0,
+        "lost_clean": 0,
+        "lost_by_regime": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "trace": {
+        "splits": 65,
+        "changed_rank": 1,
+        "lost": 0,
+        "gained": 0,
+        "lost_clean": 0,
+        "lost_by_regime": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "margin": {
+        "splits": 50,
+        "changed_rank": 2,
+        "lost": 0,
+        "gained": 0,
+        "lost_clean": 0,
+        "lost_by_regime": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "lag": {
+        "splits": 24,
+        "changed_rank": 2,
+        "lost": 0,
+        "gained": 0,
+        "lost_clean": 0,
+        "lost_by_regime": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "joint": {
+        "splits": 74,
+        "changed_rank": 2,
+        "lost": 0,
+        "gained": 0,
+        "lost_clean": 0,
+        "lost_by_regime": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      }
+    }
+  },
+  {
+    "fold": 2,
+    "n": 60,
+    "blocks": {
+      "metric": {
+        "splits": 181,
+        "changed_rank": 26,
+        "lost": 26,
+        "gained": 0,
+        "lost_clean": 5,
+        "lost_by_regime": [
+          5,
+          7,
+          4,
+          5,
+          5
+        ]
+      },
+      "log": {
+        "splits": 73,
+        "changed_rank": 0,
+        "lost": 0,
+        "gained": 0,
+        "lost_clean": 0,
+        "lost_by_regime": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "trace": {
+        "splits": 91,
+        "changed_rank": 0,
+        "lost": 0,
+        "gained": 0,
+        "lost_clean": 0,
+        "lost_by_regime": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "margin": {
+        "splits": 20,
+        "changed_rank": 0,
+        "lost": 0,
+        "gained": 0,
+        "lost_clean": 0,
+        "lost_by_regime": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "lag": {
+        "splits": 46,
+        "changed_rank": 0,
+        "lost": 0,
+        "gained": 0,
+        "lost_clean": 0,
+        "lost_by_regime": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "joint": {
+        "splits": 66,
+        "changed_rank": 0,
+        "lost": 0,
+        "gained": 0,
+        "lost_clean": 0,
+        "lost_by_regime": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      }
+    }
+  },
+  {
+    "fold": 3,
+    "n": 60,
+    "blocks": {
+      "metric": {
+        "splits": 180,
+        "changed_rank": 31,
+        "lost": 31,
+        "gained": 0,
+        "lost_clean": 6,
+        "lost_by_regime": [
+          6,
+          7,
+          7,
+          6,
+          5
+        ]
+      },
+      "log": {
+        "splits": 71,
+        "changed_rank": 0,
+        "lost": 0,
+        "gained": 0,
+        "lost_clean": 0,
+        "lost_by_regime": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "trace": {
+        "splits": 108,
+        "changed_rank": 0,
+        "lost": 0,
+        "gained": 0,
+        "lost_clean": 0,
+        "lost_by_regime": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "margin": {
+        "splits": 25,
+        "changed_rank": 0,
+        "lost": 0,
+        "gained": 0,
+        "lost_clean": 0,
+        "lost_by_regime": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "lag": {
+        "splits": 33,
+        "changed_rank": 0,
+        "lost": 0,
+        "gained": 0,
+        "lost_clean": 0,
+        "lost_by_regime": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "joint": {
+        "splits": 58,
+        "changed_rank": 0,
+        "lost": 0,
+        "gained": 0,
+        "lost_clean": 0,
+        "lost_by_regime": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      }
+    }
+  },
+  {
+    "fold": 4,
+    "n": 45,
+    "blocks": {
+      "metric": {
+        "splits": 178,
+        "changed_rank": 37,
+        "lost": 35,
+        "gained": 2,
+        "lost_clean": 8,
+        "lost_by_regime": [
+          8,
+          5,
+          8,
+          8,
+          6
+        ]
+      },
+      "log": {
+        "splits": 69,
+        "changed_rank": 6,
+        "lost": 6,
+        "gained": 0,
+        "lost_clean": 2,
+        "lost_by_regime": [
+          2,
+          0,
+          2,
+          2,
+          0
+        ]
+      },
+      "trace": {
+        "splits": 97,
+        "changed_rank": 3,
+        "lost": 3,
+        "gained": 0,
+        "lost_clean": 1,
+        "lost_by_regime": [
+          1,
+          0,
+          1,
+          1,
+          0
+        ]
+      },
+      "margin": {
+        "splits": 30,
+        "changed_rank": 3,
+        "lost": 3,
+        "gained": 0,
+        "lost_clean": 1,
+        "lost_by_regime": [
+          1,
+          0,
+          1,
+          1,
+          0
+        ]
+      },
+      "lag": {
+        "splits": 34,
+        "changed_rank": 0,
+        "lost": 0,
+        "gained": 0,
+        "lost_clean": 0,
+        "lost_by_regime": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "joint": {
+        "splits": 64,
+        "changed_rank": 3,
+        "lost": 3,
+        "gained": 0,
+        "lost_clean": 1,
+        "lost_by_regime": [
+          1,
+          0,
+          1,
+          1,
+          0
+        ]
+      }
+    }
+  }
+]

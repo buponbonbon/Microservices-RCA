@@ -94,3 +94,7 @@ Runs 49526367745, 49526612966, 49526910472, 49527746543 retained partial failure
 
 ## MM-03D · completed, MM-04 analysis
 Round 2 complete, 135 fits. Both rounds exhausted. REV 54/57 clean, B_ML 53/57, TORAI 47/57, MS_BARO 45/57. Proceed with fixed evidence and prior-art comparison only. No live jobs or validation/test access.
+
+
+## MM-04 · bounded validation warranted, scientific HOLD
+REV clean +12.28 pp and stressed +7.46 pp over TORAI on 19 groups, +0.88 pp stressed against B_ML in a single incident. Source review complete with documented unsupported comparators. MM-05 restricted validation check only after freeze. No test access. No live jobs.

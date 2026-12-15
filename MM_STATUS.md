@@ -58,3 +58,7 @@
 
 ## MM-03C · cohort verified, Codex executing
 Verified MM01 run 49449023260 archive 16837696255 by digest and CRC. Direct enumeration 147 RE2 train cases in 49 groups. See [protocol](docs/research/MM_03C_PROTOCOL.md). No active run at handoff HEAD a9ac1fa, latest five branch runs complete. No new model score. DOT monitor only.
+
+
+## MM-03C · extraction submitted
+Local four feature and intervention tests passed. Seven shards x21 cases, five processed regimes, two official functions. No raw inputs exported. Inspect Actions, no score assumed.

@@ -1,0 +1,61 @@
+name: MM08-A3 AnoMod selective telemetry feasibility
+on:
+  push:
+    branches: [research/mm-08-telemetry]
+    paths:
+      - '.github/workflows/mm08-anomod-selective.yml'
+      - 'scripts/audits/anomod_selective_probe.py'
+permissions:
+  contents: read
+concurrency:
+  group: mm08-anomod-selective-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  selective:
+    runs-on: ubuntu-22.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Verify selective audit contract
+        run: |
+          set -euo pipefail
+          mkdir -p cloud-evidence/mm08-anomod-selective
+          git rev-parse HEAD > cloud-evidence/commit.txt
+          python -m pip install numpy==2.3.5 pandas==2.2.3
+          python - <<'PY' | tee cloud-evidence/tests.log
+          import io, zipfile
+          from scripts.audits.anomod_selective_probe import classify,run_key,read_member
+          b=io.BytesIO()
+          with zipfile.ZipFile(b,"w") as z:
+              z.writestr("SN_data/metric_data/sample_metrics_20260101T120000Z/a.csv","time,cpu\n1,2\n")
+              z.writestr("SN_data/coverage_data/sample/metadata.txt","target: example")
+              z.writestr("TT_data/api_responses/sample/metadata.json","{}")
+              z.writestr("TT_data/log_data/sample/.hidden.txt","hidden")
+              z.writestr("TT_data/log_data/sample/manifest.json",'{"run_id":"x","target_service":"y"}')
+          with zipfile.ZipFile(b) as z:
+              a,c,d,e,f=z.infolist()
+              assert classify(a)==("SN_data","M","sample_metrics_20260101T120000Z")
+              assert all(classify(i) is None for i in (c,d,e))
+              assert run_key("SN_data","M","sample_metrics_20260101T120000Z")=="sample"
+              assert run_key("TT_data","T","sample")=="sample"
+              assert read_member(z,a,False)["header_columns"]==["time","cpu"]
+              x=read_member(z,f,True)
+              assert x["keys"]==["run_id","target_service"] and x["crc_verified"]
+              assert "x" not in x.values() and "y" not in x.values()
+          print("Scope exclusions, run-key normalization, selected CRC/header and metadata keys PASS")
+          PY
+      - name: Verify selected AnoMod members and pairing
+        run: |
+          set -euo pipefail
+          python -m scripts.audits.anomod_selective_probe cloud-evidence/mm08-anomod-selective "$RUNNER_TEMP/anomod" 2>&1 | tee cloud-evidence/run.log
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: mm08-anomod-selective-${{ github.run_id }}
+          path: cloud-evidence/
+          retention-days: 14

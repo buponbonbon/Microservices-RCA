@@ -1,0 +1,68 @@
+{
+  "val10.zip": {
+    "artifact": 16874120181,
+    "run": 49529884680,
+    "commit": "da26289d3febd51c67dcd77816ce2454f39f2fcf",
+    "sha256": "92828bedd47c31c67285a181abaf3c6db78ae91e342276b85c30742a8034c6fa"
+  },
+  "val7.zip": {
+    "artifact": 16873640939,
+    "run": 49529884680,
+    "commit": "da26289d3febd51c67dcd77816ce2454f39f2fcf",
+    "sha256": "670b35cb86081773eb8b64e63900ea2a0f0cd6dbf247e5197ea86a62edcf4a91"
+  },
+  "val9.zip": {
+    "artifact": 16873557059,
+    "run": 49529884680,
+    "commit": "da26289d3febd51c67dcd77816ce2454f39f2fcf",
+    "sha256": "59620dae283ac06cf04346411faa545845bc961254d8fb9ae73a16d9df6da2b8"
+  },
+  "val5.zip": {
+    "artifact": 16873492000,
+    "run": 49529884680,
+    "commit": "da26289d3febd51c67dcd77816ce2454f39f2fcf",
+    "sha256": "c961fac81933b4f91debe50fd800e212699caee1c5c02877b906fca0393e1a25"
+  },
+  "val4.zip": {
+    "artifact": 16873342513,
+    "run": 49529884680,
+    "commit": "da26289d3febd51c67dcd77816ce2454f39f2fcf",
+    "sha256": "223d30fbcd2f2e075806c6f2a770a5c0499b84cadd3997e4b11100325ae4f8a6"
+  },
+  "val3.zip": {
+    "artifact": 16873312486,
+    "run": 49529884680,
+    "commit": "da26289d3febd51c67dcd77816ce2454f39f2fcf",
+    "sha256": "a0f254a5ed87bc137c45f1d702b99a767b113f6ab8b50f7fd32cd31f68c7d817"
+  },
+  "val1.zip": {
+    "artifact": 16872898549,
+    "run": 49529884680,
+    "commit": "da26289d3febd51c67dcd77816ce2454f39f2fcf",
+    "sha256": "a730da74019c55622cb4a90b71e0fb98f836ae519dea6cbd5895ebe75d6b48ca"
+  },
+  "val2.zip": {
+    "artifact": 16872522711,
+    "run": 49529884680,
+    "commit": "da26289d3febd51c67dcd77816ce2454f39f2fcf",
+    "sha256": "6c2e500453f24287ef92dabe839bf8951d2be589012b53557574e46ecd8e2a9f"
+  },
+  "val0.zip": {
+    "artifact": 16871868697,
+    "run": 49529884680,
+    "commit": "da26289d3febd51c67dcd77816ce2454f39f2fcf",
+    "sha256": "ac5a1fb40068bd78f993d52ba21a1ad9fe78909671f4beef59545e40811274d3"
+  },
+  "val8.zip": {
+    "artifact": 16871783986,
+    "run": 49529884680,
+    "commit": "da26289d3febd51c67dcd77816ce2454f39f2fcf",
+    "sha256": "a432d3a4ec41fdf10386a01626f2545393135f4b9dc777d1b4eb9adab9e26456"
+  },
+  "val6.zip": {
+    "artifact": 16871654099,
+    "run": 49529884680,
+    "commit": "da26289d3febd51c67dcd77816ce2454f39f2fcf",
+    "sha256": "8ec575bd444de3a89494e0e7fad678071ae3459b15c2296c2ed8bc29c1b79a74"
+  }
+}

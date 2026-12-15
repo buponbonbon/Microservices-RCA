@@ -1,9 +1,26 @@
 # Multimodal RCA checkpoint · research/mm-restart · 2026-12-15
 
-MM-05 · validation submitted
+MM-05 · validation closed · test sealed
 
-Pre-access freeze 252fec5191ca21a90ac633d40d65589c857baa84. 11 validation-only shards, no test reader. No tuning or alternative selection.
+**HOLD, stop under the frozen rule.** MM-03C, MM-03D (both rounds), MM-04 and MM-05 validation executed. [Decision](MM_05_DECISION.md). Validation 53/66 clean and 215/264 stressed for REV, TORAI 47/66 and 192/264, MS_BARO 49/66 and 198/264, boosted metrics only 54/66 and 216/264. Only the positive stress delta versus metrics condition failed. Validation spent, original test and RE3 telemetry untouched. No further search, model switch, test run, manuscript or main merge. No active research jobs.
 
-Inspect `gh run list -b research/mm-restart -w mm-05-validation.yml --limit 1`. Verify all resulting ZIP digests and inventories before scoring with frozen models. Never duplicate this pass.
+Freeze 252fec5191ca21a90ac633d40d65589c857baa84 before da26289d3febd51c67dcd77816ce2454f39f2fcf. Run 49529884680 complete with shard 7 failure (152491122348), 11 verified ZIPs, 65/66 supported, unsupported case counted. Earlier train jobs 49526367745, 49526612966, 49526910472 partial, 49527356951 probe success, 49527746543 strict failure and 49528021913 sensitivity success. All jobs stopped. MM_03C_RECEIPTS.json and MM_05_RECEIPTS.json contain exact IDs and digests. 14 tests passed. Both rounds exhausted. Next permitted action under this protocol is read-only reproduction. No unfinished training, tuning or test access.
 
-Prior verified run 49480788853, artifact 16850743661. Preserve all historical negatives. No test or original validation access. Do not duplicate live jobs. See MM_CODEX_CONTINUOUS_HANDOFF_20261215.md.
+See [replay](MM_REPLAY_20261215.md) for environment and full commands. From private archive directories, check `python -m scripts.audits.mm_05_recount evidence fitted`. For fresh replay from retained artifacts use
+
+```bash
+export OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 OMP_NUM_THREADS=1
+python -m scripts.audits.mm_03c_verify evidence --fetch
+python -m scripts.audits.mm_03d evidence fitted
+python -m scripts.audits.mm_03d_revision evidence fitted
+python -m scripts.audits.mm_04 evidence fitted
+python -m scripts.audits.mm_04_attribution evidence fitted
+python -m scripts.audits.mm_05_freeze evidence locked
+cmp locked/freeze.json docs/research/MM_05_FREEZE.json
+python -m scripts.audits.mm_05_score evidence locked fitted --fetch
+python -m scripts.audits.mm_05_recount evidence fitted
+```
+
+No search or retrigger. Do not interpret bootstrap intervals as confirmatory. Any future model work would need a new scientifically justified protocol. Preserve this HOLD and negative history.
+
+Prior verified run 49480788853, artifact 16850743661. Preserve all historical negatives. Validation used once. No test access. Do not duplicate live jobs. See MM_CODEX_CONTINUOUS_HANDOFF_20261215.md.

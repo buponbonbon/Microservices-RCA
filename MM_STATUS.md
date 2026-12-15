@@ -106,3 +106,7 @@ Training-only 21 model digests reproduced byte-for-byte. No holdout telemetry ac
 
 ## MM-05 · validation submitted
 Pre-access freeze 252fec5191ca21a90ac633d40d65589c857baa84. 11 validation-only shards, no test reader. No tuning or alternative selection.
+
+
+## MM-05 · validation closed · test sealed
+**HOLD, stop under the frozen rule.** MM-03C, MM-03D (both rounds), MM-04 and MM-05 validation executed. [Decision](docs/research/MM_05_DECISION.md). Validation 53/66 clean and 215/264 stressed for REV, TORAI 47/66 and 192/264, MS_BARO 49/66 and 198/264, boosted metrics only 54/66 and 216/264. Only the positive stress delta versus metrics condition failed. Validation spent, original test and RE3 telemetry untouched. No further search, model switch, test run, manuscript or main merge. No active research jobs.

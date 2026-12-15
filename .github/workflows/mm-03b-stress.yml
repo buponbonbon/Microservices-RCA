@@ -1,0 +1,67 @@
+name: MM-03B matched official stress
+on:
+  push:
+    branches: [research/mm-restart]
+    paths:
+      - '.github/workflows/mm-03b-stress.yml'
+      - 'scripts/audits/mm_03b_official_stress.py'
+permissions:
+  contents: read
+  actions: read
+jobs:
+  official:
+    runs-on: ubuntu-22.04
+    timeout-minutes: 45
+    env:
+      OPENBLAS_NUM_THREADS: '1'
+      OMP_NUM_THREADS: '1'
+      MKL_NUM_THREADS: '1'
+      MPLBACKEND: Agg
+      PYTHONHASHSEED: '0'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: phamquiluan/RCAEval
+          ref: eeadab4f797ed7a0012958fb86f0e4af621ddba6
+          path: upstream
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.8'
+      - name: Install exact author environment and patch
+        run: |
+          set -euo pipefail
+          mkdir -p cloud-evidence/mm03b-stress
+          git rev-parse HEAD > cloud-evidence/commit.txt
+          git -C upstream rev-parse HEAD > cloud-evidence/upstream-commit.txt
+          test "$(cat cloud-evidence/upstream-commit.txt)" = eeadab4f797ed7a0012958fb86f0e4af621ddba6
+          python -m pip install -r upstream/requirements_torai.lock
+          python -m pip install pyarrow==17.0.0
+          SITE="$(python -c 'import site; print(site.getsitepackages()[0])')"
+          cp upstream/lib/causallearn/utils/PCUtils/SkeletonDiscovery.py "$SITE/causallearn/utils/PCUtils/SkeletonDiscovery.py"
+          cp upstream/lib/causallearn/graph/GraphClass.py "$SITE/causallearn/graph/GraphClass.py"
+          sha256sum upstream/requirements_torai.lock upstream/lib/causallearn/utils/PCUtils/SkeletonDiscovery.py upstream/lib/causallearn/graph/GraphClass.py > cloud-evidence/source-hashes.txt
+          python -m pip freeze > cloud-evidence/dependencies.txt
+          PYTHONPATH="$PWD/upstream:$PWD" python -c 'from RCAEval.e2e.torai import torai; from RCAEval.e2e.baro import mmbaro; from causallearn.utils.PCUtils.SkeletonDiscovery import local_skeleton_discovery'
+          python -m unittest discover -s tests -p test_mm_02c_matched.py -v 2>&1 | tee cloud-evidence/tests.log
+      - name: Retrieve verified development manifests
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          gh api /repos/${{ github.repository }}/actions/artifacts/16837696255/zip > "$RUNNER_TEMP/manifest.zip"
+          gh api /repos/${{ github.repository }}/actions/artifacts/16845140028/zip > "$RUNNER_TEMP/baseline.zip"
+      - name: Run matched telemetry stress comparison
+        run: |
+          set -euo pipefail
+          export PYTHONPATH="$PWD/upstream:$PWD"
+          /usr/bin/time -v -o cloud-evidence/resources.txt python -m scripts.audits.mm_03b_official_stress --baseline "$RUNNER_TEMP/baseline.zip" --manifest "$RUNNER_TEMP/manifest.zip" --out cloud-evidence/mm03b-stress 2>&1 | tee cloud-evidence/run.log
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: mm03b-stress-${{ github.run_id }}
+          path: cloud-evidence/
+          retention-days: 14

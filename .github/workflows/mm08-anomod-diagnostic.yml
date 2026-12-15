@@ -1,0 +1,54 @@
+name: MM08-A2R AnoMod directory diagnosis
+on:
+  push:
+    branches: [research/mm-08-telemetry]
+    paths:
+      - '.github/workflows/mm08-anomod-diagnostic.yml'
+      - 'scripts/audits/anomod_directory_diagnostic.py'
+permissions:
+  contents: read
+jobs:
+  diagnostic:
+    runs-on: ubuntu-22.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Validate diagnostic contract
+        run: |
+          set -euo pipefail
+          mkdir -p cloud-evidence/mm08-anomod-diagnostic
+          git rev-parse HEAD > cloud-evidence/commit.txt
+          python -m pip install numpy==2.3.5 pandas==2.2.3
+          python - <<'PY' | tee cloud-evidence/tests.log
+          import io, zipfile, warnings
+          from scripts.audits.anomod_directory_diagnostic import inspect_directory
+          warnings.filterwarnings("ignore", message="Duplicate name")
+          b=io.BytesIO()
+          with zipfile.ZipFile(b,"w") as z:
+              z.writestr("a/", "")
+              z.writestr("a/", "")
+              z.writestr("a/x.csv","x")
+              z.writestr("a/x.csv","y")
+              z.writestr("../unsafe","z")
+          with zipfile.ZipFile(b) as z:
+              d=inspect_directory(z)
+              assert d["member_count"]==5 and d["unique_member_count"]==3
+              assert d["duplicate_file_names"]==1 and d["duplicate_directory_only_names"]==1
+              assert d["unsafe_members"]==1 and not d["checks"]["unique"] and not d["checks"]["safe"]
+          print("Duplicate directory, duplicate file and unsafe path contracts PASS")
+          PY
+      - name: Identify exact failed directory constraint
+        run: |
+          set -euo pipefail
+          python -m scripts.audits.anomod_directory_diagnostic cloud-evidence/mm08-anomod-diagnostic "$RUNNER_TEMP/anomod-diagnostic" 2>&1 | tee cloud-evidence/run.log
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: mm08-anomod-diagnostic-${{ github.run_id }}
+          path: cloud-evidence/
+          retention-days: 14

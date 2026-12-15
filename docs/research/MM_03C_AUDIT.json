@@ -1,0 +1,138 @@
+{
+  "systems": {
+    "OB": {
+      "n": 57,
+      "logs_indexed": 57,
+      "logs_raw_supported": 57,
+      "traces_indexed": 57,
+      "traces_raw_supported": 57,
+      "events": 1595430,
+      "markers": 0,
+      "severity": 154,
+      "spans": 3703987,
+      "excluded": 650,
+      "duplicates": 0,
+      "cross": 1591659,
+      "raw_files": 114,
+      "raw_bytes": 578240590,
+      "candidate_rows": 782,
+      "root_covered": 56,
+      "raw_outside": 0,
+      "ambiguous_prefix_pairs": 54,
+      "three_source_rows": 505,
+      "any_M": 56,
+      "any_L": 56,
+      "any_T": 56
+    },
+    "SS": {
+      "n": 45,
+      "logs_indexed": 45,
+      "logs_raw_supported": 45,
+      "traces_indexed": 0,
+      "traces_raw_supported": 0,
+      "events": 644645,
+      "markers": 189,
+      "severity": 43273,
+      "raw_files": 45,
+      "raw_bytes": 43772960,
+      "candidate_rows": 675,
+      "root_covered": 45,
+      "raw_outside": 0,
+      "ambiguous_prefix_pairs": 225,
+      "three_source_rows": 0,
+      "any_M": 45,
+      "any_L": 45,
+      "any_T": 0
+    },
+    "TT": {
+      "n": 45,
+      "logs_indexed": 45,
+      "logs_raw_supported": 44,
+      "traces_indexed": 45,
+      "traces_raw_supported": 45,
+      "events": 1614409,
+      "markers": 15,
+      "severity": 740,
+      "spans": 4931808,
+      "excluded": 481,
+      "duplicates": 0,
+      "cross": 931498,
+      "edges5": 2052,
+      "edges6": 2052,
+      "raw_files": 90,
+      "raw_bytes": 855155896,
+      "candidate_rows": 3060,
+      "root_covered": 45,
+      "raw_outside": 0,
+      "ambiguous_prefix_pairs": 0,
+      "three_source_rows": 822,
+      "any_M": 45,
+      "any_L": 45,
+      "any_T": 45
+    }
+  },
+  "clocks": {
+    "('OB', 'metric', 240, 120, 0)": 56,
+    "('OB', 'logts', 16, 8, 0)": 56,
+    "('OB', 'tracets_err', 16, 8, 0)": 56,
+    "('OB', 'tracets_lat', 16, 8, 0)": 56,
+    "('SS', 'metric', 240, 120, 0)": 45,
+    "('SS', 'logts', 16, 8, 0)": 45,
+    "('TT', 'metric', 240, 120, 0)": 45,
+    "('TT', 'logts', 16, 8, 0)": 45,
+    "('TT', 'tracets_err', 16, 8, 0)": 45,
+    "('TT', 'tracets_lat', 16, 8, 0)": 45
+  },
+  "calls": {
+    "TORAI_OK": 726,
+    "TORAI_absent": 9,
+    "TORAI_outside": 0,
+    "MS_BARO_OK": 730,
+    "MS_BARO_absent": 5,
+    "MS_BARO_outside": 0,
+    "TORAI_no_input": 5,
+    "MS_BARO_no_input": 5,
+    "TORAI_FAILED": 4
+  },
+  "members": 642,
+  "pilot_overlap_verified": 190,
+  "ranges": [
+    48247371,
+    3784
+  ],
+  "issues": [
+    [
+      "re2ob_checkoutservice_mem_2",
+      "clean",
+      "ValueError Invalid time"
+    ],
+    [
+      "re2ob_checkoutservice_mem_2",
+      "log_loss",
+      "ValueError Invalid time"
+    ],
+    [
+      "re2ob_checkoutservice_mem_2",
+      "trace_half",
+      "ValueError Invalid time"
+    ],
+    [
+      "re2ob_checkoutservice_mem_2",
+      "delay",
+      "ValueError Invalid time"
+    ],
+    [
+      "re2ob_checkoutservice_mem_2",
+      "conflict",
+      "ValueError Invalid time"
+    ]
+  ],
+  "raw_issues": [
+    [
+      "re2tt_ts-order-service_delay_1",
+      {
+        "logs": "AssertionError"
+      }
+    ]
+  ]
+}

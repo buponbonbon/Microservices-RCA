@@ -126,3 +126,65 @@ for r in selected:
  print(r["dataset"],entry["status"],list(entry["modalities"]),flush=True)
 save("summary.json",{"source_revision":rev,"attempted":len(results),"passed":sum(r["status"]=="PASS" for r in results),"no_training":True,"heldout_telemetry_downloaded":0,"scope":"bounded feature schema smoke; no RCA scores; timestamp units/service mapping not yet validated"})
 if any(r["status"]!="PASS" for r in results):raise SystemExit(1)
+
+# Full-window development-only audit; no model fitting or rank evaluation.
+# Fixed 120s before/after injection, half-open windows, no inferred clock offsets.
+def full_audit(r):
+ import pyarrow.parquet as pq
+ case=r["case"]
+ anchor=float(r["inject_time"])
+ if not 1e9<anchor<2e9: raise ValueError("Index anchor not epoch seconds")
+ lo,hi=anchor-120,anchor+120
+ out={"case":case,"dataset":r["dataset"],"anchor":anchor,"window_seconds":120,"modalities":{}}
+ sets={}
+ for name in ["metrics","logs"]+(["traces"] if r["has_traces"] else []):
+  p,prov=get(case+"/"+name+".parquet",120_000_000)
+  pf=pq.ParquetFile(p)
+  if pf.metadata.num_rows>5_000_000: raise ValueError("Row cap exceeded")
+  counts=Counter(); before=Counter(); after=Counter(); total=0; invalid=0; min_t=float("inf"); max_t=-float("inf")
+  for batch in pf.iter_batches(batch_size=16384):
+   d=batch.to_pandas(); total+=len(d)
+   if name=="traces":
+    t=pd.to_numeric(d.startTime,errors="coerce")/1e6
+    ms=pd.to_numeric(d.startTimeMillis,errors="coerce")/1e3
+    if not (t-ms).abs().le(.00101).all(): raise ValueError("Full span clock mismatch")
+   else:
+    raw=d["timestamp" if name=="logs" else "time"]
+    t=(pd.to_datetime(raw,utc=True,errors="coerce")-pd.Timestamp("1970-01-01",tz="UTC")).dt.total_seconds() if pd.api.types.is_datetime64_any_dtype(raw.dtype) else pd.to_numeric(raw,errors="coerce")
+   valid=np.isfinite(t); invalid+=int((~valid).sum())
+   if valid.any(): min_t=min(min_t,float(t[valid].min()));max_t=max(max_t,float(t[valid].max()))
+   pre=valid&(t>=lo)&(t<anchor);post=valid&(t>=anchor)&(t<hi)
+   if name=="metrics":
+    for c in d.columns:
+     if c=="time":continue
+     v=pd.to_numeric(d[c],errors="coerce")
+     before[c]+=int((pre&np.isfinite(v)).sum());after[c]+=int((post&np.isfinite(v)).sum())
+     # Retain exact column names; no guessed service normalization.
+   else:
+    key="container_name" if name=="logs" else "serviceName"
+    s=d[key].fillna("").astype(str)
+    before.update(s[pre].value_counts().to_dict());after.update(s[post].value_counts().to_dict())
+    if name=="logs":
+     counts["nonempty_messages"]+=int((post&d.message.fillna("").astype(str).str.len().gt(0)).sum())
+    else:
+     counts["finite_duration"]+=int((post&np.isfinite(pd.to_numeric(d.duration,errors="coerce"))).sum())
+     counts["nonempty_parent"]+=int((post&d.parentSpanID.fillna("").astype(str).str.len().gt(0)).sum())
+  sets[name]=set(before)|set(after)
+  out["modalities"][name]={**prov,"rows":total,"invalid_clock":invalid,"clock_min":min_t if total>invalid else None,"clock_max":max_t if total>invalid else None,"pre_counts":dict(before),"post_counts":dict(after),"feature_counts":dict(counts)}
+  if total!=pf.metadata.num_rows or invalid or not sum(before.values()) or not sum(after.values()): raise ValueError("Incomplete clock/window coverage: "+name)
+ # Exact matching and delimiter-prefix candidates only, no label-driven mapping.
+ names=(sets.get("logs",set())|sets.get("traces",set()))-{""}
+ mapping={c:sorted(s for s in names if c==s or any(c.startswith(s+sep) for sep in ("_","-",".",":"))) for c in sets["metrics"]}
+ out["mapping_candidates"]=mapping
+ out["log_trace_exact_overlap"]=sorted(sets.get("logs",set())&sets.get("traces",set()))
+ out["unmapped_metric_columns"]=sorted(c for c,v in mapping.items() if not v)
+ out["ambiguous_metric_columns"]=sorted(c for c,v in mapping.items() if len(v)>1)
+ out["status"]="REVIEW_MAPPING"
+ return out
+full=[]
+for r in selected:
+ try: full.append(full_audit(r))
+ except Exception as e: full.append({"case":r["case"],"dataset":r["dataset"],"status":"FAIL","error":str(e)[:500]})
+ save("full_window_audit.json",full)
+save("full_window_summary.json",{"attempted":len(full),"window_audited":sum(e["status"]=="REVIEW_MAPPING" for e in full),"mapping_validated":False,"heldout_telemetry_downloaded":0,"no_training":True})
+if any(e["status"]=="FAIL" for e in full):raise SystemExit(1)

@@ -1,0 +1,51 @@
+name: MM-02A baseline diagnostic
+on:
+  push:
+    branches: [research/mm-restart]
+    paths:
+      - '.github/workflows/mm-02a-baselines.yml'
+      - 'scripts/audits/mm_02a_baseline_smoke.py'
+      - 'tests/test_mm_02a_baselines.py'
+permissions:
+  contents: read
+  actions: read
+jobs:
+  baseline:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    env:
+      HF_HUB_DISABLE_TELEMETRY: '1'
+      HF_HUB_DISABLE_IMPLICIT_TOKEN: '1'
+      OPENBLAS_NUM_THREADS: '1'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Baseline contract tests
+        run: |
+          set -euo pipefail
+          mkdir -p cloud-evidence
+          git rev-parse HEAD > cloud-evidence/commit.txt
+          pip install numpy==1.26.4 pandas==2.2.3 pyarrow==19.0.1 huggingface_hub==0.29.3
+          pip freeze > cloud-evidence/dependencies.txt
+          python -m unittest discover -s tests -p 'test_mm_02a_baselines.py' -v 2>&1 | tee cloud-evidence/tests.log
+      - name: Acquire verified feature and manifest archives
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          gh api /repos/${{ github.repository }}/actions/artifacts/16838991181/zip > "$RUNNER_TEMP/features.zip"
+          gh api /repos/${{ github.repository }}/actions/artifacts/16837696255/zip > "$RUNNER_TEMP/manifest.zip"
+      - name: Execute fixed baseline ranking and TORAI metadata audit
+        run: |
+          set -euo pipefail
+          /usr/bin/time -v -o cloud-evidence/resources.txt python -m scripts.audits.mm_02a_baseline_smoke --features "$RUNNER_TEMP/features.zip" --manifest "$RUNNER_TEMP/manifest.zip" --out cloud-evidence/mm02a-evidence.json 2>&1 | tee cloud-evidence/run.log
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: mm02a-baselines-${{ github.run_id }}
+          path: cloud-evidence/
+          retention-days: 14

@@ -102,3 +102,7 @@ REV clean +12.28 pp and stressed +7.46 pp over TORAI on 19 groups, +0.88 pp stre
 
 ## MM-05 · frozen before validation
 Training-only 21 model digests reproduced byte-for-byte. No holdout telemetry accessed yet. See MM_05_PROTOCOL.md. Selection budget zero.
+
+
+## MM-05 · validation submitted
+Pre-access freeze 252fec5191ca21a90ac633d40d65589c857baa84. 11 validation-only shards, no test reader. No tuning or alternative selection.

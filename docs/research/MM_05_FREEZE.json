@@ -1,0 +1,92 @@
+{
+  "python": "3.12.16",
+  "numpy": "2.3.5",
+  "sklearn": "1.8.0",
+  "train_sha256": "b2e84dcb0c139c092d4afb88b461e3330ca14fee8593c22311f171ca042c627e",
+  "models": {
+    "REV_17.pkl": [
+      304546,
+      "edd607b00465ef0fb3a84dbf5eee7e04c9e0fed7bca8769f3f6659e3d26cf854"
+    ],
+    "REV_29.pkl": [
+      304546,
+      "fce125c5d01dee387c8c44262dab351dbf70472f50deddf4f6b2f43ab175cb88"
+    ],
+    "REV_43.pkl": [
+      304547,
+      "a14af4cf6f28e87135f5379b276d89445810609e048080ec04c4edb96aa4a666"
+    ],
+    "B_M_17.pkl": [
+      138720,
+      "d1d011230d2d0b9e3836546101b67f73c4e242fb32c01ec29a734e46552f35b2"
+    ],
+    "B_M_29.pkl": [
+      138720,
+      "88adc5eb305660fd53b1b024047c8da88ebe375f6b110f67d7f34dded598410d"
+    ],
+    "B_M_43.pkl": [
+      138721,
+      "27cb81735a48046854d1c830b2b1bf5b5f312dd6b9bb39a629502ce6e442afd0"
+    ],
+    "B_ML_17.pkl": [
+      217645,
+      "8966f478459da567db40c157c309ee5577e9a4e41ec62d4644bc8ce3948f96ee"
+    ],
+    "B_ML_29.pkl": [
+      217645,
+      "8cd567c29709d38578021213a9b1eeec243d1849badde880029860cb08569509"
+    ],
+    "B_ML_43.pkl": [
+      217646,
+      "46cf9c524a4d4cf858d684d34afdaa040217e94fb92fb2be5dcd03e53be9fcb9"
+    ],
+    "B_MT_17.pkl": [
+      213581,
+      "12afa37d99167fc3335459e393dcd8261d7bbc5befc9f31b8238d1f52099bcb0"
+    ],
+    "B_MT_29.pkl": [
+      213581,
+      "d4e4ad8eaa53b8f41d2882c0daa46a0852a058aad4bf74c30aced8d35fb2ab56"
+    ],
+    "B_MT_43.pkl": [
+      213582,
+      "8f889a3c02223dcbee7bbae000d715a236177611cbd9ddce0f9d4177a00f3bb8"
+    ],
+    "B_CHECK_17.pkl": [
+      292174,
+      "7ec349bd6cac7ae3b85a2d68c8e908601bd41c2409610c916f8a634b40d0ce27"
+    ],
+    "B_CHECK_29.pkl": [
+      292174,
+      "fc24bbad8eeceda2f981351ceb29d7939e218387d64b616aa4e41d589c2a12d2"
+    ],
+    "B_CHECK_43.pkl": [
+      292175,
+      "7e1b6e61c48a8236243fca0f3526a26bb80351921e6325380e9349dd577a3c69"
+    ],
+    "MARGIN_17.pkl": [
+      298136,
+      "cf0d5c02732385a5aaa92db42e3c68e4665c10e2418ccb8256b1d17c93c29211"
+    ],
+    "MARGIN_29.pkl": [
+      298136,
+      "1fdb10b5ca45d5239aa508d13e3c2ef22cb76c526b67664522ffd0d2469c19cd"
+    ],
+    "MARGIN_43.pkl": [
+      298137,
+      "511a98362b1e8b0901aef8b936312df8cf03618a5c810e27f30ad86f671924bc"
+    ],
+    "LAG_17.pkl": [
+      298248,
+      "67545dcdb233cd7c9e83a26515ea49540c2ba3ec7e2e50d18f77aeee20a14946"
+    ],
+    "LAG_29.pkl": [
+      298248,
+      "acf0932a03b2acd809bd86725fbcdb5fac7ea41d57be0015f5dfbdd6d8a489d6"
+    ],
+    "LAG_43.pkl": [
+      298249,
+      "d4dcffeaab778e553217cb9ebb4fa60a79d442cd278e8c08989007b2de57151d"
+    ]
+  }
+}

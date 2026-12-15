@@ -98,3 +98,7 @@ Round 2 complete, 135 fits. Both rounds exhausted. REV 54/57 clean, B_ML 53/57, 
 
 ## MM-04 · bounded validation warranted, scientific HOLD
 REV clean +12.28 pp and stressed +7.46 pp over TORAI on 19 groups, +0.88 pp stressed against B_ML in a single incident. Source review complete with documented unsupported comparators. MM-05 restricted validation check only after freeze. No test access. No live jobs.
+
+
+## MM-05 · frozen before validation
+Training-only 21 model digests reproduced byte-for-byte. No holdout telemetry accessed yet. See MM_05_PROTOCOL.md. Selection budget zero.

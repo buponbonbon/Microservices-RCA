@@ -62,3 +62,7 @@ Verified MM01 run 49449023260 archive 16837696255 by digest and CRC. Direct enum
 
 ## MM-03C · extraction submitted
 Local four feature and intervention tests passed. Seven shards x21 cases, five processed regimes, two official functions. No raw inputs exported. Inspect Actions, no score assumed.
+
+
+## MM-03C · raw increment
+Processed job 49526367745 active, seven shards past upstream install. Separate raw log/trace workflow with six local tests across two suites. No raw content exported. No scores yet.

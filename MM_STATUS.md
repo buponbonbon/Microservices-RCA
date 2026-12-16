@@ -170,3 +170,7 @@ See [MM_06_REPRODUCTION_20261215.md](docs/research/MM_06_REPRODUCTION_20261215.m
 ## 2026-12-16 • MM09A-R prospective freeze
 
 Original 1/5 HOLD retained. Both predecessor ZIPs verified. See docs/research/MM_09AR_FREEZE.md. Next run pinned metadata preparation then 12 bounded training shards. No scores or new telemetry yet.
+
+## 2026-12-16 • MM09A-R execution
+
+Freeze 30cc94a. Five local contracts pass. Run python3 -m scripts.audits.mm09r -1 then supply pin/r-1.json and run python3 -m scripts.audits.mm09r N for N=0..11 via mm09r.yml. Verify run artifacts before any fitting.

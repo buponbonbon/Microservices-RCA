@@ -1,0 +1,48 @@
+name: MM09R bounded training inventory
+on:
+  push:
+    branches: [research/mm-08-telemetry]
+    paths: ['.github/workflows/mm09r.yml']
+permissions:
+  contents: read
+concurrency: mm09r
+jobs:
+  pin:
+    runs-on: ubuntu-22.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: |
+          python3 -m unittest discover -s tests -p test_mm09r.py
+          python3 -m scripts.audits.mm09r -1
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: pin
+          path: out/
+          retention-days: 30
+  train:
+    needs: pin
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [0,1,2,3,4,5,6,7,8,9,10,11]
+    timeout-minutes: 20
+    runs-on: ubuntu-22.04
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@v4
+        with:
+          name: pin
+          path: pin
+      - run: python3 -m scripts.audits.mm09r ${{ matrix.shard }}
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: shard-${{ matrix.shard }}
+          path: out/
+          retention-days: 30

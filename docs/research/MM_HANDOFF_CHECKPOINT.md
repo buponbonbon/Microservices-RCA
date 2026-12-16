@@ -24,3 +24,7 @@ python -m scripts.audits.mm_05_recount evidence fitted
 No search or retrigger. Do not interpret bootstrap intervals as confirmatory. Any future model work would need a new scientifically justified protocol. Preserve this HOLD and negative history.
 
 Prior verified run 49480788853, artifact 16850743661. Preserve all historical negatives. Validation used once. No test access. Do not duplicate live jobs. See MM_CODEX_CONTINUOUS_HANDOFF_20261215.md.
+
+## 2026-12-16 • MM09A-R prospective freeze
+
+Original 1/5 HOLD retained. Both predecessor ZIPs verified. See docs/research/MM_09AR_FREEZE.md. Next run pinned metadata preparation then 12 bounded training shards. No scores or new telemetry yet.

@@ -1,3 +1,13 @@
+# Multimodal RCA status · 16 December 2026
+
+**MM09A-R and MM09B executed. MM10 NO-GO for test advancement.** Independent chronological validation achieved 18/20 top-1 for 2_C_FULL vs 14/20 for boosted metrics and 19/20 for both plain concatenation controls. Strongest clean fusion wins. No positive block lower bound. Missing 66 counts against all methods. Error 73 ranks the correct service second. Validation spent. No tuning, no more jobs, no access to 81–100, RCAEval test or RE3. Preserve earlier negative evidence below.
+
+[Scientific decision](docs/research/MM10_DECISION.md) · [Complete paired evidence](docs/research/MM10_VALIDATION.json) · [Replay](docs/research/MM09_10_REPLAY.md) · [Verified Actions artifact](https://github.com/buponbonbon/Microservices-RCA/actions/runs/49723469246/artifacts/16964888855)
+
+Pre-access code 1d9d629dbc541e868b156788b046ad267938c1a9. Inventory 49710825021. Upstream 49717138969. Frozen replay 49719282866. Independent receipt verification 49723469246, 17 tests passed, all 15 model hashes and both decision tables match. Only offline verification is needed for this completed package. Archive expires 2027-03-16. No main merge.
+
+---
+
 # MM status — 2026-12-15
 - Scope: mandatory multimodal RCA; Q1/APC=0. MM-00 complete.
 - MM-01 remains FAIL / repair verification pending. First run 49313000297 artifact 16772533140; second run [49338360828](https://github.com/buponbonbon/Microservices-RCA/actions/runs/49338360828) artifact 16782328461 (13062 bytes, SHA256 f4aef6410de9567b0573a031f982a25f0929897f591e91515defc28a854d86e5; downloaded, hash and CRC verified).

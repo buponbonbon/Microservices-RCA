@@ -1,0 +1,105 @@
+{
+  "all": {
+    "n": 53,
+    "targets": {
+      "ts-auth-service": 9,
+      "ts-order-service": 7,
+      "ts-route-service": 15,
+      "ts-train-service": 11,
+      "ts-travel-service": 11
+    },
+    "disappeared": {
+      "0": 1,
+      "1": 2,
+      "2": 7,
+      "3": 9,
+      "4": 3,
+      "5": 8,
+      "6": 12,
+      "7": 7,
+      "10": 1,
+      "11": 3
+    },
+    "silent": {
+      "14": 1,
+      "16": 4,
+      "17": 2,
+      "18": 8,
+      "19": 9,
+      "20": 11,
+      "21": 6,
+      "22": 7,
+      "23": 1,
+      "25": 3,
+      "26": 1
+    },
+    "uniquely_disappearing_root": 2,
+    "pre_trace": 48,
+    "active_trace": 0,
+    "active_log": 34,
+    "incoming": 48,
+    "sibling_exposure": 48
+  },
+  "forward": {
+    "n": 39,
+    "targets": {
+      "ts-auth-service": 6,
+      "ts-order-service": 2,
+      "ts-route-service": 13,
+      "ts-train-service": 8,
+      "ts-travel-service": 10
+    },
+    "disappeared": {
+      "0": 1,
+      "1": 2,
+      "2": 3,
+      "3": 6,
+      "4": 1,
+      "5": 6,
+      "6": 11,
+      "7": 6,
+      "10": 1,
+      "11": 2
+    },
+    "silent": {
+      "14": 1,
+      "16": 4,
+      "17": 1,
+      "18": 5,
+      "19": 6,
+      "20": 6,
+      "21": 6,
+      "22": 7,
+      "25": 2,
+      "26": 1
+    },
+    "uniquely_disappearing_root": 2,
+    "pre_trace": 36,
+    "active_trace": 0,
+    "active_log": 27,
+    "incoming": 36,
+    "sibling_exposure": 36
+  },
+  "pre": {
+    "flag_or_status": 3059,
+    "spans": 647728,
+    "root_zero": {
+      "socket": 53,
+      "workload": 53,
+      "error": 53,
+      "latency_50": 53,
+      "latency_90": 53
+    }
+  },
+  "active": {
+    "flag_or_status": 17145,
+    "spans": 230322,
+    "root_zero": {
+      "socket": 53,
+      "workload": 53,
+      "error": 53,
+      "latency_50": 53,
+      "latency_90": 53
+    }
+  }
+}

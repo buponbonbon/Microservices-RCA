@@ -214,3 +214,7 @@ Blind validation acquisition uses exact code and parameters at 1d9d629dbc541e868
 ## 2026-12-16 • Validation startup
 
 49710773610 YAML failure before any job or payload. Use a multiline install step. Same locked commit and resource caps.
+
+## 2026-12-16 • MM09B replay and MM10 validation inventory
+
+Validation run 49710825021 uses 1d9d629 without training changes. 17 local contracts passed. Final 15 model ensembles rebuilt identically in a separate directory, 48/53 train roots lost a previously visible trace and only two were the unique disappearance. See MM09B_RESULTS.md. No validation scores yet.

@@ -1,0 +1,61 @@
+name: MM08-A5 Mendes selective archive feasibility
+on:
+  push:
+    branches: [research/mm-08-telemetry]
+    paths:
+      - '.github/workflows/mm08-mendes-range.yml'
+      - 'scripts/audits/mm_08_mendes_range.py'
+permissions:
+  contents: read
+concurrency:
+  group: mm08-mendes-range
+  cancel-in-progress: false
+jobs:
+  range:
+    runs-on: ubuntu-22.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Check exact range refusal and directory safety
+        run: |
+          set -euo pipefail
+          mkdir -p cloud-evidence/mm08-a5
+          git rev-parse HEAD > cloud-evidence/commit.txt
+          python - <<'PY' | tee cloud-evidence/tests.log
+          import io,zipfile
+          from unittest.mock import patch
+          from scripts.audits.mm_08_mendes_range import Reader,inventory,CAP
+          class FullResponse:
+              status=200
+              headers={}
+              def __enter__(self):return self
+              def __exit__(self,*args):pass
+              def read(self,*args):raise AssertionError("Must not read full body")
+          with patch("scripts.audits.mm_08_mendes_range.urlopen",return_value=FullResponse()):
+              try:Reader("https://example.invalid",100).read(10)
+              except ValueError:pass
+              else:raise AssertionError("Full response accepted")
+          try:Reader("https://example.invalid",CAP+1).read(CAP+1)
+          except ValueError:pass
+          else:raise AssertionError("Cap not enforced")
+          b=io.BytesIO()
+          with zipfile.ZipFile(b,"w") as z:z.writestr("../unsafe","x");z.writestr("metrics/a.csv","x")
+          with zipfile.ZipFile(b) as z:
+              d=inventory(z);assert not d["directory_safety_pass"] and d["categories"]["metrics"]==1
+          print("Three range/safety contracts PASS")
+          PY
+      - name: Inspect two archive directories only
+        run: |
+          set -euo pipefail
+          python -m scripts.audits.mm_08_mendes_range cloud-evidence/mm08-a5 2>&1 | tee cloud-evidence/run.log
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: mm08-a5-range-${{ github.run_id }}
+          path: cloud-evidence/
+          retention-days: 14

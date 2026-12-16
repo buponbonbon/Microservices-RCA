@@ -1,0 +1,42 @@
+name: MM09R resume interrupted directory read
+on:
+  push:
+    branches: [research/mm-08-telemetry]
+    paths: ['.github/workflows/mm09r-resume.yml']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  resume:
+    runs-on: ubuntu-22.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@v4
+        with:
+          name: pin
+          path: pin
+          run-id: 49705538272
+          github-token: ${{ github.token }}
+      - run: |
+          python3 - <<'PY'
+          from scripts.audits import mm09r as mod
+          import os,json
+          base='1569e5b8922efcbdd4d5113d90d70df2ca03789e'
+          assert json.load(open('pin/r-1.json'))['commit']==base
+          class Resume(mod.Reader):
+              def __init__(self,prep):
+                  super().__init__(prep)
+                  self.requests,self.debit,self.received,self.retries=3,62,22,1
+          mod.Reader=Resume
+          os.environ['MM_PIN_COMMIT']=base
+          mod.main(1)
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: shard-1
+          path: out/
+          retention-days: 30

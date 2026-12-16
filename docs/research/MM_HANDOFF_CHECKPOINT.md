@@ -32,3 +32,7 @@ Original 1/5 HOLD retained. Both predecessor ZIPs verified. See docs/research/MM
 ## 2026-12-16 • MM09A-R execution
 
 Freeze 30cc94a. Five local contracts pass. Run python3 -m scripts.audits.mm09r -1 then supply pin/r-1.json and run python3 -m scripts.audits.mm09r N for N=0..11 via mm09r.yml. Verify run artifacts before any fitting.
+
+## 2026-12-16 • MM09A-R technical recovery
+
+Run 49705538272 pin artifact 16956004321 passed, 4 requests and 1424079 bytes. Train shard 1 job 153113389595 timed out at the ZIP directory, zero payloads. Preserve initial artifact 16957256654. Resume this shard once with prior 3 requests, 62 charged and 22 received bytes included. Other shards continue unchanged.

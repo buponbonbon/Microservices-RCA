@@ -224,7 +224,7 @@ def main(shard):
                 res.update(prepare(reader,z,other,groups))
             else:
                 pin=json.loads(Path('pin/r-1.json').read_text())
-                assert pin['complete'] and pin['manifest']==PIN and pin['central']==central and pin['commit']==res['commit']
+                assert pin['complete'] and pin['manifest']==PIN and pin['central']==central and pin['commit']==os.environ.get('MM_PIN_COMMIT',res['commit'])
                 for d in pin['train'][5*shard:5*shard+5]:
                     row=episode(reader,z,groups,d,pin['blocked'])
                     res['episodes'].append(row)

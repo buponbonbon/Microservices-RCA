@@ -1,0 +1,51 @@
+name: MM08-A6 Mendes campaign linkage
+on:
+  push:
+    branches: [research/mm-08-telemetry]
+    paths:
+      - '.github/workflows/mm08-mendes-linkage.yml'
+      - 'scripts/audits/mm_08_mendes_linkage.py'
+permissions:
+  contents: read
+concurrency:
+  group: mm08-mendes-linkage
+  cancel-in-progress: false
+jobs:
+  linkage:
+    runs-on: ubuntu-22.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Validate campaign linkage contracts
+        run: |
+          set -euo pipefail
+          mkdir -p cloud-evidence/mm08-a6
+          git rev-parse HEAD > cloud-evidence/commit.txt
+          python - <<'PY' | tee cloud-evidence/tests.log
+          import json
+          from scripts.audits.mm_08_mendes_linkage import SNAP,inspect_meta,schema
+          assert SNAP.fullmatch("tt_dataset/dataset_fp/1781754847/metrics.json")
+          assert not SNAP.fullmatch("tt_dataset/injection_001.json")
+          v,records=inspect_meta(b'{"service":"a","fault_start_unix":1781754847,"fault_end_unix":1781754907}',"x.json")
+          assert len(records)==1 and v["explicit_interval_records"]==1
+          v,records=inspect_meta(b'{"service":"a","start":1781754847}',"failure_a.json")
+          assert not records
+          v=schema(b'time,service,value\n1,a,2\n2,b,3\n',"metrics.csv")
+          assert v["rows"]==2 and v["ragged_rows"]==0 and "a" not in v["columns"]
+          print("Four campaign/snapshot/explicit-field/schema contracts PASS")
+          PY
+      - name: Read only bounded metadata and fixed snapshot samples
+        run: |
+          set -euo pipefail
+          python -m scripts.audits.mm_08_mendes_linkage cloud-evidence/mm08-a6 2>&1 | tee cloud-evidence/run.log
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: mm08-a6-linkage-${{ github.run_id }}
+          path: cloud-evidence/
+          retention-days: 14

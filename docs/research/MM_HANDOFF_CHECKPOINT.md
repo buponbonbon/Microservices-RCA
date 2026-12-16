@@ -1,5 +1,16 @@
 # Multimodal RCA · research/mm-08-telemetry · 16 December 2026
 
+## 16 December 2026 · MM11 complete
+
+**MM10 NO-GO stands.** The frozen half-trace outage hit every observed route target and spared every travel target. On training-only forward queries, randomizing the lost services changed FULL vs equally augmented concatenation from +2.50 to −7.12 percentage points. The 256 draws repeat the same incidents. No further tuning or validation/test access. This is an exploratory diagnostic.
+
+[MM11 report](MM11_DECISION.md) · [Protocol](MM11_PROTOCOL.md) · [Draw-level results](MM11_HITS.json) · [Summary](MM11_SUMMARY.json) · [CI 49752934352](https://github.com/buponbonbon/Microservices-RCA/actions/runs/49752934352)
+
+The local CPU audit reproduced 60/60 historical model hashes and all 585 baseline ranks. Job 153268535254 passed 23 tests and checked the public ledger without telemetry. Run `python -m scripts.audits.mm11_verify` for offline inspection. No pending jobs. The test stays sealed and validation remains spent. No main merge.
+
+## Prior MM10 decision
+
+
 **MM09A-R and MM09B executed. MM10 NO-GO for test advancement.** Independent chronological validation achieved 18/20 top-1 for 2_C_FULL vs 14/20 for boosted metrics and 19/20 for both plain concatenation controls. Strongest clean fusion wins. No positive block lower bound. Missing 66 counts against all methods. Error 73 ranks the correct service second. Validation spent. No tuning, no more jobs, no access to 81–100, RCAEval test or RE3. Preserve earlier negative evidence below.
 
 [Scientific decision](MM10_DECISION.md) · [Complete paired evidence](MM10_VALIDATION.json) · [Replay](MM09_10_REPLAY.md) · [Verified Actions artifact](https://github.com/buponbonbon/Microservices-RCA/actions/runs/49723469246/artifacts/16964888855)

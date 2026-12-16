@@ -1,0 +1,54 @@
+name: MM08-A7 Mendes oracle and temporal alignment
+on:
+  push:
+    branches: [research/mm-08-telemetry]
+    paths:
+      - '.github/workflows/mm08-mendes-alignment.yml'
+      - 'scripts/audits/mm_08_mendes_alignment.py'
+permissions:
+  contents: read
+concurrency:
+  group: mm08-mendes-alignment
+  cancel-in-progress: false
+jobs:
+  alignment:
+    runs-on: ubuntu-22.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Validate fixed selection and clock contracts
+        run: |
+          set -euo pipefail
+          mkdir -p cloud-evidence/mm08-a7
+          git rev-parse HEAD > cloud-evidence/commit.txt
+          python - <<'PY' | tee cloud-evidence/tests.log
+          import json
+          from scripts.audits.mm_08_mendes_alignment import pick,clock,telemetry,utc,interval
+          t=1781754847
+          assert pick([t-180,t-120,t,t+60,t+120],t,t+180,[])==(t-120,t+60)
+          assert pick([t-120,t,t+60],t,t+180,[(t-180,t-60)])[0] is None
+          assert clock([t-1,t,t+59,t+60,None],t)["before"]==1
+          assert clock([t-1,t,t+59,t+60,None],t)["after"]==2
+          assert clock([None,0,float("nan")],t)["invalid"]==3
+          a=telemetry(json.dumps({"a_cpu":[[t,1],[t,2],[t+1,None]]}).encode(),"metrics.json",t,"a")
+          assert a["root_exact"] and a["duplicate_key_timestamps"]==1 and a["finite_pairs"]==2
+          b=telemetry(("timestamp_ms,container_name,message\n"+str(t*1000)+",a-pod,x\n").encode(),"logs.csv",t,"a")
+          assert b["clock"]["after"]==1 and b["root_prefix_candidates"]==1 and not b["root_exact"]
+          assert utc("2026-06-17T00:00:00Z")==utc("2026-06-17T00:00:00")
+          print("Eight selection, timestamp, numeric and identity contracts PASS")
+          PY
+      - name: Verify metadata and fixed alignment pilot
+        run: |
+          set -euo pipefail
+          python -m scripts.audits.mm_08_mendes_alignment cloud-evidence/mm08-a7 2>&1 | tee cloud-evidence/run.log
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: mm08-a7-alignment-${{ github.run_id }}
+          path: cloud-evidence/
+          retention-days: 14

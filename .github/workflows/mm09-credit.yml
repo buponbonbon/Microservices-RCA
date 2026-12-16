@@ -7,28 +7,8 @@ permissions:
   contents: read
   actions: read
 jobs:
-  directory:
-    runs-on: ubuntu-22.04
-    timeout-minutes: 5
-    steps:
-      - uses: actions/checkout@v4
-        with:
-          persist-credentials: false
-      - uses: actions/download-artifact@v4
-        with:
-          name: pin
-          path: pin
-          run-id: 49705538272
-          github-token: ${{ github.token }}
-      - run: python3 -c 'from scripts.audits.mm09_resume import directory; directory()'
-      - uses: actions/upload-artifact@v4
-        with:
-          name: recovery-directory
-          path: pin/
-          retention-days: 30
   recover:
     runs-on: ubuntu-22.04
-    needs: directory
     timeout-minutes: 20
     strategy:
       fail-fast: false
@@ -43,6 +23,8 @@ jobs:
         with:
           name: recovery-directory
           path: pin
+          run-id: 49708671820
+          github-token: ${{ github.token }}
       - name: Fetch only this interrupted artifact
         env:
           GH_TOKEN: ${{ github.token }}

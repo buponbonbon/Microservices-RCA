@@ -1,5 +1,5 @@
 """One bounded recovery of a timed out worker, conditional on auditable prior limits."""
-import json, os, sys, time, zipfile, signal
+import json, os, sys, time, zipfile
 from pathlib import Path
 from collections import defaultdict
 import struct
@@ -40,7 +40,7 @@ def main(shard):
     tail=Path('pin/central.bin').read_bytes()
     reader.cache=tail
     reader.base=reader.size-len(tail)
-    import hashlib
+    result=dict(commit=os.environ.get("GITHUB_SHA"),shard=shard,complete=False)
     receipt=json.loads(Path('docs/research/MM09_INITIAL.json').read_text())[f'shard-{shard}']
     src=Path('initial.zip')
     assert sha(src.read_bytes())==receipt['sha256']

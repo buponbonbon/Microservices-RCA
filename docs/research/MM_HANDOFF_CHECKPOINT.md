@@ -48,3 +48,7 @@ No fit or telemetry score. See docs/research/MM09B_FREEZE.md. Official EASE sour
 ## 2026-12-16 • MM09A-R recovery of six checkpoints
 
 Five complete train shards and six cancelled after four episodes each in 49705538272. All eleven training artifacts CRC and SHA verified. 48/49 aligned so far, including debugging pilots. Shard 1 recovery still separate. Resume only 25,30,40,45,50,60. Reserve both possible HTTP attempts for every in-flight record, plus all expanded sizes, before any retry. Share a single renewed central directory inside metadata allowance. Keep index 22 failure and every missing member. No model scores.
+
+## 2026-12-16 • Transport recovery startup correction
+
+49708671820 read directory once, 2 requests, 1360602 bytes, artifact 16957149808, SHA256 9aa540e1bdcc67d9f1596aa779060f5ebfefcf3524752bb26c1b61f01769e7f1. Local initialization error before any telemetry retry. Corrected, verified budget accounting offline for all six workers, reuse same directory. No additional payload allowance.

@@ -248,3 +248,7 @@ Run 49719282866 job 153158612099, artifact 16963831121. Exact 15/15 model hash r
 ## 2026-12-16 • MM11 diagnostic lock
 
 Existing MM10 NO-GO remains binding. See MM11_PROTOCOL.md for a bounded post-decision audit on previously scored training folds. No new model selection, no validation/test reads.
+
+## 2026-12-16 • MM11 train-only diagnostics measured
+
+60/60 recovered model hashes, 585 historical ranks checked. 23 tests passed. In the 40-query forward cohort, FULL vs 2_C_CONCAT goes from 70% vs 67.5% on the fixed half-trace mask to 66.28% vs 73.40% on average over 256 redraws. Active-only deletion reduced FULL despite no active target trace to delete. MM11_SUMMARY, MM11_LEDGER, MM11_HITS and MM11_INPUTS saved. Pending independent ledger checks. No validation or test inputs.

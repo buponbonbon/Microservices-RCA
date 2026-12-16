@@ -1,0 +1,21 @@
+{
+  "eligible": 39,
+  "root_finite_metric": 39,
+  "logts_schema_absent": 2,
+  "logts_pre_any": 36,
+  "logts_during_any": 27,
+  "tracets_lat_schema_absent": 3,
+  "tracets_lat_pre_any": 36,
+  "tracets_lat_during_any": 0,
+  "tracets_lat_filled_active_constant": 36,
+  "tracets_lat_copied_pre": 36,
+  "tracets_lat_constant_both_after_fill": 0,
+  "tracets_err_schema_absent": 3,
+  "tracets_err_pre_any": 36,
+  "tracets_err_during_any": 0,
+  "tracets_err_filled_active_constant": 36,
+  "tracets_err_copied_pre": 36,
+  "tracets_err_constant_both_after_fill": 36,
+  "pre_trace_count_observed": 36,
+  "during_trace_count_observed": 0
+}

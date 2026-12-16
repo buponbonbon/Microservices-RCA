@@ -210,3 +210,7 @@ Run 49708864719 recovered all six remaining snapshots. 58/60 eligible, 53/55 fre
 ## 2026-12-16 • MM10 execution
 
 Blind validation acquisition uses exact code and parameters at 1d9d629dbc541e868b156788b046ad267938c1a9, via mm10-validation.yml. No tuning or test access. Collect val-0 to val-9, verify and score once.
+
+## 2026-12-16 • Validation startup
+
+49710773610 YAML failure before any job or payload. Use a multiline install step. Same locked commit and resource caps.

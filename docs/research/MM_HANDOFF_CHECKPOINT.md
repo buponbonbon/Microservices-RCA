@@ -40,3 +40,7 @@ Run 49705538272 pin artifact 16956004321 passed, 4 requests and 1424079 bytes. T
 ## 2026-12-16 • MM09B conditional freeze during acquisition
 
 No fit or telemetry score. See docs/research/MM09B_FREEZE.md. Official EASE source now verified at ss2lyf/EASE-RCA de07ed3a1bea226937088b8041aa6c7af5730c94, superseding earlier unavailability. Runs 49705538272 and 49705935984 pending. Generate receipts before running python -m scripts.audits.mm09_verify .
+
+## 2026-12-16 • MM09 implementation and MM10 overlap
+
+14 local tests passed via python -m unittest discover -s tests -p 'test_mm*.py' on the staged MM08, MM09R and model tests. Source and design in MM10_OVERLAP.md. Freeze 281fde7. Still acquiring, no model fits or scores. Run python -m scripts.audits.mm09_model . results 1 and 2 only if the independent verifier passes. No changes to holdouts.

@@ -1,0 +1,59 @@
+name: MM09R bounded transport recovery
+on:
+  push:
+    branches: [research/mm-08-telemetry]
+    paths: ['.github/workflows/mm09-credit.yml']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  directory:
+    runs-on: ubuntu-22.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@v4
+        with:
+          name: pin
+          path: pin
+          run-id: 49705538272
+          github-token: ${{ github.token }}
+      - run: python3 -c 'from scripts.audits.mm09_resume import directory; directory()'
+      - uses: actions/upload-artifact@v4
+        with:
+          name: recovery-directory
+          path: pin/
+          retention-days: 30
+  recover:
+    runs-on: ubuntu-22.04
+    needs: directory
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      max-parallel: 6
+      matrix:
+        shard: [4,5,7,8,9,11]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@v4
+        with:
+          name: recovery-directory
+          path: pin
+      - name: Fetch only this interrupted artifact
+        env:
+          GH_TOKEN: ${{ github.token }}
+          SHARD: ${{ matrix.shard }}
+        run: |
+          ID=$(jq -r --arg k "shard-$SHARD" '.[$k].artifact' docs/research/MM09_INITIAL.json)
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/$ID/zip" > initial.zip
+      - run: timeout -s INT 1080 python3 -m scripts.audits.mm09_resume ${{ matrix.shard }}
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: shard-${{ matrix.shard }}
+          path: out/
+          retention-days: 30

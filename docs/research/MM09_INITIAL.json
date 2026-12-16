@@ -1,0 +1,74 @@
+{
+  "pin": {
+    "artifact": 16956004321,
+    "sha256": "7f3a880d88f3b192454672c75862634561838c1e4d29250c2047dd4c553cc045",
+    "commit": "1569e5b8922efcbdd4d5113d90d70df2ca03789e",
+    "run": 49705538272
+  },
+  "shard-0": {
+    "artifact": 16957627960,
+    "sha256": "ae60709786e84dddcc2794767eb4026706e1b9fed7478743ec520e9270c9deb1",
+    "commit": "1569e5b8922efcbdd4d5113d90d70df2ca03789e",
+    "run": 49705538272
+  },
+  "shard-2": {
+    "artifact": 16958341875,
+    "sha256": "f65ec0624a80c3a4ca4af7c38ef58f5a6d7b38dc370b52e554562875f160fa38",
+    "commit": "1569e5b8922efcbdd4d5113d90d70df2ca03789e",
+    "run": 49705538272
+  },
+  "shard-6": {
+    "artifact": 16958208520,
+    "sha256": "5fa2ba7d12fad384fe826be3cb938c3ef11c64460cca4d3c3943c81863ccce9b",
+    "commit": "1569e5b8922efcbdd4d5113d90d70df2ca03789e",
+    "run": 49705538272
+  },
+  "shard-3": {
+    "artifact": 16958157249,
+    "sha256": "0b2be523d547f1cd970908beba4f8a89b92df7254adb695ed18bdbb965f11fa1",
+    "commit": "1569e5b8922efcbdd4d5113d90d70df2ca03789e",
+    "run": 49705538272
+  },
+  "shard-10": {
+    "artifact": 16957169505,
+    "sha256": "007caca731f48412394108c53c9694f77f7ff14ca8f913afec9418fae16bd598",
+    "commit": "1569e5b8922efcbdd4d5113d90d70df2ca03789e",
+    "run": 49705538272
+  },
+  "shard-11": {
+    "artifact": 16958351996,
+    "sha256": "48e2d240a7066cd1a4e4f46a5fe7c82c0ba026bec239840597088d52a5229fcb",
+    "commit": "1569e5b8922efcbdd4d5113d90d70df2ca03789e",
+    "run": 49705538272
+  },
+  "shard-9": {
+    "artifact": 16958351995,
+    "sha256": "b024b3b88d798f87bf5f5956449b71562a3e783d7f82804496ac48c2fb36a82d",
+    "commit": "1569e5b8922efcbdd4d5113d90d70df2ca03789e",
+    "run": 49705538272
+  },
+  "shard-8": {
+    "artifact": 16958233879,
+    "sha256": "b8dc709d853419f97ffd0d1091b88072e340ade49252b383610c390ca35439d4",
+    "commit": "1569e5b8922efcbdd4d5113d90d70df2ca03789e",
+    "run": 49705538272
+  },
+  "shard-7": {
+    "artifact": 16958209050,
+    "sha256": "68fe955857684054f48bc3baabd7213b1dd594188e3eb9a33943f050d03b6178",
+    "commit": "1569e5b8922efcbdd4d5113d90d70df2ca03789e",
+    "run": 49705538272
+  },
+  "shard-4": {
+    "artifact": 16957892918,
+    "sha256": "7990f1e868d4dab0a28d048d74b85d369476839f8634eceda43a9c4bc5ac08f2",
+    "commit": "1569e5b8922efcbdd4d5113d90d70df2ca03789e",
+    "run": 49705538272
+  },
+  "shard-5": {
+    "artifact": 16957129562,
+    "sha256": "e69cf8df8a7da5839ae6393ebfca51da8433d26c5fd4c8e9ed8218cdffd0c642",
+    "commit": "1569e5b8922efcbdd4d5113d90d70df2ca03789e",
+    "run": 49705538272
+  }
+}

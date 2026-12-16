@@ -186,3 +186,7 @@ No fit or telemetry score. See docs/research/MM09B_FREEZE.md. Official EASE sour
 ## 2026-12-16 • MM09 implementation and MM10 overlap
 
 14 local tests passed via python -m unittest discover -s tests -p 'test_mm*.py' on the staged MM08, MM09R and model tests. Source and design in MM10_OVERLAP.md. Freeze 281fde7. Still acquiring, no model fits or scores. Run python -m scripts.audits.mm09_model . results 1 and 2 only if the independent verifier passes. No changes to holdouts.
+
+## 2026-12-16 • MM09A-R recovery of six checkpoints
+
+Five complete train shards and six cancelled after four episodes each in 49705538272. All eleven training artifacts CRC and SHA verified. 48/49 aligned so far, including debugging pilots. Shard 1 recovery still separate. Resume only 25,30,40,45,50,60. Reserve both possible HTTP attempts for every in-flight record, plus all expanded sizes, before any retry. Share a single renewed central directory inside metadata allowance. Keep index 22 failure and every missing member. No model scores.

@@ -1,0 +1,38 @@
+{
+  "candidate": "2_C_FULL",
+  "indices": [
+    51,
+    52,
+    53,
+    54,
+    55,
+    56,
+    57,
+    58,
+    59,
+    60
+  ],
+  "hashes": [
+    "cf66e960ae9f9863b0682bc342fa5160469be747380ce4309df198531bc25772",
+    "ac8b98e746d05208161ab56a5792a0fa39b9c55442e8a849bc24ea7a3eb0185b",
+    "edfa95a7179264d1128efb5cd997fd8caf0f14d3fcfa602b9d1cb8400a6a77e3"
+  ],
+  "calls": 200,
+  "peak_process_kib": 195212,
+  "host": "x86_64",
+  "scope": "single process, warm, batch one. Excludes network, alignment and raw aggregation",
+  "rank": {
+    "ms": [
+      0.100175,
+      0.29545124999999994
+    ],
+    "per_second": 6509.706362769271
+  },
+  "summaries_to_order": {
+    "ms": [
+      42.357447,
+      54.125657649999994
+    ],
+    "per_second": 23.11180142980409
+  }
+}

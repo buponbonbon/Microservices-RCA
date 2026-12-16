@@ -154,10 +154,10 @@ def summarize(raw):
     edges=Counter((ids[p],s) for p,s in parents if p in ids and ids[p]!=s)
     return dict(m=m,l=dict(l),t=tr,edges=[[u,v,n] for (u,v),n in sorted(edges.items())])
 
-def episode(reader,z,groups,d,blocked):
+def episode(reader,z,groups,d,blocked,inventory=neighborhood):
     items=[]; data={}; names={}
     r=dict(index=d['index'],items=items,eligible=False)
-    for t in neighborhood(d):
+    for t in inventory(d):
         infos=[groups[t][k] for k in KEYS if k in groups.get(t,{})]
         ok=[i for i in infos if i.file_size<=5000000]
         for k in KEYS:

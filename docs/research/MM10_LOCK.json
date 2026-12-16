@@ -1,0 +1,33 @@
+{
+  "training": "e52848f16c3cf76736550f1937631d0a2558d9e56db0e048efb60c60a263b540",
+  "candidate": "2_C_FULL",
+  "seeds": [
+    17,
+    29,
+    43
+  ],
+  "sha256": {
+    "2_C_FULL": "8a31457f7a2745181058fdb614ed681e42581144939fe97b941dcf482303014d",
+    "1_C_M": "5be59387d0f0a064f3c15e26aba4c934d89182c09c4a1ed9e5ddfc63651394c1",
+    "1_H_M": "57563d45d64fc8721277293d858eee1f6e0c1afe96afaa0a1c958543dffa3896",
+    "1_C_CONCAT": "4f657000bb77f24245c5c47a5b6f72283ed1eb8faa7636a7c55e260253c58087",
+    "2_C_CONCAT": "a6789a4dd7eb5bfe4b3dbe4c6ee8389ef95c0ea88494dd635012fdbf80499b0f",
+    "1_H_CONCAT": "a13e5cc2bdaa722b4d594b5bd73660808a4ae0a0750509e82ef3fa38a79dacf1",
+    "1_H_REV": "0ae90fb02e1703b26088d1c25dc78aa89f4fa9982db473fddc1cae8d5454eec1",
+    "2_C_ADD": "e6c9cc9f6ec1d84816ea93e17c64395891493b9dc5cb77eb7b2d42d8a07a6575",
+    "2_C_GRAPH": "3cad3448568154c072a83675c34af42df1edea0060b5862674c968e9876d1008",
+    "2_C_T": "280423a8b088dfd8657f7406e57bbd86ed1eabaf3539a81bee9aee192077ae2d",
+    "1_C_MASK": "0bcd60d30ebef68d94bed31ae2cfc348dd7ad62fcdb621a602b3658117652821",
+    "1_C_PRE": "9b1a7bbb3e5bd5c77f9a53238ebf6361303fc0227b2000aa6a71ffee72439d09",
+    "2_C_QUALITY": "5fd14fff07ca6d2b1315e5e7964c6ad65abab4db46db322e0647a202d297b913",
+    "2_C_MT": "e2e8f67afe46ab0664ebfd140795e435e0a13ee562dc381721261cc6eb8e0cf2",
+    "2_C_ML": "20f53db2daec88b24a21bf80bf1b765cad5f39de2ccd12b0fc6e9c9df1570d8a"
+  },
+  "versions": [
+    "3.12.16",
+    "2.3.5",
+    "1.8.0",
+    "1.17.0",
+    "2.2.3"
+  ]
+}

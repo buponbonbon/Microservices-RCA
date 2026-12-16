@@ -202,3 +202,7 @@ Run 49708864719 recovered all six remaining snapshots. 58/60 eligible, 53/55 fre
 ## 2026-12-16 • MM09B round 1
 
 300 fits and 117 official EASE calls complete. See MM09_ROUND1.md. Second and last round in progress, matched RCAEval run 49710025218 in progress. No validation/test.
+
+## 2026-12-16 • MM09B screen positive, MM10 prospective freeze
+
+588 chronological fits, 45 final fits. Matched official run 49710025218 artifact 16958488763 SHA256 f871ed758e68c9f1222b9d3399815321ad7fb95de98845b8e8ac827e0e3cd78d, 234/234 calls returned. MM09_SCORES.json includes all controls. MM10_VALIDATION_FREEZE.md controls subsequent validation only. No validation/test telemetry at this commit. Refit via python -m scripts.audits.mm10_lock . results under locked versions and single thread.

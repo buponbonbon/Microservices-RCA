@@ -80,3 +80,7 @@ Validation run 49710825021 uses 1d9d629 without training changes. 17 local contr
 ## 2026-12-16 • MM10 in progress
 
 Run 49710825021 has seven verified inventory ZIPs (1,2,3,5,6,7,9). Await 0,4,8. No accuracy read yet. Keep 66 missing in denominator. Do not rerun acquisition. Save names and SHA256 digests as MM10_RECEIPTS.json, then verify all partitions via mm10_score.load before scoring. Offline replay guide staged.
+
+## 2026-12-16 • MM10 all ten inventory artifacts available
+
+49710825021 all jobs complete. Seven CRCs verified separately before scratch executor disconnection. Recheck all ten against service SHA256, member CRCs and split guards on Actions. Use locked upstream code. No test access, no tuning. Store validation outputs in Actions.

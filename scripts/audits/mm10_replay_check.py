@@ -31,7 +31,10 @@ def verify_replay(folder,out):
             for k,rsv in zip(['debit','requests','expanded'],final['unreported_max']):
                 assert final[k]>=retained[k]+rsv
     dev=analyze(folder,out)
-    assert dev==json.loads(Path('docs/research/MM09_SCORES.json').read_text())
+    original=json.loads(Path('docs/research/MM09_SCORES.json').read_text())
+    # Wall time is host-dependent. Every ranking metric and comparison must match.
+    for v in (dev,original):v.pop('ms')
+    assert dev==original,[k for k in dev if dev[k]!=original.get(k)]
     final=report(folder,out)
     assert final==json.loads(Path('docs/research/MM10_VALIDATION.json').read_text())
     print('Verified training evidence, six partial ledgers, 15 frozen models and both decision tables.')

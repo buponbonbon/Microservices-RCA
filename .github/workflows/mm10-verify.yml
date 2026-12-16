@@ -1,0 +1,78 @@
+name: MM10 independent offline receipt verification
+on:
+  push:
+    branches: [research/mm-08-telemetry]
+    paths: ['.github/workflows/mm10-verify.yml']
+permissions:
+  actions: read
+  contents: read
+jobs:
+  replay:
+    runs-on: ubuntu-22.04
+    timeout-minutes: 20
+    env:
+      OPENBLAS_NUM_THREADS: '1'
+      OMP_NUM_THREADS: '1'
+      MKL_NUM_THREADS: '1'
+      PYTHONHASHSEED: '0'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: ss2lyf/EASE-RCA
+          ref: de07ed3a1bea226937088b8041aa6c7af5730c94
+          path: author
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: |
+          python -m pip install --only-binary=:all: numpy==2.3.5 scipy==1.17.0 pandas==2.2.3 scikit-learn==1.8.0
+          mkdir -p vendor/RCAEval/io
+          cp author/RCAEval/RCAEval/io/time_series.py vendor/RCAEval/io/
+          cp author/RCAEval/RCAEval/e2e/ease.py vendor/
+          test "$(git hash-object vendor/ease.py)" = 2baba45dcb5926dbb7a789d7fe52b03af608019b
+          test "$(git hash-object vendor/RCAEval/io/time_series.py)" = 13a432b86506821d82fdf1634ad197b48ec1442a
+          python -m unittest discover -s tests -p 'test_mm09*.py'
+          python -m unittest discover -s tests -p 'test_mm10.py'
+          python -m unittest discover -s tests -p 'test_mm_08.py'
+      - name: Recover complete retained evidence
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh api repos/$GITHUB_REPOSITORY/actions/artifacts/16963831121/zip > locked.zip
+          echo '08910b915be49ff66ba207981518501c8c7542888cea283a6b83e12f01e0f03e  locked.zip' | sha256sum -c
+          unzip -tq locked.zip
+          unzip -q locked.zip -d evidence
+          gh api repos/$GITHUB_REPOSITORY/actions/artifacts/16958488763/zip > evidence/development.zip
+          echo 'f871ed758e68c9f1222b9d3399815321ad7fb95de98845b8e8ac827e0e3cd78d  evidence/development.zip' | sha256sum -c
+          unzip -p evidence/development.zip official.json > evidence/results/official.json
+          mkdir -p evidence/initial
+          for j in 4 5 7 8 9 11; do
+            id=$(jq -r --arg k "shard-$j" '.[$k].artifact' docs/research/MM09_INITIAL.json)
+            gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/$id/zip" > "evidence/initial/shard-$j.zip"
+          done
+      - name: Reconstruct derivations and verify locked ledgers without rerunning validation
+        run: |
+          python -m scripts.audits.mm09_model evidence evidence/results 1
+          python -m scripts.audits.mm09_model evidence evidence/results 2
+          PYTHONPATH="$PWD/vendor:$PWD" python -m scripts.audits.mm09_compare evidence ease evidence/results/ease.json 2>evidence/replay-warnings.txt
+          python -m scripts.audits.mm09_stats evidence evidence/results
+          python -m scripts.audits.mm10_replay_check evidence evidence/results
+          python - <<'PY'
+          import hashlib,json,pathlib
+          from scripts.audits.mm10_score import load,Path
+          _,l=load(Path("evidence"))
+          print('SUPPORT',[(i,v['eligible'],bool(v.get('timing')),len([w for w in v['items'] if 'error' in w])) for i,v in l.items()])
+          print('HASHES',[(p.name,hashlib.sha256(p.read_bytes()).hexdigest()) for p in sorted(Path("evidence/results").glob("*.json"))])
+          PY
+          git rev-parse HEAD > evidence/verification-commit.txt
+          cp docs/research/MM09_10_REPLAY.md evidence/
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: mm09-10-evidence
+          path: evidence/
+          retention-days: 90

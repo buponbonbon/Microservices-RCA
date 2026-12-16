@@ -1,0 +1,2022 @@
+{
+  "paired": {
+    "1_C_CONCAT": {
+      "clean": {
+        "delta": -0.05,
+        "wins": 0,
+        "losses": 1,
+        "incident": [
+          -0.15,
+          0
+        ],
+        "block": [
+          -0.15000000000000002,
+          0
+        ],
+        "p_exact_unadjusted": 1
+      },
+      "log_loss": {
+        "delta": 0.05,
+        "wins": 1,
+        "losses": 0,
+        "incident": [
+          0,
+          0.15
+        ],
+        "block": [
+          0,
+          0.15000000000000002
+        ],
+        "p_exact_unadjusted": 1
+      },
+      "trace_half": {
+        "delta": 0.45,
+        "wins": 11,
+        "losses": 2,
+        "incident": [
+          0.15,
+          0.75
+        ],
+        "block": [
+          0.1,
+          0.85
+        ],
+        "p_exact_unadjusted": 0.0224609375
+      }
+    },
+    "1_C_M": {
+      "clean": {
+        "delta": 0.3,
+        "wins": 6,
+        "losses": 0,
+        "incident": [
+          0.1,
+          0.5
+        ],
+        "block": [
+          0.2,
+          0.5
+        ],
+        "p_exact_unadjusted": 0.03125
+      },
+      "log_loss": {
+        "delta": 0.2,
+        "wins": 4,
+        "losses": 0,
+        "incident": [
+          0.05,
+          0.4
+        ],
+        "block": [
+          0.05,
+          0.35
+        ],
+        "p_exact_unadjusted": 0.125
+      },
+      "trace_half": {
+        "delta": 0.15,
+        "wins": 3,
+        "losses": 0,
+        "incident": [
+          0,
+          0.3
+        ],
+        "block": [
+          0,
+          0.30000000000000004
+        ],
+        "p_exact_unadjusted": 0.25
+      }
+    },
+    "1_C_MASK": {
+      "clean": {
+        "delta": 0.25,
+        "wins": 6,
+        "losses": 1,
+        "incident": [
+          0,
+          0.5
+        ],
+        "block": [
+          0.05,
+          0.5
+        ],
+        "p_exact_unadjusted": 0.125
+      },
+      "log_loss": {
+        "delta": 0.75,
+        "wins": 15,
+        "losses": 0,
+        "incident": [
+          0.55,
+          0.9
+        ],
+        "block": [
+          0.6,
+          0.9
+        ],
+        "p_exact_unadjusted": 0.00006103515625
+      },
+      "trace_half": {
+        "delta": 0.6,
+        "wins": 12,
+        "losses": 0,
+        "incident": [
+          0.4,
+          0.8
+        ],
+        "block": [
+          0.6,
+          0.6
+        ],
+        "p_exact_unadjusted": 0.00048828125
+      }
+    },
+    "1_C_PRE": {
+      "clean": {
+        "delta": 0.7,
+        "wins": 14,
+        "losses": 0,
+        "incident": [
+          0.5,
+          0.9
+        ],
+        "block": [
+          0.6,
+          0.8
+        ],
+        "p_exact_unadjusted": 0.0001220703125
+      },
+      "log_loss": {
+        "delta": 0.6,
+        "wins": 13,
+        "losses": 1,
+        "incident": [
+          0.3,
+          0.85
+        ],
+        "block": [
+          0.4,
+          0.8
+        ],
+        "p_exact_unadjusted": 0.0018310546875
+      },
+      "trace_half": {
+        "delta": 0.75,
+        "wins": 15,
+        "losses": 0,
+        "incident": [
+          0.55,
+          0.9
+        ],
+        "block": [
+          0.6,
+          0.9
+        ],
+        "p_exact_unadjusted": 0.00006103515625
+      }
+    },
+    "1_H_CONCAT": {
+      "clean": {
+        "delta": -0.05,
+        "wins": 0,
+        "losses": 1,
+        "incident": [
+          -0.15,
+          0
+        ],
+        "block": [
+          -0.15000000000000002,
+          0
+        ],
+        "p_exact_unadjusted": 1
+      },
+      "log_loss": {
+        "delta": 0,
+        "wins": 0,
+        "losses": 0,
+        "incident": [
+          0,
+          0
+        ],
+        "block": [
+          0,
+          0
+        ],
+        "p_exact_unadjusted": 1
+      },
+      "trace_half": {
+        "delta": 0,
+        "wins": 3,
+        "losses": 3,
+        "incident": [
+          -0.25,
+          0.25
+        ],
+        "block": [
+          -0.2,
+          0.25000000000000006
+        ],
+        "p_exact_unadjusted": 1
+      }
+    },
+    "1_H_M": {
+      "clean": {
+        "delta": 0.2,
+        "wins": 5,
+        "losses": 1,
+        "incident": [
+          0,
+          0.4
+        ],
+        "block": [
+          -0.1,
+          0.5
+        ],
+        "p_exact_unadjusted": 0.21875
+      },
+      "log_loss": {
+        "delta": 0.1,
+        "wins": 3,
+        "losses": 1,
+        "incident": [
+          -0.1,
+          0.3
+        ],
+        "block": [
+          -0.1,
+          0.30000000000000004
+        ],
+        "p_exact_unadjusted": 0.625
+      },
+      "trace_half": {
+        "delta": 0.05,
+        "wins": 3,
+        "losses": 2,
+        "incident": [
+          -0.15,
+          0.25
+        ],
+        "block": [
+          -0.25,
+          0.30000000000000004
+        ],
+        "p_exact_unadjusted": 1
+      }
+    },
+    "1_H_REV": {
+      "clean": {
+        "delta": 0.05,
+        "wins": 2,
+        "losses": 1,
+        "incident": [
+          -0.1,
+          0.2
+        ],
+        "block": [
+          0,
+          0.15000000000000002
+        ],
+        "p_exact_unadjusted": 1
+      },
+      "log_loss": {
+        "delta": 0,
+        "wins": 1,
+        "losses": 1,
+        "incident": [
+          -0.15,
+          0.15
+        ],
+        "block": [
+          -0.15000000000000002,
+          0.15000000000000002
+        ],
+        "p_exact_unadjusted": 1
+      },
+      "trace_half": {
+        "delta": 0.15,
+        "wins": 5,
+        "losses": 2,
+        "incident": [
+          -0.1,
+          0.4
+        ],
+        "block": [
+          -0.1,
+          0.4
+        ],
+        "p_exact_unadjusted": 0.453125
+      }
+    },
+    "2_C_ADD": {
+      "clean": {
+        "delta": 0.1,
+        "wins": 2,
+        "losses": 0,
+        "incident": [
+          0,
+          0.25
+        ],
+        "block": [
+          0,
+          0.2
+        ],
+        "p_exact_unadjusted": 0.5
+      },
+      "log_loss": {
+        "delta": 0,
+        "wins": 0,
+        "losses": 0,
+        "incident": [
+          0,
+          0
+        ],
+        "block": [
+          0,
+          0
+        ],
+        "p_exact_unadjusted": 1
+      },
+      "trace_half": {
+        "delta": 0,
+        "wins": 0,
+        "losses": 0,
+        "incident": [
+          0,
+          0
+        ],
+        "block": [
+          0,
+          0
+        ],
+        "p_exact_unadjusted": 1
+      }
+    },
+    "2_C_CONCAT": {
+      "clean": {
+        "delta": 0.05,
+        "wins": 1,
+        "losses": 0,
+        "incident": [
+          0,
+          0.15
+        ],
+        "block": [
+          0,
+          0.15000000000000002
+        ],
+        "p_exact_unadjusted": 1
+      },
+      "log_loss": {
+        "delta": 0,
+        "wins": 0,
+        "losses": 0,
+        "incident": [
+          0,
+          0
+        ],
+        "block": [
+          0,
+          0
+        ],
+        "p_exact_unadjusted": 1
+      },
+      "trace_half": {
+        "delta": 0,
+        "wins": 1,
+        "losses": 1,
+        "incident": [
+          -0.15,
+          0.15
+        ],
+        "block": [
+          -0.15000000000000002,
+          0.15000000000000002
+        ],
+        "p_exact_unadjusted": 1
+      }
+    },
+    "2_C_GRAPH": {
+      "clean": {
+        "delta": 0.05,
+        "wins": 1,
+        "losses": 0,
+        "incident": [
+          0,
+          0.15
+        ],
+        "block": [
+          0,
+          0.15000000000000002
+        ],
+        "p_exact_unadjusted": 1
+      },
+      "log_loss": {
+        "delta": 0,
+        "wins": 0,
+        "losses": 0,
+        "incident": [
+          0,
+          0
+        ],
+        "block": [
+          0,
+          0
+        ],
+        "p_exact_unadjusted": 1
+      },
+      "trace_half": {
+        "delta": -0.05,
+        "wins": 0,
+        "losses": 1,
+        "incident": [
+          -0.15,
+          0
+        ],
+        "block": [
+          -0.15000000000000002,
+          0
+        ],
+        "p_exact_unadjusted": 1
+      }
+    },
+    "2_C_ML": {
+      "clean": {
+        "delta": 0.2,
+        "wins": 4,
+        "losses": 0,
+        "incident": [
+          0.05,
+          0.4
+        ],
+        "block": [
+          0.05,
+          0.35
+        ],
+        "p_exact_unadjusted": 0.125
+      },
+      "log_loss": {
+        "delta": 0.25,
+        "wins": 5,
+        "losses": 0,
+        "incident": [
+          0.1,
+          0.45
+        ],
+        "block": [
+          0.1,
+          0.4
+        ],
+        "p_exact_unadjusted": 0.0625
+      },
+      "trace_half": {
+        "delta": 0.05,
+        "wins": 1,
+        "losses": 0,
+        "incident": [
+          0,
+          0.15
+        ],
+        "block": [
+          0,
+          0.15000000000000002
+        ],
+        "p_exact_unadjusted": 1
+      }
+    },
+    "2_C_MT": {
+      "clean": {
+        "delta": 0.1,
+        "wins": 2,
+        "losses": 0,
+        "incident": [
+          0,
+          0.25
+        ],
+        "block": [
+          0,
+          0.2
+        ],
+        "p_exact_unadjusted": 0.5
+      },
+      "log_loss": {
+        "delta": 0,
+        "wins": 0,
+        "losses": 0,
+        "incident": [
+          0,
+          0
+        ],
+        "block": [
+          0,
+          0
+        ],
+        "p_exact_unadjusted": 1
+      },
+      "trace_half": {
+        "delta": 0.1,
+        "wins": 2,
+        "losses": 0,
+        "incident": [
+          0,
+          0.25
+        ],
+        "block": [
+          0,
+          0.2
+        ],
+        "p_exact_unadjusted": 0.5
+      }
+    },
+    "2_C_QUALITY": {
+      "clean": {
+        "delta": 0.1,
+        "wins": 2,
+        "losses": 0,
+        "incident": [
+          0,
+          0.25
+        ],
+        "block": [
+          0,
+          0.2
+        ],
+        "p_exact_unadjusted": 0.5
+      },
+      "log_loss": {
+        "delta": 0,
+        "wins": 0,
+        "losses": 0,
+        "incident": [
+          0,
+          0
+        ],
+        "block": [
+          0,
+          0
+        ],
+        "p_exact_unadjusted": 1
+      },
+      "trace_half": {
+        "delta": 0.05,
+        "wins": 1,
+        "losses": 0,
+        "incident": [
+          0,
+          0.15
+        ],
+        "block": [
+          0,
+          0.15000000000000002
+        ],
+        "p_exact_unadjusted": 1
+      }
+    },
+    "2_C_T": {
+      "clean": {
+        "delta": 0.2,
+        "wins": 5,
+        "losses": 1,
+        "incident": [
+          0,
+          0.45
+        ],
+        "block": [
+          0,
+          0.4
+        ],
+        "p_exact_unadjusted": 0.21875
+      },
+      "log_loss": {
+        "delta": 0.1,
+        "wins": 5,
+        "losses": 3,
+        "incident": [
+          -0.2,
+          0.35
+        ],
+        "block": [
+          -0.1,
+          0.30000000000000004
+        ],
+        "p_exact_unadjusted": 0.7265625
+      },
+      "trace_half": {
+        "delta": 0.55,
+        "wins": 11,
+        "losses": 0,
+        "incident": [
+          0.35,
+          0.75
+        ],
+        "block": [
+          0.44999999999999996,
+          0.6
+        ],
+        "p_exact_unadjusted": 0.0009765625
+      }
+    },
+    "EASE": {
+      "clean": {
+        "delta": 0.9,
+        "wins": 18,
+        "losses": 0,
+        "incident": [
+          0.75,
+          1
+        ],
+        "block": [
+          0.8,
+          1
+        ],
+        "p_exact_unadjusted": 0.00000762939453125
+      },
+      "log_loss": {
+        "delta": 0.8,
+        "wins": 16,
+        "losses": 0,
+        "incident": [
+          0.6,
+          0.95
+        ],
+        "block": [
+          0.65,
+          0.95
+        ],
+        "p_exact_unadjusted": 0.000030517578125
+      },
+      "trace_half": {
+        "delta": 0.75,
+        "wins": 15,
+        "losses": 0,
+        "incident": [
+          0.55,
+          0.9
+        ],
+        "block": [
+          0.6,
+          0.9
+        ],
+        "p_exact_unadjusted": 0.00006103515625
+      }
+    },
+    "MS_BARO": {
+      "clean": {
+        "delta": 0.85,
+        "wins": 17,
+        "losses": 0,
+        "incident": [
+          0.7,
+          1
+        ],
+        "block": [
+          0.7,
+          1
+        ],
+        "p_exact_unadjusted": 0.0000152587890625
+      },
+      "log_loss": {
+        "delta": 0.75,
+        "wins": 15,
+        "losses": 0,
+        "incident": [
+          0.55,
+          0.9
+        ],
+        "block": [
+          0.6,
+          0.9
+        ],
+        "p_exact_unadjusted": 0.00006103515625
+      },
+      "trace_half": {
+        "delta": 0.7,
+        "wins": 15,
+        "losses": 1,
+        "incident": [
+          0.45,
+          0.9
+        ],
+        "block": [
+          0.5,
+          0.9
+        ],
+        "p_exact_unadjusted": 0.000518798828125
+      }
+    },
+    "TORAI": {
+      "clean": {
+        "delta": 0.9,
+        "wins": 18,
+        "losses": 0,
+        "incident": [
+          0.75,
+          1
+        ],
+        "block": [
+          0.8,
+          1
+        ],
+        "p_exact_unadjusted": 0.00000762939453125
+      },
+      "log_loss": {
+        "delta": 0.8,
+        "wins": 16,
+        "losses": 0,
+        "incident": [
+          0.6,
+          0.95
+        ],
+        "block": [
+          0.65,
+          0.95
+        ],
+        "p_exact_unadjusted": 0.000030517578125
+      },
+      "trace_half": {
+        "delta": 0.75,
+        "wins": 15,
+        "losses": 0,
+        "incident": [
+          0.55,
+          0.9
+        ],
+        "block": [
+          0.6,
+          0.9
+        ],
+        "p_exact_unadjusted": 0.00006103515625
+      }
+    }
+  },
+  "planned": 20,
+  "eligible": 19,
+  "targets": {
+    "ts-auth-service": 8,
+    "ts-travel-service": 4,
+    "ts-order-service": 2,
+    "ts-route-service": 3,
+    "ts-train-service": 2
+  },
+  "screen": {
+    "coverage": true,
+    "beats_all": false,
+    "interaction": true,
+    "stress": true,
+    "metrics_bound": false,
+    "concat_bound": false
+  },
+  "passed": false,
+  "scores": {
+    "2_C_FULL": {
+      "clean": [
+        0.9,
+        0.95,
+        0.925
+      ],
+      "log_loss": [
+        0.8,
+        0.95,
+        0.875
+      ],
+      "trace_half": [
+        0.75,
+        0.95,
+        0.816667
+      ],
+      "eligible_clean": [
+        0.947368,
+        1,
+        0.973684
+      ]
+    },
+    "1_C_M": {
+      "clean": [
+        0.6,
+        0.8,
+        0.699643
+      ],
+      "log_loss": [
+        0.6,
+        0.8,
+        0.699643
+      ],
+      "trace_half": [
+        0.6,
+        0.8,
+        0.699643
+      ],
+      "eligible_clean": [
+        0.631579,
+        0.842105,
+        0.736466
+      ]
+    },
+    "1_H_M": {
+      "clean": [
+        0.7,
+        0.85,
+        0.789167
+      ],
+      "log_loss": [
+        0.7,
+        0.85,
+        0.789167
+      ],
+      "trace_half": [
+        0.7,
+        0.85,
+        0.789167
+      ],
+      "eligible_clean": [
+        0.736842,
+        0.894737,
+        0.830702
+      ]
+    },
+    "1_C_CONCAT": {
+      "clean": [
+        0.95,
+        0.95,
+        0.95
+      ],
+      "log_loss": [
+        0.75,
+        0.95,
+        0.841667
+      ],
+      "trace_half": [
+        0.3,
+        0.45,
+        0.458869
+      ],
+      "eligible_clean": [
+        1,
+        1,
+        1
+      ]
+    },
+    "2_C_CONCAT": {
+      "clean": [
+        0.85,
+        0.95,
+        0.9
+      ],
+      "log_loss": [
+        0.8,
+        0.95,
+        0.858333
+      ],
+      "trace_half": [
+        0.75,
+        0.95,
+        0.841667
+      ],
+      "eligible_clean": [
+        0.894737,
+        1,
+        0.947368
+      ]
+    },
+    "1_H_CONCAT": {
+      "clean": [
+        0.95,
+        0.95,
+        0.95
+      ],
+      "log_loss": [
+        0.8,
+        0.95,
+        0.875
+      ],
+      "trace_half": [
+        0.75,
+        0.95,
+        0.841667
+      ],
+      "eligible_clean": [
+        1,
+        1,
+        1
+      ]
+    },
+    "1_H_REV": {
+      "clean": [
+        0.85,
+        0.95,
+        0.883333
+      ],
+      "log_loss": [
+        0.8,
+        0.85,
+        0.839881
+      ],
+      "trace_half": [
+        0.6,
+        0.8,
+        0.69381
+      ],
+      "eligible_clean": [
+        0.894737,
+        1,
+        0.929825
+      ]
+    },
+    "2_C_ADD": {
+      "clean": [
+        0.8,
+        0.95,
+        0.875
+      ],
+      "log_loss": [
+        0.8,
+        0.95,
+        0.875
+      ],
+      "trace_half": [
+        0.75,
+        0.95,
+        0.825
+      ],
+      "eligible_clean": [
+        0.842105,
+        1,
+        0.921053
+      ]
+    },
+    "2_C_GRAPH": {
+      "clean": [
+        0.85,
+        0.95,
+        0.9
+      ],
+      "log_loss": [
+        0.8,
+        0.95,
+        0.875
+      ],
+      "trace_half": [
+        0.8,
+        0.95,
+        0.858333
+      ],
+      "eligible_clean": [
+        0.894737,
+        1,
+        0.947368
+      ]
+    },
+    "2_C_T": {
+      "clean": [
+        0.7,
+        0.9,
+        0.794608
+      ],
+      "log_loss": [
+        0.7,
+        0.9,
+        0.794608
+      ],
+      "trace_half": [
+        0.2,
+        0.2,
+        0.226742
+      ],
+      "eligible_clean": [
+        0.736842,
+        0.947368,
+        0.836429
+      ]
+    },
+    "1_C_MASK": {
+      "clean": [
+        0.65,
+        0.8,
+        0.739444
+      ],
+      "log_loss": [
+        0.05,
+        0.25,
+        0.265754
+      ],
+      "trace_half": [
+        0.15,
+        0.15,
+        0.215278
+      ],
+      "eligible_clean": [
+        0.684211,
+        0.842105,
+        0.778363
+      ]
+    },
+    "1_C_PRE": {
+      "clean": [
+        0.2,
+        0.3,
+        0.285925
+      ],
+      "log_loss": [
+        0.2,
+        0.25,
+        0.280248
+      ],
+      "trace_half": [
+        0,
+        0.1,
+        0.128501
+      ],
+      "eligible_clean": [
+        0.210526,
+        0.315789,
+        0.300974
+      ]
+    },
+    "2_C_QUALITY": {
+      "clean": [
+        0.8,
+        0.95,
+        0.875
+      ],
+      "log_loss": [
+        0.8,
+        0.95,
+        0.858333
+      ],
+      "trace_half": [
+        0.7,
+        0.95,
+        0.808333
+      ],
+      "eligible_clean": [
+        0.842105,
+        1,
+        0.921053
+      ]
+    },
+    "2_C_MT": {
+      "clean": [
+        0.8,
+        0.95,
+        0.875
+      ],
+      "log_loss": [
+        0.8,
+        0.95,
+        0.875
+      ],
+      "trace_half": [
+        0.65,
+        0.9,
+        0.755556
+      ],
+      "eligible_clean": [
+        0.842105,
+        1,
+        0.921053
+      ]
+    },
+    "2_C_ML": {
+      "clean": [
+        0.7,
+        0.85,
+        0.789167
+      ],
+      "log_loss": [
+        0.55,
+        0.8,
+        0.68
+      ],
+      "trace_half": [
+        0.7,
+        0.85,
+        0.789167
+      ],
+      "eligible_clean": [
+        0.736842,
+        0.894737,
+        0.830702
+      ]
+    },
+    "TORAI": {
+      "clean": [
+        0,
+        0,
+        0.057221
+      ],
+      "log_loss": [
+        0,
+        0,
+        0.057221
+      ],
+      "trace_half": [
+        0,
+        0,
+        0.068603
+      ],
+      "eligible_clean": [
+        0,
+        0,
+        0.060232
+      ]
+    },
+    "MS_BARO": {
+      "clean": [
+        0.05,
+        0.1,
+        0.145467
+      ],
+      "log_loss": [
+        0.05,
+        0.1,
+        0.134517
+      ],
+      "trace_half": [
+        0.05,
+        0.1,
+        0.144001
+      ],
+      "eligible_clean": [
+        0.052632,
+        0.105263,
+        0.153123
+      ]
+    },
+    "EASE": {
+      "clean": [
+        0,
+        0,
+        0.06601
+      ],
+      "log_loss": [
+        0,
+        0,
+        0.06719
+      ],
+      "trace_half": [
+        0,
+        0,
+        0.067456
+      ],
+      "eligible_clean": [
+        0,
+        0,
+        0.069484
+      ]
+    }
+  },
+  "execution": {
+    "2_C_FULL": {
+      "ok": 57
+    },
+    "1_C_M": {
+      "ok": 57
+    },
+    "1_H_M": {
+      "ok": 57
+    },
+    "1_C_CONCAT": {
+      "ok": 57
+    },
+    "2_C_CONCAT": {
+      "ok": 57
+    },
+    "1_H_CONCAT": {
+      "ok": 57
+    },
+    "1_H_REV": {
+      "ok": 57
+    },
+    "2_C_ADD": {
+      "ok": 57
+    },
+    "2_C_GRAPH": {
+      "ok": 57
+    },
+    "2_C_T": {
+      "ok": 57
+    },
+    "1_C_MASK": {
+      "ok": 57
+    },
+    "1_C_PRE": {
+      "ok": 57
+    },
+    "2_C_QUALITY": {
+      "ok": 57
+    },
+    "2_C_MT": {
+      "ok": 57
+    },
+    "2_C_ML": {
+      "ok": 57
+    },
+    "EASE": {
+      "ok": 57
+    },
+    "TORAI": {
+      "ok": 57
+    },
+    "MS_BARO": {
+      "ok": 57
+    }
+  },
+  "system": {
+    "transfer": {
+      "requests": 491,
+      "received": 118916875,
+      "expanded": 1237712043,
+      "debit": 139175782
+    },
+    "max_rss_kib": 274024,
+    "n": 19,
+    "rank": {
+      "p50_p95_ms": [
+        0.127899,
+        0.21104879999999995
+      ],
+      "serial_per_second": 7462.302607367805
+    },
+    "summary_to_order": {
+      "p50_p95_ms": [
+        36.536349,
+        53.5456115
+      ],
+      "serial_per_second": 25.811214093040274
+    },
+    "raw_aggregation": {
+      "p50_p95_ms": [
+        195.2656979999574,
+        289.2340894000085
+      ],
+      "serial_per_second": 4.7914661832631
+    },
+    "offline_episode": {
+      "p50_p95_ms": [
+        383547.182133,
+        545678.9097663999
+      ],
+      "serial_per_second": 0.002856500207805081
+    },
+    "stage_sum": {
+      "p50_p95_ms": [
+        233.15539799995742,
+        342.2623863000085
+      ],
+      "serial_per_second": 4.041265613310699
+    },
+    "offline_plus_ranking": {
+      "p50_p95_ms": [
+        383584.248274,
+        545709.9731602999
+      ],
+      "serial_per_second": 0.0028561841168806483
+    }
+  },
+  "upstream_ms": {
+    "EASE": [
+      301.22351400001435,
+      318.0893577999768
+    ],
+    "TORAI": [
+      468.0614979999973,
+      628.5167588000036
+    ],
+    "MS_BARO": [
+      85.44087000001355,
+      160.3176320000216
+    ]
+  },
+  "strata": {
+    "1100": {
+      "n": 4,
+      "hits": {
+        "2_C_FULL": 4,
+        "1_C_M": 4,
+        "1_H_M": 4,
+        "1_C_CONCAT": 4,
+        "2_C_CONCAT": 4,
+        "1_H_CONCAT": 4,
+        "1_H_REV": 4,
+        "2_C_ADD": 4,
+        "2_C_GRAPH": 4,
+        "2_C_T": 3,
+        "1_C_MASK": 1,
+        "1_C_PRE": 2,
+        "2_C_QUALITY": 4,
+        "2_C_MT": 4,
+        "2_C_ML": 4,
+        "TORAI": 0,
+        "MS_BARO": 0,
+        "EASE": 0
+      }
+    },
+    "1110": {
+      "n": 11,
+      "hits": {
+        "2_C_FULL": 10,
+        "1_C_M": 6,
+        "1_H_M": 7,
+        "1_C_CONCAT": 11,
+        "2_C_CONCAT": 9,
+        "1_H_CONCAT": 11,
+        "1_H_REV": 9,
+        "2_C_ADD": 8,
+        "2_C_GRAPH": 9,
+        "2_C_T": 11,
+        "1_C_MASK": 11,
+        "1_C_PRE": 2,
+        "2_C_QUALITY": 8,
+        "2_C_MT": 8,
+        "2_C_ML": 6,
+        "TORAI": 0,
+        "MS_BARO": 1,
+        "EASE": 0
+      }
+    },
+    "ts-auth-service": {
+      "n": 8,
+      "hits": {
+        "2_C_FULL": 8,
+        "1_C_M": 5,
+        "1_H_M": 7,
+        "1_C_CONCAT": 8,
+        "2_C_CONCAT": 8,
+        "1_H_CONCAT": 8,
+        "1_H_REV": 7,
+        "2_C_ADD": 8,
+        "2_C_GRAPH": 8,
+        "2_C_T": 3,
+        "1_C_MASK": 4,
+        "1_C_PRE": 0,
+        "2_C_QUALITY": 8,
+        "2_C_MT": 8,
+        "2_C_ML": 7,
+        "TORAI": 0,
+        "MS_BARO": 0,
+        "EASE": 0
+      }
+    },
+    "0100": {
+      "n": 2,
+      "hits": {
+        "2_C_FULL": 2,
+        "1_C_M": 1,
+        "1_H_M": 2,
+        "1_C_CONCAT": 2,
+        "2_C_CONCAT": 2,
+        "1_H_CONCAT": 2,
+        "1_H_REV": 2,
+        "2_C_ADD": 2,
+        "2_C_GRAPH": 2,
+        "2_C_T": 0,
+        "1_C_MASK": 0,
+        "1_C_PRE": 0,
+        "2_C_QUALITY": 2,
+        "2_C_MT": 2,
+        "2_C_ML": 2,
+        "TORAI": 0,
+        "MS_BARO": 0,
+        "EASE": 0
+      }
+    },
+    "ts-travel-service": {
+      "n": 4,
+      "hits": {
+        "2_C_FULL": 4,
+        "1_C_M": 3,
+        "1_H_M": 2,
+        "1_C_CONCAT": 4,
+        "2_C_CONCAT": 4,
+        "1_H_CONCAT": 4,
+        "1_H_REV": 4,
+        "2_C_ADD": 4,
+        "2_C_GRAPH": 4,
+        "2_C_T": 4,
+        "1_C_MASK": 3,
+        "1_C_PRE": 2,
+        "2_C_QUALITY": 4,
+        "2_C_MT": 4,
+        "2_C_ML": 3,
+        "TORAI": 0,
+        "MS_BARO": 0,
+        "EASE": 0
+      }
+    },
+    "ts-order-service": {
+      "n": 2,
+      "hits": {
+        "2_C_FULL": 2,
+        "1_C_M": 2,
+        "1_H_M": 2,
+        "1_C_CONCAT": 2,
+        "2_C_CONCAT": 2,
+        "1_H_CONCAT": 2,
+        "1_H_REV": 2,
+        "2_C_ADD": 2,
+        "2_C_GRAPH": 2,
+        "2_C_T": 2,
+        "1_C_MASK": 1,
+        "1_C_PRE": 1,
+        "2_C_QUALITY": 2,
+        "2_C_MT": 2,
+        "2_C_ML": 2,
+        "TORAI": 0,
+        "MS_BARO": 0,
+        "EASE": 0
+      }
+    },
+    "ts-route-service": {
+      "n": 3,
+      "hits": {
+        "2_C_FULL": 2,
+        "1_C_M": 0,
+        "1_H_M": 1,
+        "1_C_CONCAT": 3,
+        "2_C_CONCAT": 1,
+        "1_H_CONCAT": 3,
+        "1_H_REV": 2,
+        "2_C_ADD": 0,
+        "2_C_GRAPH": 1,
+        "2_C_T": 3,
+        "1_C_MASK": 3,
+        "1_C_PRE": 1,
+        "2_C_QUALITY": 0,
+        "2_C_MT": 0,
+        "2_C_ML": 0,
+        "TORAI": 0,
+        "MS_BARO": 1,
+        "EASE": 0
+      }
+    },
+    "0000": {
+      "n": 1,
+      "hits": {
+        "2_C_FULL": 1,
+        "1_C_M": 1,
+        "1_H_M": 1,
+        "1_C_CONCAT": 1,
+        "2_C_CONCAT": 1,
+        "1_H_CONCAT": 1,
+        "1_H_REV": 1,
+        "2_C_ADD": 1,
+        "2_C_GRAPH": 1,
+        "2_C_T": 0,
+        "1_C_MASK": 0,
+        "1_C_PRE": 0,
+        "2_C_QUALITY": 1,
+        "2_C_MT": 1,
+        "2_C_ML": 1,
+        "TORAI": 0,
+        "MS_BARO": 0,
+        "EASE": 0
+      }
+    },
+    "ts-train-service": {
+      "n": 2,
+      "hits": {
+        "2_C_FULL": 2,
+        "1_C_M": 2,
+        "1_H_M": 2,
+        "1_C_CONCAT": 2,
+        "2_C_CONCAT": 2,
+        "1_H_CONCAT": 2,
+        "1_H_REV": 2,
+        "2_C_ADD": 2,
+        "2_C_GRAPH": 2,
+        "2_C_T": 2,
+        "1_C_MASK": 2,
+        "1_C_PRE": 0,
+        "2_C_QUALITY": 2,
+        "2_C_MT": 2,
+        "2_C_ML": 2,
+        "TORAI": 0,
+        "MS_BARO": 0,
+        "EASE": 0
+      }
+    },
+    "0110": {
+      "n": 1,
+      "hits": {
+        "2_C_FULL": 1,
+        "1_C_M": 0,
+        "1_H_M": 0,
+        "1_C_CONCAT": 1,
+        "2_C_CONCAT": 1,
+        "1_H_CONCAT": 1,
+        "1_H_REV": 1,
+        "2_C_ADD": 1,
+        "2_C_GRAPH": 1,
+        "2_C_T": 0,
+        "1_C_MASK": 1,
+        "1_C_PRE": 0,
+        "2_C_QUALITY": 1,
+        "2_C_MT": 1,
+        "2_C_ML": 1,
+        "TORAI": 0,
+        "MS_BARO": 0,
+        "EASE": 0
+      }
+    }
+  },
+  "clean_ledger": [
+    {
+      "i": 61,
+      "root": "ts-auth-service",
+      "pattern": "0100",
+      "first": "ts-auth-service",
+      "ranks": {
+        "2_C_FULL": 1,
+        "1_C_M": 2,
+        "1_H_M": 1,
+        "1_C_CONCAT": 1,
+        "2_C_CONCAT": 1,
+        "1_H_CONCAT": 1,
+        "1_H_REV": 1,
+        "2_C_ADD": 1,
+        "2_C_GRAPH": 1,
+        "2_C_T": 2,
+        "1_C_MASK": 5,
+        "1_C_PRE": 37,
+        "2_C_QUALITY": 1,
+        "2_C_MT": 1,
+        "2_C_ML": 1,
+        "TORAI": 26,
+        "MS_BARO": 3,
+        "EASE": 14
+      }
+    },
+    {
+      "i": 62,
+      "root": "ts-travel-service",
+      "pattern": "1110",
+      "first": "ts-travel-service",
+      "ranks": {
+        "2_C_FULL": 1,
+        "1_C_M": 1,
+        "1_H_M": 2,
+        "1_C_CONCAT": 1,
+        "2_C_CONCAT": 1,
+        "1_H_CONCAT": 1,
+        "1_H_REV": 1,
+        "2_C_ADD": 1,
+        "2_C_GRAPH": 1,
+        "2_C_T": 1,
+        "1_C_MASK": 1,
+        "1_C_PRE": 6,
+        "2_C_QUALITY": 1,
+        "2_C_MT": 1,
+        "2_C_ML": 1,
+        "TORAI": 14,
+        "MS_BARO": 5,
+        "EASE": 10
+      }
+    },
+    {
+      "i": 63,
+      "root": "ts-auth-service",
+      "pattern": "0100",
+      "first": "ts-auth-service",
+      "ranks": {
+        "2_C_FULL": 1,
+        "1_C_M": 1,
+        "1_H_M": 1,
+        "1_C_CONCAT": 1,
+        "2_C_CONCAT": 1,
+        "1_H_CONCAT": 1,
+        "1_H_REV": 1,
+        "2_C_ADD": 1,
+        "2_C_GRAPH": 1,
+        "2_C_T": 2,
+        "1_C_MASK": 5,
+        "1_C_PRE": 37,
+        "2_C_QUALITY": 1,
+        "2_C_MT": 1,
+        "2_C_ML": 1,
+        "TORAI": 15,
+        "MS_BARO": 16,
+        "EASE": 10
+      }
+    },
+    {
+      "i": 64,
+      "root": "ts-travel-service",
+      "pattern": "1110",
+      "first": "ts-travel-service",
+      "ranks": {
+        "2_C_FULL": 1,
+        "1_C_M": 1,
+        "1_H_M": 1,
+        "1_C_CONCAT": 1,
+        "2_C_CONCAT": 1,
+        "1_H_CONCAT": 1,
+        "1_H_REV": 1,
+        "2_C_ADD": 1,
+        "2_C_GRAPH": 1,
+        "2_C_T": 1,
+        "1_C_MASK": 1,
+        "1_C_PRE": 1,
+        "2_C_QUALITY": 1,
+        "2_C_MT": 1,
+        "2_C_ML": 1,
+        "TORAI": 22,
+        "MS_BARO": 20,
+        "EASE": 20
+      }
+    },
+    {
+      "i": 65,
+      "root": "ts-order-service",
+      "pattern": "1100",
+      "first": "ts-order-service",
+      "ranks": {
+        "2_C_FULL": 1,
+        "1_C_M": 1,
+        "1_H_M": 1,
+        "1_C_CONCAT": 1,
+        "2_C_CONCAT": 1,
+        "1_H_CONCAT": 1,
+        "1_H_REV": 1,
+        "2_C_ADD": 1,
+        "2_C_GRAPH": 1,
+        "2_C_T": 1,
+        "1_C_MASK": 2,
+        "1_C_PRE": 12,
+        "2_C_QUALITY": 1,
+        "2_C_MT": 1,
+        "2_C_ML": 1,
+        "TORAI": 21,
+        "MS_BARO": 5,
+        "EASE": 17
+      }
+    },
+    {
+      "i": 66,
+      "status": "unavailable"
+    },
+    {
+      "i": 67,
+      "root": "ts-auth-service",
+      "pattern": "1110",
+      "first": "ts-auth-service",
+      "ranks": {
+        "2_C_FULL": 1,
+        "1_C_M": 1,
+        "1_H_M": 1,
+        "1_C_CONCAT": 1,
+        "2_C_CONCAT": 1,
+        "1_H_CONCAT": 1,
+        "1_H_REV": 1,
+        "2_C_ADD": 1,
+        "2_C_GRAPH": 1,
+        "2_C_T": 1,
+        "1_C_MASK": 1,
+        "1_C_PRE": 3,
+        "2_C_QUALITY": 1,
+        "2_C_MT": 1,
+        "2_C_ML": 1,
+        "TORAI": 39,
+        "MS_BARO": 27,
+        "EASE": 6
+      }
+    },
+    {
+      "i": 68,
+      "root": "ts-auth-service",
+      "pattern": "1110",
+      "first": "ts-auth-service",
+      "ranks": {
+        "2_C_FULL": 1,
+        "1_C_M": 1,
+        "1_H_M": 1,
+        "1_C_CONCAT": 1,
+        "2_C_CONCAT": 1,
+        "1_H_CONCAT": 1,
+        "1_H_REV": 1,
+        "2_C_ADD": 1,
+        "2_C_GRAPH": 1,
+        "2_C_T": 1,
+        "1_C_MASK": 1,
+        "1_C_PRE": 11,
+        "2_C_QUALITY": 1,
+        "2_C_MT": 1,
+        "2_C_ML": 1,
+        "TORAI": 35,
+        "MS_BARO": 20,
+        "EASE": 24
+      }
+    },
+    {
+      "i": 69,
+      "root": "ts-travel-service",
+      "pattern": "1100",
+      "first": "ts-travel-service",
+      "ranks": {
+        "2_C_FULL": 1,
+        "1_C_M": 1,
+        "1_H_M": 1,
+        "1_C_CONCAT": 1,
+        "2_C_CONCAT": 1,
+        "1_H_CONCAT": 1,
+        "1_H_REV": 1,
+        "2_C_ADD": 1,
+        "2_C_GRAPH": 1,
+        "2_C_T": 1,
+        "1_C_MASK": 2,
+        "1_C_PRE": 1,
+        "2_C_QUALITY": 1,
+        "2_C_MT": 1,
+        "2_C_ML": 1,
+        "TORAI": 12,
+        "MS_BARO": 12,
+        "EASE": 16
+      }
+    },
+    {
+      "i": 70,
+      "root": "ts-route-service",
+      "pattern": "1110",
+      "first": "ts-route-service",
+      "ranks": {
+        "2_C_FULL": 1,
+        "1_C_M": 10,
+        "1_H_M": 5,
+        "1_C_CONCAT": 1,
+        "2_C_CONCAT": 1,
+        "1_H_CONCAT": 1,
+        "1_H_REV": 3,
+        "2_C_ADD": 2,
+        "2_C_GRAPH": 1,
+        "2_C_T": 1,
+        "1_C_MASK": 1,
+        "1_C_PRE": 10,
+        "2_C_QUALITY": 2,
+        "2_C_MT": 2,
+        "2_C_ML": 5,
+        "TORAI": 8,
+        "MS_BARO": 1,
+        "EASE": 11
+      }
+    },
+    {
+      "i": 71,
+      "root": "ts-auth-service",
+      "pattern": "0000",
+      "first": "ts-auth-service",
+      "ranks": {
+        "2_C_FULL": 1,
+        "1_C_M": 1,
+        "1_H_M": 1,
+        "1_C_CONCAT": 1,
+        "2_C_CONCAT": 1,
+        "1_H_CONCAT": 1,
+        "1_H_REV": 1,
+        "2_C_ADD": 1,
+        "2_C_GRAPH": 1,
+        "2_C_T": 17,
+        "1_C_MASK": 18,
+        "1_C_PRE": 27,
+        "2_C_QUALITY": 1,
+        "2_C_MT": 1,
+        "2_C_ML": 1,
+        "TORAI": 22,
+        "MS_BARO": 17,
+        "EASE": 24
+      }
+    },
+    {
+      "i": 72,
+      "root": "ts-train-service",
+      "pattern": "1110",
+      "first": "ts-train-service",
+      "ranks": {
+        "2_C_FULL": 1,
+        "1_C_M": 1,
+        "1_H_M": 1,
+        "1_C_CONCAT": 1,
+        "2_C_CONCAT": 1,
+        "1_H_CONCAT": 1,
+        "1_H_REV": 1,
+        "2_C_ADD": 1,
+        "2_C_GRAPH": 1,
+        "2_C_T": 1,
+        "1_C_MASK": 1,
+        "1_C_PRE": 9,
+        "2_C_QUALITY": 1,
+        "2_C_MT": 1,
+        "2_C_ML": 1,
+        "TORAI": 26,
+        "MS_BARO": 18,
+        "EASE": 15
+      }
+    },
+    {
+      "i": 73,
+      "root": "ts-route-service",
+      "pattern": "1110",
+      "first": "ts-train-service",
+      "ranks": {
+        "2_C_FULL": 2,
+        "1_C_M": 3,
+        "1_H_M": 1,
+        "1_C_CONCAT": 1,
+        "2_C_CONCAT": 2,
+        "1_H_CONCAT": 1,
+        "1_H_REV": 1,
+        "2_C_ADD": 2,
+        "2_C_GRAPH": 2,
+        "2_C_T": 1,
+        "1_C_MASK": 1,
+        "1_C_PRE": 5,
+        "2_C_QUALITY": 2,
+        "2_C_MT": 2,
+        "2_C_ML": 2,
+        "TORAI": 34,
+        "MS_BARO": 31,
+        "EASE": 15
+      }
+    },
+    {
+      "i": 74,
+      "root": "ts-train-service",
+      "pattern": "1110",
+      "first": "ts-train-service",
+      "ranks": {
+        "2_C_FULL": 1,
+        "1_C_M": 1,
+        "1_H_M": 1,
+        "1_C_CONCAT": 1,
+        "2_C_CONCAT": 1,
+        "1_H_CONCAT": 1,
+        "1_H_REV": 1,
+        "2_C_ADD": 1,
+        "2_C_GRAPH": 1,
+        "2_C_T": 1,
+        "1_C_MASK": 1,
+        "1_C_PRE": 11,
+        "2_C_QUALITY": 1,
+        "2_C_MT": 1,
+        "2_C_ML": 1,
+        "TORAI": 15,
+        "MS_BARO": 9,
+        "EASE": 24
+      }
+    },
+    {
+      "i": 75,
+      "root": "ts-auth-service",
+      "pattern": "1110",
+      "first": "ts-auth-service",
+      "ranks": {
+        "2_C_FULL": 1,
+        "1_C_M": 4,
+        "1_H_M": 1,
+        "1_C_CONCAT": 1,
+        "2_C_CONCAT": 1,
+        "1_H_CONCAT": 1,
+        "1_H_REV": 3,
+        "2_C_ADD": 1,
+        "2_C_GRAPH": 1,
+        "2_C_T": 1,
+        "1_C_MASK": 1,
+        "1_C_PRE": 29,
+        "2_C_QUALITY": 1,
+        "2_C_MT": 1,
+        "2_C_ML": 4,
+        "TORAI": 18,
+        "MS_BARO": 12,
+        "EASE": 11
+      }
+    },
+    {
+      "i": 76,
+      "root": "ts-auth-service",
+      "pattern": "1100",
+      "first": "ts-auth-service",
+      "ranks": {
+        "2_C_FULL": 1,
+        "1_C_M": 1,
+        "1_H_M": 1,
+        "1_C_CONCAT": 1,
+        "2_C_CONCAT": 1,
+        "1_H_CONCAT": 1,
+        "1_H_REV": 1,
+        "2_C_ADD": 1,
+        "2_C_GRAPH": 1,
+        "2_C_T": 3,
+        "1_C_MASK": 3,
+        "1_C_PRE": 18,
+        "2_C_QUALITY": 1,
+        "2_C_MT": 1,
+        "2_C_ML": 1,
+        "TORAI": 29,
+        "MS_BARO": 14,
+        "EASE": 21
+      }
+    },
+    {
+      "i": 77,
+      "root": "ts-order-service",
+      "pattern": "1100",
+      "first": "ts-order-service",
+      "ranks": {
+        "2_C_FULL": 1,
+        "1_C_M": 1,
+        "1_H_M": 1,
+        "1_C_CONCAT": 1,
+        "2_C_CONCAT": 1,
+        "1_H_CONCAT": 1,
+        "1_H_REV": 1,
+        "2_C_ADD": 1,
+        "2_C_GRAPH": 1,
+        "2_C_T": 1,
+        "1_C_MASK": 1,
+        "1_C_PRE": 1,
+        "2_C_QUALITY": 1,
+        "2_C_MT": 1,
+        "2_C_ML": 1,
+        "TORAI": 9,
+        "MS_BARO": 6,
+        "EASE": 9
+      }
+    },
+    {
+      "i": 78,
+      "root": "ts-auth-service",
+      "pattern": "0110",
+      "first": "ts-auth-service",
+      "ranks": {
+        "2_C_FULL": 1,
+        "1_C_M": 3,
+        "1_H_M": 3,
+        "1_C_CONCAT": 1,
+        "2_C_CONCAT": 1,
+        "1_H_CONCAT": 1,
+        "1_H_REV": 1,
+        "2_C_ADD": 1,
+        "2_C_GRAPH": 1,
+        "2_C_T": 2,
+        "1_C_MASK": 1,
+        "1_C_PRE": 36,
+        "2_C_QUALITY": 1,
+        "2_C_MT": 1,
+        "2_C_ML": 1,
+        "TORAI": 7,
+        "MS_BARO": 5,
+        "EASE": 21
+      }
+    },
+    {
+      "i": 79,
+      "root": "ts-route-service",
+      "pattern": "1110",
+      "first": "ts-route-service",
+      "ranks": {
+        "2_C_FULL": 1,
+        "1_C_M": 3,
+        "1_H_M": 2,
+        "1_C_CONCAT": 1,
+        "2_C_CONCAT": 2,
+        "1_H_CONCAT": 1,
+        "1_H_REV": 1,
+        "2_C_ADD": 2,
+        "2_C_GRAPH": 2,
+        "2_C_T": 1,
+        "1_C_MASK": 1,
+        "1_C_PRE": 1,
+        "2_C_QUALITY": 2,
+        "2_C_MT": 2,
+        "2_C_ML": 2,
+        "TORAI": 34,
+        "MS_BARO": 27,
+        "EASE": 35
+      }
+    },
+    {
+      "i": 80,
+      "root": "ts-travel-service",
+      "pattern": "1110",
+      "first": "ts-travel-service",
+      "ranks": {
+        "2_C_FULL": 1,
+        "1_C_M": 7,
+        "1_H_M": 4,
+        "1_C_CONCAT": 1,
+        "2_C_CONCAT": 1,
+        "1_H_CONCAT": 1,
+        "1_H_REV": 1,
+        "2_C_ADD": 1,
+        "2_C_GRAPH": 1,
+        "2_C_T": 1,
+        "1_C_MASK": 1,
+        "1_C_PRE": 3,
+        "2_C_QUALITY": 1,
+        "2_C_MT": 1,
+        "2_C_ML": 3,
+        "TORAI": 17,
+        "MS_BARO": 13,
+        "EASE": 28
+      }
+    }
+  ]
+}

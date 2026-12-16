@@ -1,6 +1,6 @@
 # Replay MM09–10 without a new campaign read
 
-Run at the repository root of research/mm-08-telemetry. Inputs are derived summaries and hashes. No raw messages, held-out test telemetry or archive downloads. The private checkpoint supplies run receipts, derived ZIPs, measurements and final model bytes. Extract it into a separate directory, set D to its absolute path, and use a fresh environment. Treat binary models as untrusted unless their SHA256 matches the committed lock. The offline check never unpickles them.
+Run at the repository root of research/mm-08-telemetry. Inputs are derived summaries and hashes. No raw messages, held-out test telemetry or archive downloads. The mm09-10-evidence Actions artifact supplies run receipts, derived ZIPs, measurements and final model bytes. Extract it into a separate directory, set D to its absolute path, and use a fresh environment. Treat binary models as untrusted unless their SHA256 matches the committed lock. The offline check never unpickles them. The archive contains the original validation ledgers and the development replay after scratch disconnection. Elapsed times in that replay need not equal those from development. The original timings are retained in MM09_SCORES.json.
 
 ```bash
 export D=/absolute/path/to/extracted/checkpoint
@@ -37,7 +37,7 @@ cp ease-upstream/RCAEval/RCAEval/e2e/ease.py ease-src/
 PYTHONPATH="$PWD/ease-src:$PWD" python -m scripts.audits.mm09_compare "$D" ease new-results/ease.json
 ```
 
-Exact locked scoring commands for audit only. No fitting or changes based on their outputs. RCAEval methods require the separate Python 3.8 environment, author lock and patched causal-learn files in mm09-official.yml and mm10-official.yml. Use the retained official ledgers for offline replay. While Actions artifacts are live the equivalent receipt fetch is `python -m scripts.audits.mm09_fetch "$D" validation`. This fetch does not replace the private archive's initial checkpoints or trained model files.
+Exact locked scoring commands for audit only. No fitting or changes based on their outputs. RCAEval methods require the separate Python 3.8 environment, author lock and patched causal-learn files in mm09-official.yml and mm10-official.yml. Use the retained official ledgers for offline replay. While Actions artifacts are live the equivalent receipt fetch is `python -m scripts.audits.mm09_fetch "$D" validation`. This fetch does not replace the replay archive's initial checkpoints or trained model files.
 
 ```bash
 python -m scripts.audits.mm10_score "$D" new-results local

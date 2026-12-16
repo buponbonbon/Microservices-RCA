@@ -1,0 +1,43 @@
+name: MM10 frozen blind validation inventory
+on:
+  push:
+    branches: [research/mm-08-telemetry]
+    paths: ['.github/workflows/mm10-validation.yml']
+permissions:
+  actions: read
+  contents: read
+jobs:
+  validation:
+    runs-on: ubuntu-22.04
+    timeout-minutes: 20
+    env:
+      OPENBLAS_NUM_THREADS: '1'
+      OMP_NUM_THREADS: '1'
+      MKL_NUM_THREADS: '1'
+      PYTHONHASHSEED: '0'
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [0,1,2,3,4,5,6,7,8,9]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          ref: 1d9d629dbc541e868b156788b046ad267938c1a9
+      - uses: actions/download-artifact@v4
+        with:
+          name: recovery-directory
+          path: pin
+          run-id: 49708671820
+          github-token: ${{ github.token }}
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install --only-binary=:all: numpy==2.3.5 scipy==1.17.0 pandas==2.2.3 scikit-learn==1.8.0
+      - run: timeout -s INT 1020 python -m scripts.audits.mm10_validation ${{ matrix.shard }}
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: val-${{ matrix.shard }}
+          path: out/
+          retention-days: 30

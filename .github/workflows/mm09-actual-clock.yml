@@ -1,0 +1,59 @@
+name: MM09A actual-clock benchmark gate
+on:
+  push:
+    branches: [research/mm-08-telemetry]
+    paths:
+      - '.github/workflows/mm09-actual-clock.yml'
+      - 'scripts/audits/mm_09_actual_clock.py'
+permissions:
+  contents: read
+concurrency:
+  group: mm09-actual-clock
+  cancel-in-progress: false
+jobs:
+  benchmark:
+    runs-on: ubuntu-22.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Test frozen selection and actual-clock guards
+        run: |
+          set -euo pipefail
+          mkdir -p cloud-evidence/mm09a
+          git rev-parse HEAD > cloud-evidence/commit.txt
+          python - <<'PY' | tee cloud-evidence/tests.log
+          import json
+          from scripts.audits.mm_09_actual_clock import window,pick,split,service,check
+          t=1781663407
+          lo,hi=window(t)
+          assert (lo,hi)==(1781663280,1781663340)
+          assert pick([t-180,t-120,t,t+60],lo,hi,[])==(t-120,t)
+          assert pick([t-120,t],lo,hi,[(lo-120,lo-60)])[0] is None
+          assert [split(i) for i in (1,60,61,80,81,100)]==["train","train","validation","validation","test","test"]
+          assert service("ts-train-service_latency_50")=="ts-train-service"
+          b=json.dumps({"a_cpu":[[x,0] for x in range(lo,hi)]}).encode()
+          a,n=check(b,"metrics.json",t)
+          assert a["pass_clock"] and a["constant_zero_keys"]==1 and n=={"a"}
+          a,_=check(b,"metrics.json",t+60)
+          assert not a["pass_clock"]
+          a,_=check(("timestamp_ms,container_name,message\n"+str(lo*1000)+",a,x\n").encode(),"logs.csv",t)
+          assert a["pass_clock"]
+          a,_=check(("timestamp_ms,container_name,message\n"+str((lo-60)*1000)+",a,x\n").encode(),"logs.csv",t)
+          assert not a["pass_clock"]
+          print("Nine prospective selection and actual-clock contracts PASS")
+          PY
+      - name: Construct frozen metadata manifest and verify pilot
+        run: |
+          set -euo pipefail
+          python -m scripts.audits.mm_09_actual_clock cloud-evidence/mm09a 2>&1 | tee cloud-evidence/run.log
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: mm09a-actual-clock-${{ github.run_id }}
+          path: cloud-evidence/
+          retention-days: 14

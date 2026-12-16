@@ -198,3 +198,7 @@ Five complete train shards and six cancelled after four episodes each in 4970553
 ## 2026-12-16 • MM09A-R PASS under new freeze only
 
 Run 49708864719 recovered all six remaining snapshots. 58/60 eligible, 53/55 fresh across all five services. No cross-injection reuse among observed members. Excluded 22 missing aligned active and 10 after job timeout (job 153114453211 cancelled, valid CRC artifact with final result at 1203.18s). MM09_GATE.json includes 59 physically aligned pairs for inventory diagnostics including late 10. Debit and request totals include conservative unseen reservations. Original pilot remains 1/5 HOLD. Local model and official EASE development running. Launch TORAI and MS-BARO with mm09-official.yml. No validation/test reads.
+
+## 2026-12-16 • MM09B round 1
+
+300 fits and 117 official EASE calls complete. See MM09_ROUND1.md. Second and last round in progress, matched RCAEval run 49710025218 in progress. No validation/test.

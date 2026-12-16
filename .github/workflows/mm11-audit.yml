@@ -1,0 +1,26 @@
+name: MM11 offline evidence checks
+on:
+  push:
+    branches: [research/mm-08-telemetry]
+    paths: ['.github/workflows/mm11-audit.yml']
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-22.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: |
+          python -m pip install --only-binary=:all: numpy==2.3.5 scipy==1.17.0 pandas==2.2.3 scikit-learn==1.8.0
+          python -m unittest discover -s tests -p 'test_mm_08.py'
+          python -m unittest discover -s tests -p 'test_mm09*.py'
+          python -m unittest discover -s tests -p 'test_mm10.py'
+          python -m unittest discover -s tests -p 'test_mm11.py'
+          sha256sum docs/research/MM11*.json
+          python -m scripts.audits.mm11_verify

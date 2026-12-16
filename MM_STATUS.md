@@ -226,3 +226,7 @@ Run 49710825021 has seven verified inventory ZIPs (1,2,3,5,6,7,9). Await 0,4,8. 
 ## 2026-12-16 • MM10 all ten inventory artifacts available
 
 49710825021 all jobs complete. Seven CRCs verified separately before scratch executor disconnection. Recheck all ten against service SHA256, member CRCs and split guards on Actions. Use locked upstream code. No test access, no tuning. Store validation outputs in Actions.
+
+## 2026-12-16 • MM10 upstream validation complete
+
+49717138969 job 153151530581 verified inventory and ran both pinned RCAEval methods. Artifact 16962472502. Reconstruct local execution via mm10-replay.yml after executor disconnect. Require exact model SHA256 and blind order equality, no rescoring for selection.

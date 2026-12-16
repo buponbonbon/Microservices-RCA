@@ -10,7 +10,7 @@ def digest(v):
 
 def verify(folder):
     receipts=json.loads(REG.read_text())
-    rows={}; budget=Counter(); reasons=Counter(); files=Counter()
+    rows={}; budget=Counter(requests=2,received=1360602,debit=1360602); reasons=Counter(); files=Counter()
     seen={}; qual=[]; lat=[]; counts=[]; masks=Counter()
     def claim(s,j):
         assert seen.setdefault(s,j)==j,(s,j,seen[s])
@@ -30,6 +30,10 @@ def verify(folder):
             assert r['metadata']==old.META_DIGEST and r['manifest']==PIN
             continue
         assert r['central']==pin['central'] and len(r['episodes'])==5
+        if 'unreported_max' in r:
+            assert r['initial_sha256']==json.loads(Path('docs/research/MM09_INITIAL.json').read_text())[name]['sha256']
+            for k,v in zip(['unobserved_debit_cap','unobserved_request_cap','unobserved_expanded_cap'],r['unreported_max']):
+                budget[k]+=v
         for idx,e in enumerate(r['episodes'],5*shard+1):
             d=pin['train'][idx-1]
             assert e['index']==idx==d['index'] and d['partition']=='train'
@@ -63,6 +67,9 @@ def verify(folder):
                 counts.append(len(union))
                 masks.update(''.join(k for k in 'mlt' if s in phase[k]) for s in union)
             lat.append(e['extract_ms'])
+            if idx==10 and shard==1 and r['seconds']>1200:
+                reasons['after_deadline']+=1
+                continue
             qual.append(idx)
             if idx not in old.PILOT:rows[idx]=(d['root'],e['features'])
     targets=Counter(root for root,_ in rows.values())

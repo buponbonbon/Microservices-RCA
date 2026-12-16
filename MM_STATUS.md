@@ -194,3 +194,7 @@ Five complete train shards and six cancelled after four episodes each in 4970553
 ## 2026-12-16 • Transport recovery startup correction
 
 49708671820 read directory once, 2 requests, 1360602 bytes, artifact 16957149808, SHA256 9aa540e1bdcc67d9f1596aa779060f5ebfefcf3524752bb26c1b61f01769e7f1. Local initialization error before any telemetry retry. Corrected, verified budget accounting offline for all six workers, reuse same directory. No additional payload allowance.
+
+## 2026-12-16 • MM09A-R PASS under new freeze only
+
+Run 49708864719 recovered all six remaining snapshots. 58/60 eligible, 53/55 fresh across all five services. No cross-injection reuse among observed members. Excluded 22 missing aligned active and 10 after job timeout (job 153114453211 cancelled, valid CRC artifact with final result at 1203.18s). MM09_GATE.json includes 59 physically aligned pairs for inventory diagnostics including late 10. Debit and request totals include conservative unseen reservations. Original pilot remains 1/5 HOLD. Local model and official EASE development running. Launch TORAI and MS-BARO with mm09-official.yml. No validation/test reads.

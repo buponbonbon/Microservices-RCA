@@ -178,3 +178,7 @@ Freeze 30cc94a. Five local contracts pass. Run python3 -m scripts.audits.mm09r -
 ## 2026-12-16 • MM09A-R technical recovery
 
 Run 49705538272 pin artifact 16956004321 passed, 4 requests and 1424079 bytes. Train shard 1 job 153113389595 timed out at the ZIP directory, zero payloads. Preserve initial artifact 16957256654. Resume this shard once with prior 3 requests, 62 charged and 22 received bytes included. Other shards continue unchanged.
+
+## 2026-12-16 • MM09B conditional freeze during acquisition
+
+No fit or telemetry score. See docs/research/MM09B_FREEZE.md. Official EASE source now verified at ss2lyf/EASE-RCA de07ed3a1bea226937088b8041aa6c7af5730c94, superseding earlier unavailability. Runs 49705538272 and 49705935984 pending. Generate receipts before running python -m scripts.audits.mm09_verify .

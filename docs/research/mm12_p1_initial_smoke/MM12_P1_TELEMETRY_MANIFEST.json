@@ -1,0 +1,337 @@
+{
+  "start_epoch": 1797742043,
+  "commit": "69cf36430b43024d02530c610b1a4738b5c9a7fb",
+  "source": "https://www.aiops.cn/gitlab/aiops-live-benchmark/agenticopseval/-/raw/69cf36430b43024d02530c610b1a4738b5c9a7fb/RCA100/",
+  "sample": [
+    "t084",
+    "t063",
+    "t062"
+  ],
+  "cases": {
+    "t084": {
+      "files": {
+        "alerts.parquet": {
+          "sha256": "88a0f0abcabf8b74ca143461b7d1759167aa5763a97d418e71cfd1b4bca06634",
+          "bytes": 25938,
+          "git_oid": "42b672e1bb1667197854d65cc5c06f1dfd2d506e",
+          "verified_by": "SHA256_BOUND_TO_LFS_POINTER_GIT_OID",
+          "rows": 5
+        },
+        "events.parquet": {
+          "sha256": "e6ea2199a686d6f254c74c39e2f7dd9ea52a9c4a04d387b627aa4813efbdc978",
+          "bytes": 44338,
+          "git_oid": "58a8f1c7625df3458a3c93ede804047f29bbec6f",
+          "verified_by": "SHA256_BOUND_TO_LFS_POINTER_GIT_OID",
+          "rows": 450
+        },
+        "logs.parquet": {
+          "sha256": "dad96e235dc1ba98690774ba8424ecdc0293b7e1d1fd4f3907f0c0f3faa68f44",
+          "bytes": 5757343,
+          "git_oid": "531b109f7a44d87b536f8f0dd02603831506859f",
+          "verified_by": "SHA256_BOUND_TO_LFS_POINTER_GIT_OID",
+          "rows": 342728
+        },
+        "metrics.parquet": {
+          "sha256": "83a41fab8de1012403e75a011735e5222025c52296330f0cde4657e7a1e824e7",
+          "bytes": 379896,
+          "git_oid": "bc0e0d464d1ca6c99393422b1df829891156510d",
+          "verified_by": "SHA256_BOUND_TO_LFS_POINTER_GIT_OID",
+          "rows": 92538
+        },
+        "task.json": {
+          "sha256": "e72e030e427909c342c707b9ead028a3dd70ee6e27c8720c4162337cd916a033",
+          "bytes": 1403,
+          "git_oid": "db0e3e6ec0d8825c4954abf9ad25cfea969a2350",
+          "verified_by": "GIT_BLOB_OID",
+          "rows": null
+        },
+        "topology.json": {
+          "sha256": "fe76bceadd34de630b7bd6f5b92e146af4068292f6beda80b6eab7fe137f7de5",
+          "bytes": 281763,
+          "git_oid": "542cf6dbc72122ddd0e1fc68f0dc1dcf5309714d",
+          "verified_by": "GIT_BLOB_OID",
+          "rows": null
+        },
+        "traces.parquet": {
+          "sha256": "2b098da5faeff8c28ea7a566025029d51c2f469b93b11d470c551831c02cc410",
+          "bytes": 14432053,
+          "git_oid": "2481a6437b7e71a4241b0a394a089745a8fcde38",
+          "verified_by": "SHA256_BOUND_TO_LFS_POINTER_GIT_OID",
+          "rows": 254831
+        }
+      },
+      "downloaded": 7,
+      "acquisition_s": 10.055073417,
+      "integrity_s": 0.786095377,
+      "peak_rss_bytes": 248389632,
+      "io_ns": [
+        758052130,
+        389096761,
+        366575385,
+        702186208,
+        379204279,
+        270450680,
+        305417525,
+        309011752,
+        234210185,
+        384184103,
+        309307952,
+        345757548,
+        349285132,
+        282613208,
+        300715160,
+        437295455,
+        357910141,
+        303055037,
+        332217045,
+        336294577,
+        326831358,
+        328216875,
+        305273812,
+        312767438,
+        355267341,
+        420582505,
+        306543326,
+        322365207,
+        365649016,
+        287031908
+      ],
+      "io_peak_rss_bytes": 240902144,
+      "projection_check": {
+        "scanned": {
+          "metrics": 92538,
+          "logs": 342728,
+          "traces": 254831
+        },
+        "numeric_groups_checked": 282,
+        "free_text_fields_retained": 0,
+        "nonnumeric_groups": 0
+      },
+      "extraction_s": 2.37146682,
+      "extract_peak_rss_bytes": 305639424
+    },
+    "t063": {
+      "files": {
+        "alerts.parquet": {
+          "sha256": "9aaee3aa93856148ba2a06243302621265d09859791374c4e177baf566c0a9e3",
+          "bytes": 25463,
+          "git_oid": "6ed6bbca4d8502103ed883eeab3c29f391a2fc0a",
+          "verified_by": "SHA256_BOUND_TO_LFS_POINTER_GIT_OID",
+          "rows": 9
+        },
+        "events.parquet": {
+          "sha256": "066b65f4401acba728e1a1ec95ad7c8d7bacc0598e23a279fbf66b81622cb52f",
+          "bytes": 27337,
+          "git_oid": "df348639b508b94aa430059c6fcecdc0bf7afc36",
+          "verified_by": "SHA256_BOUND_TO_LFS_POINTER_GIT_OID",
+          "rows": 275
+        },
+        "logs.parquet": {
+          "sha256": "3a1b2ea63045e3365022f4d9a386b67ffb97954d785ed07b612f459a6752a97c",
+          "bytes": 8784704,
+          "git_oid": "2395dfcd4d666a316aafc389cce647f30bb5dd82",
+          "verified_by": "SHA256_BOUND_TO_LFS_POINTER_GIT_OID",
+          "rows": 600000
+        },
+        "metrics.parquet": {
+          "sha256": "7dd9bead9afb988bcd532439c14534ff4acf2882877cae9af64d541ccf78bd45",
+          "bytes": 355430,
+          "git_oid": "6f9496e2a5d798716158cf9960f76b55045ebd8c",
+          "verified_by": "SHA256_BOUND_TO_LFS_POINTER_GIT_OID",
+          "rows": 85945
+        },
+        "task.json": {
+          "sha256": "87dcfe817ad58a0c318dd118f20ef175d5cfe41bba75344117c4f41605326ab4",
+          "bytes": 1379,
+          "git_oid": "8cdf8fdc01c7b13e122f73667f8a0758c176492f",
+          "verified_by": "GIT_BLOB_OID",
+          "rows": null
+        },
+        "topology.json": {
+          "sha256": "73e7ae496ca0e977851b8a0434a8fa402fbe7c60e5d606caecd480d52f82fc93",
+          "bytes": 181979,
+          "git_oid": "0058ac49bead08905094788600f7069f433a0578",
+          "verified_by": "GIT_BLOB_OID",
+          "rows": null
+        },
+        "traces.parquet": {
+          "sha256": "03b1bd313d3a60f63ce7cadd0803da161818019586d3213973ef559e8f7d8e99",
+          "bytes": 25944719,
+          "git_oid": "aae6739a045487a46dd6362ac452d427a7ff399b",
+          "verified_by": "SHA256_BOUND_TO_LFS_POINTER_GIT_OID",
+          "rows": 500000
+        }
+      },
+      "downloaded": 7,
+      "acquisition_s": 14.367704917,
+      "integrity_s": 1.30269471,
+      "peak_rss_bytes": 248389632,
+      "io_ns": [
+        536186334,
+        559639481,
+        585716404,
+        653914517,
+        1240807117,
+        1519493308,
+        1117308567,
+        1203167288,
+        684152716,
+        603182387,
+        470373901,
+        680845400,
+        616070197,
+        901891629,
+        475144315,
+        497211248,
+        506786560,
+        689010197,
+        634793517,
+        952113061,
+        670069030,
+        631453921,
+        650439745,
+        542574752,
+        429579427,
+        504713321,
+        454305619,
+        480933325,
+        456875956,
+        494655453
+      ],
+      "io_peak_rss_bytes": 240902144,
+      "projection_check": {
+        "scanned": {
+          "metrics": 85945,
+          "logs": 600000,
+          "traces": 500000
+        },
+        "numeric_groups_checked": 291,
+        "free_text_fields_retained": 0,
+        "nonnumeric_groups": 0
+      },
+      "extraction_s": 1.028270279,
+      "extract_peak_rss_bytes": 311808000
+    },
+    "t062": {
+      "files": {
+        "alerts.parquet": {
+          "sha256": "b10a2e38cf8ec730b716c2331506f257ac04ef9cccca8e8b0ef8eadd7c654c6c",
+          "bytes": 26400,
+          "git_oid": "17a88a9320003013af7a8e0752baee15d44b99ab",
+          "verified_by": "SHA256_BOUND_TO_LFS_POINTER_GIT_OID",
+          "rows": 13
+        },
+        "events.parquet": {
+          "sha256": "41d443ecf04570c6c55d70f2a88d2d0c6c6aade9a570810c46418ef73b45cf66",
+          "bytes": 31690,
+          "git_oid": "f014fbb76c7f7716f0dcf11025f0e1d219df15e3",
+          "verified_by": "SHA256_BOUND_TO_LFS_POINTER_GIT_OID",
+          "rows": 337
+        },
+        "logs.parquet": {
+          "sha256": "0bc5d6ac35496bb448a7b8dcf800ada51306d3fce449f865edaf40480df69a79",
+          "bytes": 9495889,
+          "git_oid": "a19022c824c8332f1d0ff57e23e19fc29948eda8",
+          "verified_by": "SHA256_BOUND_TO_LFS_POINTER_GIT_OID",
+          "rows": 610000
+        },
+        "metrics.parquet": {
+          "sha256": "7cd6fc6034b9315a89938d4bd6da5a002130b7ede40500e6dfd45f3a7b6cc2ad",
+          "bytes": 385981,
+          "git_oid": "2bb36a8fec7bf4690ab35f58015d5a0de9ff8e28",
+          "verified_by": "SHA256_BOUND_TO_LFS_POINTER_GIT_OID",
+          "rows": 95799
+        },
+        "task.json": {
+          "sha256": "2503dbd16ce8276fef05cf87713bdc68772ec68b670b31cc82370d5c5097c8d5",
+          "bytes": 1373,
+          "git_oid": "20b1958d4fb23ac008e32ec70837bf2a7a36fbdf",
+          "verified_by": "GIT_BLOB_OID",
+          "rows": null
+        },
+        "topology.json": {
+          "sha256": "84aa68535204d225c9b713038aa827d5ff0e1d03074cc5997bb005c03bea0dac",
+          "bytes": 189760,
+          "git_oid": "852804aae67376c55a39b8f5aa770b6535893514",
+          "verified_by": "GIT_BLOB_OID",
+          "rows": null
+        },
+        "traces.parquet": {
+          "sha256": "6d3d14ac9ab9df9c07859126978d16efd91c15d42962ee10e354e7b6e2ba1160",
+          "bytes": 41006288,
+          "git_oid": "cffa43d961eb3fa35942351b46b262c5251a04a3",
+          "verified_by": "SHA256_BOUND_TO_LFS_POINTER_GIT_OID",
+          "rows": 800000
+        }
+      },
+      "downloaded": 7,
+      "acquisition_s": 21.465074217,
+      "integrity_s": 2.093885992,
+      "peak_rss_bytes": 270536704,
+      "io_ns": [
+        937919150,
+        794383792,
+        833738148,
+        826743188,
+        667048330,
+        723131135,
+        768036541,
+        709677358,
+        592688329,
+        609247089,
+        725591802,
+        824268937,
+        705426587,
+        700946196,
+        1003806889,
+        905183675,
+        1430867647,
+        1325204431,
+        913631312,
+        964190905,
+        1379197655,
+        1288556397,
+        1329095672,
+        1755516458,
+        802242547,
+        1107512753,
+        803798019,
+        611939445,
+        623413230,
+        587404542
+      ],
+      "io_peak_rss_bytes": 264687616,
+      "projection_check": {
+        "scanned": {
+          "metrics": 95799,
+          "logs": 610000,
+          "traces": 800000
+        },
+        "numeric_groups_checked": 290,
+        "free_text_fields_retained": 0,
+        "nonnumeric_groups": 0
+      },
+      "extraction_s": 2.826361818,
+      "extract_peak_rss_bytes": 339746816
+    }
+  },
+  "raw_allocated_bytes": 107438080,
+  "smoke": {
+    "sample_to_population_bytes_ratio": 25.507787141289615,
+    "projected_components_s": {
+      "acquisition_s": 1170.4975752417918,
+      "integrity_s": 106.69081110409587,
+      "extraction_s": 158.81400589544978,
+      "additional_warm_io_s": 1690.5067586622408,
+      "model_and_aggregation_s": 600,
+      "other_s": 300
+    },
+    "wall_seconds": 4026.5091509035783,
+    "wall_limit_s": 3600,
+    "observed_peak_rss_bytes": 339746816,
+    "projected_single_case_rss_bytes": 339746816,
+    "planned_disk_bytes": 4108582358,
+    "pass": false
+  },
+  "elapsed_s": 373.5711843967438
+}

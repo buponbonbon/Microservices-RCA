@@ -1,0 +1,60 @@
+{
+  "status": "TECHNICAL_STOP",
+  "reason": "PROJECTED_RUNTIME_EXCEEDS_3600_S",
+  "gate_p1": null,
+  "independent_confirmation": "HOLD_SAMPLE",
+  "pilot_executed": false,
+  "smoke_manifest": "MM12_P1_TELEMETRY_MANIFEST.json",
+  "cases_downloaded": [
+    "t084",
+    "t063",
+    "t062"
+  ],
+  "cases_remaining": 74,
+  "raw_payload_bytes": 107381126,
+  "raw_allocated_bytes": 107438080,
+  "elapsed_through_smoke_s": 373.5711843967438,
+  "source_verification": {
+    "SHA256_BOUND_TO_LFS_POINTER_GIT_OID": 15,
+    "GIT_BLOB_OID": 6,
+    "SOURCE_DIGEST_UNAVAILABLE": 0
+  },
+  "unresolved_lfs": 0,
+  "corrupt_or_truncated_completed_files": 0,
+  "hardware": {
+    "cpu": "AMD EPYC 9V74 80-Core Processor",
+    "architecture": "x86_64",
+    "quota": "400000 100000",
+    "logical_cpu": 0,
+    "threads": 1,
+    "python": "3.12.14",
+    "arrow": "26.0.1",
+    "numpy": "2.5.5"
+  },
+  "smoke_warm_io_only": {
+    "n": 90,
+    "warmups_per_case": 5,
+    "repeats_per_case": 30,
+    "p50_ms": 603.182387,
+    "p95_ms": 1329.095672,
+    "p99_ms": 1755.516458
+  },
+  "projection": {
+    "sample_to_population_bytes_ratio": 25.507787141289615,
+    "projected_components_s": {
+      "acquisition_s": 1170.4975752417918,
+      "integrity_s": 106.69081110409587,
+      "extraction_s": 158.81400589544978,
+      "additional_warm_io_s": 1690.5067586622408,
+      "model_and_aggregation_s": 600,
+      "other_s": 300
+    },
+    "wall_seconds": 4026.5091509035783,
+    "wall_limit_s": 3600,
+    "observed_peak_rss_bytes": 339746816,
+    "projected_single_case_rss_bytes": 339746816,
+    "planned_disk_bytes": 4108582358,
+    "pass": false
+  },
+  "model_metrics": null
+}

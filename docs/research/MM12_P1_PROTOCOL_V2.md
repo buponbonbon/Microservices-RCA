@@ -1,6 +1,6 @@
-# MM12-P1 · Protocol v2 · exploratory_grouped_pilot
+# MM12-P1 · Protocol V2.1 · exploratory_grouped_pilot
 
-**Chưa mở Pha B.** Tài liệu này khóa thiết kế thăm dò nội bộ. Chỉ thực thi sau khi người dùng duyệt Pha B và các tài liệu v2. Giữ nguyên HOLD_SAMPLE đối với xác nhận độc lập. Không thay khóa bốn tập, không có P4_confirm mới, không tự chuyển sang P2, không kết luận Q1.
+**Chưa mở Pha B.** Tài liệu này khóa thiết kế thăm dò nội bộ. Chỉ thực thi sau khi người dùng duyệt Pha B và các tài liệu V2.1. Giữ nguyên HOLD_SAMPLE đối với xác nhận độc lập. Không thay khóa bốn tập, không có P4_confirm mới, không tự chuyển sang P2, không kết luận Q1.
 
 ## 1. Đơn vị, thời gian và chống rò rỉ
 
@@ -51,15 +51,37 @@ Xóa theo nguồn phát span trước tổng hợp, giữ nguyên M/L. Chỉ b�
 | pre-only-drop | Span do đích phát trong pre |
 | alert-window-only-drop | Span do đích phát trong alert_window |
 
+### A. Đối chứng âm ngoài Gate
+
+Chỉ evaluator được dùng nhãn root để chọn dịch vụ không phải root cho `non-root-trace-drop`. Chọn theo quy tắc và seed đã khóa, dùng cùng mask cho mọi mô hình; không chuyển nhãn root hoặc cờ non-root vào feature, hiệu chỉnh ngưỡng hay inference.
+
+Đây là đối chứng dùng oracle, không phải tình huống triển khai thực tế. Trên từng task và seed 17, 29, 43, evaluator bỏ root khỏi roster clean, lấy dịch vụ đầu tiên theo đúng thứ tự hash của random-50%-trace-drop, xóa mọi span do dịch vụ này phát trên cả pre và alert. Nếu không có ứng viên hoặc không có span để xóa, giữ mask rỗng, ghi lý do, không chọn lại. Chỉ chuyển bản ghi còn lại qua bộ lọc định danh. ID dịch vụ đã chọn và khóa mask nằm riêng ở evaluator.
+
+A và B chỉ là phép kiểm tra trên outer_test sau khi khóa mô hình. Dùng lại ngưỡng clean đã khóa của từng nhánh, fold và seed trước khi tạo mask. Không đưa hai phép kiểm tra này vào sáu loss augmentation, không fit lại, không chọn lại ngưỡng và không thay ba kịch bản Gate.
+
+### B. C1 · per-case matched-severity mechanism-shift
+
+Khóa duy nhất `target_drop_rate = 0.40`, `tolerance = ±0.05` theo từng ca. Với mỗi task và seed, cố định S gồm các hàng span clean thuộc roster, có startTime trong [a−W,b) sau loại giao thời gian ở mục 1. Mọi cơ chế dùng cùng S, cùng mẫu số N_span = |S| và cùng cửa sổ đo. Tỷ lệ thực là số hàng bị xóa chia N_span. Không tính trên riêng dịch vụ hay nửa cửa sổ bị xóa.
+
+So sánh riêng hai cặp C1, mỗi cặp có một vế random-drop và một vế cấu trúc. Đặt k = floor(0.40 × N_span + 0.5). Xếp span theo SHA-256 của UTF-8 seed/task_id/row_index, hòa theo row_index là số thứ tự hàng gốc từ 0 trong tệp trace. Evaluator giữ thứ tự này ngoài đặc trưng.
+
+- `correlated-service/caller-drop` gom toàn bộ span theo dịch vụ phát, kể cả client span của caller. Xếp dịch vụ theo thứ tự hash đã khóa ở trên. Xóa tiền tố các khối nguyên có tổng d gần k nhất, hòa chọn tiền tố ngắn hơn. Không xé khối để đạt tỷ lệ.
+- `alert-window-only-drop` trong C1 chỉ xóa ở [a,b). Xóa d = min(k, số span alert trong S) hàng alert đầu theo thứ tự hash. C1 xét mọi dịch vụ để cô lập thay đổi theo thời gian. Kịch bản mô tả cùng tên trong bảng gốc vẫn chỉ tác động tới đích.
+- Với từng vế cấu trúc, `random-drop` xóa đúng d hàng đầu từ toàn bộ S. Cố định hai mask cho mọi nhánh trước khi chấm. Yêu cầu N_span > 0, hai số đếm bằng nhau và từng tỷ lệ thuộc [0.35, 0.45] bao gồm hai biên, không làm tròn tỷ lệ. Dùng điều kiện nguyên `35 × N_span ≤ 100 × d ≤ 45 × N_span`. Không ghép chỉ vì cả hai nằm trong khoảng 30–50%.
+
+Nếu thiếu mẫu số, không đủ số span hoặc không đạt điều kiện trên, gắn `UNMATCHED_SEVERITY` cho cặp của ca và seed đó. Báo N_span, hai số xóa, hai tỷ lệ thực (null nếu không xác định), lý do, số ca không ghép được trên 77 theo từng cặp và seed, và số ID duy nhất thất bại ít nhất một seed. Không bù bằng ca khác hay đổi seed. Chỉ so sánh mô tả C1 trên cặp hợp lệ, ghi rõ mẫu số ghép. Giữ nguyên cả 77 ca cho Gate.
+
 ## 3. Hiệu chỉnh ngưỡng chọn lọc thực nghiệm
 
-**Empirical selective-threshold calibration** riêng từng nhánh, fold, seed và kịch bản. Năm nhóm inner_cal chỉ cho ước lượng thực nghiệm. Không có bảo đảm conformal khi missingness thay đổi.
+**Empirical selective-threshold calibration** riêng từng nhánh, fold, seed và kịch bản trong bảng sáu kịch bản. Năm nhóm inner_cal chỉ cho ước lượng thực nghiệm. Không có bảo đảm conformal khi missingness thay đổi.
 
 - Mỗi nhóm cal có trọng số bằng nhau, mỗi task trong nhóm chia đều trọng số nhóm. Phân vị mức r là phần tử nhỏ nhất có trọng số tích lũy ≥ r sau chuẩn hóa tổng trọng số về 1. q là phân vị 0,90 của 1 − p(y|x) trong cal, dùng +∞ cho ca không có phân phối hợp lệ. C(x) gồm v thỏa 1 − p(v|x) ≤ q.
 - Trên các top duy nhất có đủ bằng chứng trong cal, tính lại trọng số đều giữa các nhóm có quan sát rồi lấy phân vị 0,50 riêng cho p_top và I_top làm tau_p, tau_id. Không có top hợp lệ thì nhánh đó từ chối toàn bộ fold trong kịch bản đó. Không chỉnh lại theo OOF.
 - Chỉ xuất **RANK(v_top)** khi top duy nhất, đủ bằng chứng và `|C(x)| = 1 AND v_top in C(x) AND p_top >= tau_p AND I_top >= tau_id`. Còn lại **ABSTAIN**, kể cả tập rỗng, hòa top và NOT_EVALUABLE. Lưu lý do, điểm thiếu để null.
 
-## 4. Coverage và quyết định duy nhất
+## 4. C · OOF, AURC, timing và quyết định duy nhất
+
+Giữ một hàng OOF theo `ca × seed × mask` cho từng nhánh, kể cả ABSTAIN. Khóa mask gồm kịch bản, cặp C1 nếu có và mã của tập hàng xóa, chỉ dùng để ghép kết quả ở evaluator. Nối sáu outer_test đúng một lần theo ca trong từng lượt. **Không trung bình score qua 3 seeds rồi xếp hạng lại.** Mỗi lượt seed × mask có danh sách xếp hạng riêng. Tính AURC từng lượt trên miền coverage chung trước khi lấy trung bình đều các AURC, không tạo ensemble. Khi so hai cơ chế C1, lấy cùng tập ID ghép hợp lệ ở cả ba seed của cặp đó, lấy K nhỏ nhất qua cả hai cơ chế, hai nhánh chính và ba seed. Áp dụng quy tắc miền dưới đây với mẫu số ghép thay 77 cho C1, báo NA nếu không đủ miền.
 
 Mẫu số coverage cố định N = 77 ID OOF, kể cả ca NOT_EVALUABLE. Không gộp seeds làm ca mới. Với mỗi kịch bản s, giữ các RANK đã qua ngưỡng của hai nhánh chính, sắp p_top giảm dần, hòa theo SHA-256 của task_id. K_s là số RANK nhỏ nhất trong sáu danh sách (hai nhánh × ba seed). Miền chung **[1/77, K_s/77]**, không cho ca đã từ chối trở lại. Nếu K_s=0 miền rỗng. Điều kiện độ rộng ≥0,10 tương đương K_s ≥9.
 
@@ -70,7 +92,7 @@ Ba kịch bản quyết định là target-trace-drop (chính), random-50%-trace
 - Trên target-trace-drop đặt D = AURC chính của CONCAT trừ AURC của BW. G = D / AURC của CONCAT. Nếu mẫu số bằng 0 thì không thể vượt điều kiện giảm 10%, đặt G=0 theo quy tắc quyết định.
 - Kiểm tra vượt M-only bằng số RANK đúng ở ngưỡng khóa chia 77, trung bình seed trên target-trace-drop, yêu cầu BW lớn hơn nghiêm ngặt. Đây là tỷ lệ trả lời đúng trên toàn bộ ca, không gán giá trị tín hiệu cho ABSTAIN.
 - Đảo chiều dùng chênh lệch Selective AC@1 của BW trừ CONCAT tại c_max riêng từng kịch bản, cùng K_s, lấy trung bình ba chênh lệch theo seed. Không làm tròn trước so sánh. Đúng −0,03 không vi phạm.
-- CI mô tả của D dùng 10.000 lượt paired cluster bootstrap bằng NumPy PCG64 seed 42. Mỗi lượt rút 24 mã G có hoàn lại từ danh sách tăng dần, giữ mọi ID, dự đoán, seed và cả hai nhánh của từng nhóm, kể cả số lần lặp. Không refit. Tính lại miền, thay 77 bằng N của lượt. Dùng phân vị tuyến tính 2,5% và 97,5% của D. Nếu có lượt không đủ độ rộng thì CI không xác định, không bỏ lượt để làm hẹp CI. So dấu D riêng cho 18 và 59 ca theo cách tính lại miền với N tương ứng. Báo riêng mô tả 11 ca không phơi nhiễm theo cặp. Khoảng này không xác nhận độc lập.
+- CI mô tả của D dùng 10.000 lượt paired cluster bootstrap bằng NumPy PCG64 seed 42. Mỗi lượt rút 24 mã G có hoàn lại từ danh sách tăng dần, lấy lại nguyên cụm gồm mọi ID, toàn bộ seed × mask và cặp dự đoán đi cùng của hai nhánh, kể cả số lần lặp. Không lấy mẫu lại seed, mask hoặc ca riêng lẻ. Chỉ dùng 24 nhóm để mô tả bất định thăm dò. Không refit. Tính lại miền, thay 77 bằng N của lượt. Dùng phân vị tuyến tính 2,5% và 97,5% của D. Nếu có lượt không đủ độ rộng thì CI không xác định, không bỏ lượt để làm hẹp CI. So dấu D riêng cho 18 và 59 ca theo cách tính lại miền với N tương ứng. Báo riêng mô tả 11 ca không phơi nhiễm theo cặp. Khoảng này không xác nhận độc lập.
 - **Lấy dòng khớp đầu tiên rồi dừng**, áp dụng một lần trên toàn bộ kết quả OOF đã khóa.
 
 | Ưu tiên | Nhãn | Điều kiện |
@@ -80,7 +102,13 @@ Ba kịch bản quyết định là target-trace-drop (chính), random-50%-trace
 | 3 | HOLD_P1_UNCERTAIN | CI chứa 0, không hoàn toàn dương hay không tính được, hai D phân nhóm trái dấu hoặc không tính được |
 | 4 | EXPLORATORY_PASS_REVIEW_FOR_P2 | Các điều kiện trên đều không khớp. Chỉ đề nghị người dùng xem xét |
 
-Các nhãn này chưa áp dụng ở Pha A. Dù nhãn nào cũng không tự mở P2–P4.
+Giữ nguyên nhãn máy đọc và thứ tự trên. **Chỉ khi báo cáo**, quy cả `HOLD_P1_UNCERTAIN` và `HOLD_P1_COVERAGE` về `INCONCLUSIVE_LIMITED_EVIDENCE`, luôn kèm mã gốc. Hai nhãn khác giữ nguyên. Các nhãn này chưa áp dụng ở Pha A. Dù nhãn nào cũng không tự mở P2–P4.
+
+### Đo thời gian sau khi được duyệt
+
+Khóa máy tham chiếu x86_64 AMD EPYC 9V74 80-Core Processor, VM thấy 5 CPU logic, quota 4 CPU, không GPU. Ghim tiến trình vào CPU logic 0, một worker, một luồng. Đặt OMP_NUM_THREADS, OPENBLAS_NUM_THREADS và MKL_NUM_THREADS bằng 1, tắt đọc Arrow đa luồng. Ghi lại CPU, quota, affinity, phiên bản thư viện và seed. Nếu khác cấu hình, ghi sai lệch và không gộp timing với máy tham chiếu.
+
+Dùng perf_counter_ns, batch một ca, trên từng ca × seed × mask × nhánh OOF. Chạy 5 lượt warm-up không tính, sau đó 30 lượt đo lặp, không fit lại. Đo riêng I/O cục bộ khi mở, đọc và giải mã tệp (cache ấm, dùng chung cho các nhánh, một chuỗi đo mỗi ca), chuẩn bị feature trong RAM, và ranking từ feature sẵn trong RAM đến RANK hoặc ABSTAIN, gồm tính điểm và áp ngưỡng. Không cộng I/O, tạo mask, trích đặc trưng hoặc ghi kết quả vào ranking. Báo p50/p95/p99 theo ms cho từng pha, phân vị gần nhất theo hạng ceil(p × n) trên thời gian chưa làm tròn, kèm n. Tách theo nhánh, kịch bản và seed khi có, không coi lượt lặp là ca độc lập. Các lượt đo vẫn chịu trần tài nguyên ở mục 5.
 
 ## 5. Điều kiện vận hành nếu được duyệt
 

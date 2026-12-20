@@ -15,6 +15,8 @@ from scripts.audits.mm12_p1_preflight import (
 FOLDS = AUDIT / "MM12_P1_EXPLORATORY_FOLDS_V2.json"
 SIZE = AUDIT / "MM12_P1_SIZE_AND_P4_SCREENING.json"
 PROTOCOL_V2 = ROOT / "docs/research/MM12_P1_PROTOCOL_V2.md"
+V2_SHA256 = "24df3d74bbee1a16cf63997f858f446e14384d72dd1f883bc02e8737def23072"
+V21_SHA256 = "fba49155dbc8c16ed6ccf9130e074d0e1f1ec680850c01306ef4a5c4e1244678"
 PARENT = "ada5d61d417f3a955d6e7ba479cc12f9d0dd2217"
 SEED = 42
 ROLES = ("outer_test", "inner_dev", "inner_cal")
@@ -129,6 +131,19 @@ def decision(*, common_k, relative_gain, random_delta, caller_delta, beats_metri
     return "EXPLORATORY_PASS_REVIEW_FOR_P2"
 
 
+def matched_severity(n_spans, random_count, structured_count):
+    """C1 accepts only matched counts on one shared clean case/window."""
+    return (all(type(x) is int for x in (n_spans, random_count, structured_count))
+            and n_spans > 0 and random_count == structured_count
+            and 35 * n_spans <= 100 * structured_count <= 45 * n_spans)
+
+
+def report_label(machine_label):
+    if machine_label in {"HOLD_P1_UNCERTAIN", "HOLD_P1_COVERAGE"}:
+        return "INCONCLUSIVE_LIMITED_EVIDENCE"
+    return machine_label
+
+
 def inventory(files, ids):
     """Fail closed unless all seven members have explicit GitLab payload metadata."""
     expected = {f"RCA100/cases/{t}/{n}" for t in ids for n in FILES}
@@ -203,7 +218,10 @@ def verify_screen(screen, design):
     require(screen["sha256"] == lock_hash(screen) and screen["commit"] == REV
             and screen["base"] == PARENT, "screen digest")
     require(screen["folds_sha256"] == design["sha256"]
-            and screen["protocol_sha256"] == sha(PROTOCOL_V2.read_bytes()), "design pin")
+            and screen["protocol_version"] == "V2.1"
+            and screen["protocol_v2_sha256"] == V2_SHA256
+            and screen["protocol_sha256"] == sha(PROTOCOL_V2.read_bytes()) == V21_SHA256,
+            "design pin")
     result = inventory(screen["files"], design["cohort"]["task_ids"])
     require(result == screen["inventory"] and result["status"] == screen["status"] == "VERIFIED",
             "unverified sizes")

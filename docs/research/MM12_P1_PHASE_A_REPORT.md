@@ -2,7 +2,7 @@
 
 **Thiết kế thăm dò sẵn sàng để duyệt. Pha B chưa được phép chạy.** Xác nhận độc lập vẫn ở **HOLD_SAMPLE**. Dự toán đĩa nằm trong 5 GB. Chưa xác nhận thời gian chạy, đỉnh RAM khi xử lý Parquet hay cửa sổ cảnh báo chính thức của cả 77 ca. Chưa có nhãn kết quả P1.
 
-[Giao thức v2](MM12_P1_PROTOCOL_V2.md) · [Bảng fold](../../artifacts/audits/MM12_P1_EXPLORATORY_FOLDS_V2.json) · [Kiểm kê tệp và sàng lọc P4](../../artifacts/audits/MM12_P1_SIZE_AND_P4_SCREENING.json)
+[Giao thức V2.1](MM12_P1_PROTOCOL_V2.md) · [Bảng fold](../../artifacts/audits/MM12_P1_EXPLORATORY_FOLDS_V2.json) · [Kiểm kê tệp và sàng lọc P4](../../artifacts/audits/MM12_P1_SIZE_AND_P4_SCREENING.json)
 
 ## 1. Bằng chứng và giới hạn thời gian
 
@@ -77,9 +77,10 @@ Giấy phép [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/), Da
 
 ## 6. Kiểm chứng và điểm dừng
 
-- SHA-256 protocol v2 theo byte UTF-8 là `24df3d74bbee1a16cf63997f858f446e14384d72dd1f883bc02e8737def23072`.
+- SHA-256 lịch sử của V2 tại `0d9244a` là `24df3d74bbee1a16cf63997f858f446e14384d72dd1f883bc02e8737def23072`.
+- SHA-256 V2.1 sau bản vá A2 là `fba49155dbc8c16ed6ccf9130e074d0e1f1ec680850c01306ef4a5c4e1244678`. Giữ nguyên fold, số liệu kiểm kê và thứ tự Gate. Chưa chạy mô hình hoặc đo timing.
 - SHA-256 fold là `344fdf4e20bf89f7d13bbea70c841a222d6255357d401035fa8ee8d0ab3d82c3`.
-- SHA-256 kiểm kê là `fe32d3d221ae35685b420d572f91e3a3b00b907e48c3efa241ad19ecbc37c482`.
+- SHA-256 kiểm kê là `e3c4606c34fd19db0e549efe3a4e156d5fd1a12f748c30ec5a0c144c4bb938c6`.
 - Với hai JSON, bỏ duy nhất trường sha256 cấp gốc, sắp khóa, dùng UTF-8, không escape Unicode, không chèn khoảng trắng giữa các phần tử. Verifier [phase_a](../../scripts/audits/mm12_p1_phase_a.py) kiểm lại cả liên kết với protocol và khóa gốc.
 
 Verifier P0, preflight, kiểm cache byte và tái tạo fold đều qua. 45/45 test đích danh qua, gồm 21 preflight và 24 Pha A. CPU, giới hạn bộ nhớ ảo 1.750.000 KiB mỗi tiến trình, RSS lớn nhất của tiến trình con trong lượt kiểm tra 29.580 KiB. Khoảng 9 phút, 141.205 byte nội dung phản hồi HTTP cho metadata và tài liệu, 0 byte telemetry. Không push, không merge, không chạy workflow. Chỉ lặp ngoại tuyến từ thư mục repo với .venv đã kích hoạt.

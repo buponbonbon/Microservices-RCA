@@ -4087,7 +4087,7 @@
   },
   "metadata_body_bytes": 141205,
   "folds_sha256": "344fdf4e20bf89f7d13bbea70c841a222d6255357d401035fa8ee8d0ab3d82c3",
-  "protocol_sha256": "24df3d74bbee1a16cf63997f858f446e14384d72dd1f883bc02e8737def23072",
+  "protocol_sha256": "fba49155dbc8c16ed6ccf9130e074d0e1f1ec680850c01306ef4a5c4e1244678",
   "confirmation": "HOLD_SAMPLE",
   "exploratory_status": "DESIGN_READY_FOR_REVIEW",
   "phase_b_authorized": false,
@@ -4099,5 +4099,7 @@
   "metadata_receipts": "13 batches in sorted task order, six tasks per batch except the last. For each batch tree.blobs name and pageInfo.hasNextPage first, then repository.blobs on the seven sorted paths per task. Response digests are for original bytes before normalization.",
   "budget_basis": "Full 77 tasks including all 18 P0 tasks. Reserve ceil(0.50 * payload) with nominal 30% for features/cache and 20% for temporary files. No data duplication by fold.",
   "metadata_notes": "Sum of HTTP response body lengths, including schema discovery, corrected queries and AIOps2025 metadata. No telemetry body, no key re-download.",
-  "sha256": "fe32d3d221ae35685b420d572f91e3a3b00b907e48c3efa241ad19ecbc37c482"
+  "protocol_version": "V2.1",
+  "protocol_v2_sha256": "24df3d74bbee1a16cf63997f858f446e14384d72dd1f883bc02e8737def23072",
+  "sha256": "e3c4606c34fd19db0e549efe3a4e156d5fd1a12f748c30ec5a0c144c4bb938c6"
 }

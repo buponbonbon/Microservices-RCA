@@ -135,3 +135,60 @@ def test_decision_priority(changes, expected):
     inputs = dict(common_k=9, relative_gain=0.10, random_delta=-0.03, caller_delta=-0.03,
                   beats_metrics=True, ci_lower=0.01, ci_upper=0.2, p0_gain=0.02, other_gain=0.03)
     assert phase.decision(**(inputs | changes)) == expected
+
+
+def test_protocol_versions_and_history_pin():
+    s = screen()
+    assert s["protocol_v2_sha256"] == phase.V2_SHA256 == (
+        "24df3d74bbee1a16cf63997f858f446e14384d72dd1f883bc02e8737def23072")
+    assert s["protocol_version"] == "V2.1"
+    assert s["protocol_sha256"] == phase.sha(phase.PROTOCOL_V2.read_bytes()) == phase.V21_SHA256
+    assert phase.V2_SHA256 != phase.V21_SHA256
+    s["protocol_v2_sha256"] = phase.V21_SHA256
+    s["sha256"] = phase.lock_hash(s)
+    with pytest.raises(ValueError, match="design pin"):
+        phase.verify_screen(s, design())
+
+
+def test_negative_control_is_evaluator_only():
+    text = phase.PROTOCOL_V2.read_text()
+    rule = ("Chỉ evaluator được dùng nhãn root để chọn dịch vụ không phải root cho "
+            "`non-root-trace-drop`. Chọn theo quy tắc và seed đã khóa, dùng cùng mask cho mọi "
+            "mô hình; không chuyển nhãn root hoặc cờ non-root vào feature, hiệu chỉnh ngưỡng hay inference.")
+    assert rule in text
+    assert "seed 17, 29, 43" in text and "bỏ root khỏi roster clean" in text
+    assert "Dùng lại ngưỡng clean đã khóa" in text and "đối chứng dùng oracle" in text
+
+
+def test_c1_shared_window_and_count():
+    text = phase.PROTOCOL_V2.read_text()
+    for term in ("target_drop_rate = 0.40", "tolerance = ±0.05", "UNMATCHED_SEVERITY",
+                 "cùng mẫu số N_span = |S|", "random-drop", "correlated-service/caller-drop",
+                 "alert-window-only-drop", "xóa đúng d hàng"):
+        assert term in text
+    for count in (35, 40, 45):
+        assert phase.matched_severity(100, count, count)
+    for args in [(100, 35, 45), (100, 40, 41), (100, 34, 34), (100, 46, 46),
+                 (100, 30, 50), (0, 0, 0), (None, 4, 4), (10, None, 4)]:
+        assert not phase.matched_severity(*args)
+
+
+def test_oof_and_timing_locks():
+    text = phase.PROTOCOL_V2.read_text()
+    for term in ("ca × seed × mask", "Không trung bình score qua 3 seeds rồi xếp hạng lại",
+                 "Tính AURC từng lượt trên miền coverage chung trước khi lấy trung bình",
+                 "toàn bộ seed × mask và cặp dự đoán", "24 nhóm để mô tả bất định thăm dò",
+                 "AMD EPYC 9V74", "một worker, một luồng", "5 lượt warm-up", "30 lượt đo",
+                 "Không cộng I/O", "p50/p95/p99", "perf_counter_ns"):
+        assert term in text
+
+
+def test_gate_reporting_preserves_machine_labels():
+    text = phase.PROTOCOL_V2.read_text()
+    codes = ["HOLD_P1_COVERAGE", "NO_GO_ALGO_PIVOT_EMPIRICAL",
+             "HOLD_P1_UNCERTAIN", "EXPLORATORY_PASS_REVIEW_FOR_P2"]
+    assert [line.split("|")[2].strip() for line in text.splitlines()
+            if line.startswith(tuple(f"| {n} |" for n in range(1, 5)))] == codes
+    for code in codes:
+        expected = "INCONCLUSIVE_LIMITED_EVIDENCE" if code.startswith("HOLD_") else code
+        assert phase.report_label(code) == expected

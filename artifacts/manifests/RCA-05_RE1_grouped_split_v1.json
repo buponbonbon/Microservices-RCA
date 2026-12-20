@@ -1,0 +1,607 @@
+{
+  "schema_version": 1,
+  "dataset": {
+    "name": "RCAEval",
+    "version": "zenodo-14590730",
+    "suites": [
+      "RE1-OB",
+      "RE1-SS"
+    ],
+    "status": "exploratory"
+  },
+  "seed": 42,
+  "regime": "scenario_grouped",
+  "interpretation": "unseen-scenario generalization",
+  "requested_scenario_ratios": {
+    "train": 0.6,
+    "val": 0.2,
+    "test": 0.2
+  },
+  "order_independent": true,
+  "complete_incident_partition": true,
+  "pairwise_overlaps": {
+    "train__val": {
+      "incident_count": 0,
+      "incident_ids": [],
+      "scenario_count": 0,
+      "scenario_keys": []
+    },
+    "train__test": {
+      "incident_count": 0,
+      "incident_ids": [],
+      "scenario_count": 0,
+      "scenario_keys": []
+    },
+    "val__test": {
+      "incident_count": 0,
+      "incident_ids": [],
+      "scenario_count": 0,
+      "scenario_keys": []
+    }
+  },
+  "splits": {
+    "train": {
+      "incident_count": 150,
+      "scenario_count": 30,
+      "effective_incident_ratio": 0.6,
+      "fraction_of_cohort_scenarios": 0.6,
+      "system_distribution": {
+        "online_boutique": 75,
+        "sock_shop": 75
+      },
+      "fault_family_distribution": {
+        "cpu": 30,
+        "delay": 30,
+        "disk": 30,
+        "loss": 30,
+        "mem": 30
+      },
+      "case_ids": [
+        "online_boutique_005fc6e4b85ad2adb3de046a5784f8e3",
+        "online_boutique_036fecc22860cf485d61d401eefa352b",
+        "online_boutique_05e462e86b690ee2a20960db81fac65d",
+        "online_boutique_14f0e79fd30de8eb240145379ba90c03",
+        "online_boutique_1b4d04684bff7acf5306ad41ea700032",
+        "online_boutique_1e56450e00cd21cdea8dc59d1d108c35",
+        "online_boutique_20802c703779a5b90a3609eedec34f5a",
+        "online_boutique_2832737e5f253c46cad3ba667fb6edde",
+        "online_boutique_2a315b0a40b96a34a911dc8d55c4bdfb",
+        "online_boutique_2ce2fc848944d619092556701d1d20be",
+        "online_boutique_314725f255bedea89a80332ace832d6b",
+        "online_boutique_34e736b2710264450e58d40d9aaf7a80",
+        "online_boutique_37759727ead8abc67eb86c857cedaafb",
+        "online_boutique_3e1206201b77c453de30d991bb78efeb",
+        "online_boutique_4049b868244d78ac500ace797901b487",
+        "online_boutique_4049bde3de4d38f0fa203490ab030155",
+        "online_boutique_46d5dbe54ec96fe687b1eeb7dba229a8",
+        "online_boutique_4ad67645b0bfed11d90cdbc9ce7983ae",
+        "online_boutique_4d607fe16944e0d905a636d790a08474",
+        "online_boutique_5000118693ed78f36917e08816271a7f",
+        "online_boutique_51e2ceb6d0b2908a7729f00d12d9bce5",
+        "online_boutique_52c320d6a853bca9043a7b7117e06a4a",
+        "online_boutique_54d1d106d44ecc55e4c824492bb9e130",
+        "online_boutique_56be83e2f05120f002248774eefaff64",
+        "online_boutique_5b261c317566402e5527414a72bb351f",
+        "online_boutique_5dec89aedda6f25ec016c0e7d2f81299",
+        "online_boutique_631748b6195e4a71e19f1b377846795b",
+        "online_boutique_632dd9622dc5fedd65a999eddf94ab86",
+        "online_boutique_661b6e83e8cee2f08caee0e2f2b906d6",
+        "online_boutique_6b3af147941a9f641538e7bf5508ca3a",
+        "online_boutique_6c039d4bb060e8b4914775fe270b9c61",
+        "online_boutique_725d28b6799456f465c05763e7e07190",
+        "online_boutique_7647bda66a7a1a9a16245c64668a50e1",
+        "online_boutique_77c2caba49b93931fbd049d4668b584d",
+        "online_boutique_77cae2c57761d29ef32984d72edb0c33",
+        "online_boutique_78412464e5e56ea7cce5f7f088a0171e",
+        "online_boutique_791a4da500ebb139dcc25c5fd78f15c8",
+        "online_boutique_7a77b3a71b50fbeac620fc56e376b501",
+        "online_boutique_7ad5e82264221d8bb46daec7b0f62f49",
+        "online_boutique_7ce86963d8578e30a98bb6a8ed83084b",
+        "online_boutique_7e754145907d1ac2b8a1712d6e6ef853",
+        "online_boutique_89bd4da97c45306b111ab1e87056f029",
+        "online_boutique_966ec83981d911b5a617471671c2df12",
+        "online_boutique_97de1be8070d95435f24032aaa802d2d",
+        "online_boutique_a20657e6050ed2229551ae576ab619d8",
+        "online_boutique_a298decfbdfd3e0b8f5ca70c5a18a394",
+        "online_boutique_a7b5257c4a696a03880ef276657148d7",
+        "online_boutique_ac3ed66af690e8ef9e10f5a67fa656fa",
+        "online_boutique_adb71f23948b4f40f32b61ad6b54c5c3",
+        "online_boutique_af3f2ac4fa6dd0418fa497f16fb3f762",
+        "online_boutique_b25358b2eb337891bbf51a1cedb09fe4",
+        "online_boutique_b86605e886fff8d17fe49c5bfdbb4e33",
+        "online_boutique_b9a6c7aa6f4c95add59c2c6b085a77c9",
+        "online_boutique_ba5eca132edc951b695285e3b879dc9e",
+        "online_boutique_bf64713028a1e3fe62ba82e828097625",
+        "online_boutique_c0588fc065c6b2c8a6182f93a44cdcf1",
+        "online_boutique_c1d44ed3d08bf59d8ccf74a1c6ca0590",
+        "online_boutique_cabbf93010dc1480dce06d95820d64a9",
+        "online_boutique_ce61bb347f82711c698c26d56b758200",
+        "online_boutique_ce93986fe436ca74393ca700eeb5defc",
+        "online_boutique_d4bf6e52fbf210798b1c2bff539ef7ae",
+        "online_boutique_d6ad4530b1cc830c7288ac93a950ef46",
+        "online_boutique_db12ecee0b696742d82d97a01c2d6e46",
+        "online_boutique_e86c9f41d8b2ffda4c9c1c02f22fb220",
+        "online_boutique_e94f640db3d62e7fc27e6eb1d81d0ace",
+        "online_boutique_ee09cf83728019758c5de0409dad991f",
+        "online_boutique_f19c65119b4cc8ccbe586c98dd210ecc",
+        "online_boutique_f2009279447fc7213e9a68f7a548e93a",
+        "online_boutique_f290760c80c1d61b23bc0ff15ac9474b",
+        "online_boutique_f2eda809b99f7abbb913e08979b17132",
+        "online_boutique_f544a0c843763f41a4ed3b8d54dfc21e",
+        "online_boutique_f5d3d6b0077b57d0d8d8cc4aad40ca46",
+        "online_boutique_faa3d41661809985b47c26ded47a3b7c",
+        "online_boutique_fc2b9d01a090803ab39f183f59d25018",
+        "online_boutique_ffaf18bca2a62871af7a29acd6ef09d3",
+        "sock_shop_008c523c7233858602de4a0637958717",
+        "sock_shop_07ffaec7360203d77556ae5f2ce9ea57",
+        "sock_shop_0addd60eedb310b907331dfc118e7c12",
+        "sock_shop_0cc7632dbaf705e967af527c07614d18",
+        "sock_shop_0f5e2b81c7c1fbfdf0cccfe1f33eb0f5",
+        "sock_shop_111665df2e9e3f37ce1190a66928e43c",
+        "sock_shop_13942492c6580ebbd98b9b6327985d85",
+        "sock_shop_21802b90773f8bf69ceab928ef161ec9",
+        "sock_shop_22cd3ad7d20a98d21641992fd2c29ed6",
+        "sock_shop_29b1d64226345a153b4eb71763729ae6",
+        "sock_shop_2be1cc84297efa9fe583982bf7321f48",
+        "sock_shop_320b34dc7ab07bdff5df72f945b3c9f0",
+        "sock_shop_364f07f4c854a99ced26b981a7792aa1",
+        "sock_shop_36c88cc45e196032056bde998930dac3",
+        "sock_shop_3762bcf04d0f0f17cac2b4091607c606",
+        "sock_shop_37b0646d434afc41afdb7b239aee92c5",
+        "sock_shop_37de335f25525c2c6b9f34e1e8674921",
+        "sock_shop_384d4f919d139a94507aef373c0f494e",
+        "sock_shop_3acc99cb41cc677cb34fe17f602a5953",
+        "sock_shop_47235a51d22f297c64dd348acc47e6bb",
+        "sock_shop_53041a88f0a52e894429a8a4d1f4c1ed",
+        "sock_shop_53bd926458f1be5a467f5ffa5a271f5e",
+        "sock_shop_5e884a162d9ed016474a2e228491a254",
+        "sock_shop_624b06e569412f91dd4b7107cea44667",
+        "sock_shop_65f536f42a4e4817ea42cd21a949324a",
+        "sock_shop_67fe2c01496a551772e55425a34d9bc6",
+        "sock_shop_6806434c7a1f892cacb96975a7b28240",
+        "sock_shop_6863e481204040c81f9eb8f6944d3a4a",
+        "sock_shop_6ec446658a8c37107d77d569d1c25f83",
+        "sock_shop_70886b67c6f3ef666d5b49972a1f7c86",
+        "sock_shop_753eee470282020c8390505b9cbc1c05",
+        "sock_shop_7649cdc2e5267428f2dd118b4bd4df84",
+        "sock_shop_82a2be5b4693dda2717edd05aca1e17e",
+        "sock_shop_83131f91f4603f6395e7edcbeeb9f521",
+        "sock_shop_85924e7c20f55f5e22a6fe203e47ed32",
+        "sock_shop_89a2bb9d5f58311b1637a6db709a8ca8",
+        "sock_shop_8c9b25d9090b737fa86281a379d51b9d",
+        "sock_shop_901ab0333ee87cf95a5a7628849d89bf",
+        "sock_shop_94c15d23ddef5fd34df8b749b9cc38b8",
+        "sock_shop_9748c1562d08672d04760e3337819b33",
+        "sock_shop_ab112723e8f8b4fe19feba062aeefd8d",
+        "sock_shop_ac6707f21fe25503e7b36416b0adbdbd",
+        "sock_shop_ac95ec85b061023b17b4a26e79a20369",
+        "sock_shop_acd3c5665b74077be587ce5250a76693",
+        "sock_shop_b241947ce2a386cd52beb2c07912f3b5",
+        "sock_shop_b2c13cda392e7442216aaafcc6957e2c",
+        "sock_shop_b79856aed1bdbeb7778d946d5f3b61ef",
+        "sock_shop_b8967f1daf43a1700e553838a82fdeff",
+        "sock_shop_ba0ec760085c52701a0b93b0a2d2b57e",
+        "sock_shop_bceceb71493bfc508f4c487b19b0a039",
+        "sock_shop_bd61c2ff53a6922c8df2a532276f5525",
+        "sock_shop_c017a9c113c4b48de1fd71a31d4d9e77",
+        "sock_shop_c08d0dfd13c66c07d484d4861ac368cd",
+        "sock_shop_c0c85a4a99a6483721e898d1db25e04a",
+        "sock_shop_c12b4f1340091741b894c3b7c074b9bd",
+        "sock_shop_c1d745051a5a4751ae044e9570844c18",
+        "sock_shop_c37b4753775a763166fbad7c369cc16e",
+        "sock_shop_c6483141edbd4052c2257a029795d0bb",
+        "sock_shop_ca9678c3016276ee6194941b46b90885",
+        "sock_shop_cd3af2856e77711edb119010eb587583",
+        "sock_shop_cfd9a04f07a2e2faf46635bcc11a3801",
+        "sock_shop_d0d7ea3018aed33e03f58280e20a4186",
+        "sock_shop_d64d572e74f86db477b9bdffd19476f0",
+        "sock_shop_d6dba851a25ccab5554815663f78ac64",
+        "sock_shop_d8241c71d61dd2304b23234cbf32ffcf",
+        "sock_shop_d84565e62290830f6fd45b92f4700c56",
+        "sock_shop_da7a5457710cb5291f6ec2d681caf58d",
+        "sock_shop_dbc88a7d8cca8a78a3aab416ed4ff4b0",
+        "sock_shop_e5d2f144a27b936eb3a0d0a091494b8c",
+        "sock_shop_e5e7012627fa6f84a8d5d01e5f9b9fed",
+        "sock_shop_e65e23c55d4f5e622376f0012744a98b",
+        "sock_shop_ea685961656879b9e496ec6feedb80ee",
+        "sock_shop_f071b3bb11dea695a04cb83a40f9f0db",
+        "sock_shop_f7c30c8fcf05bfe58311b2c8b41b2123",
+        "sock_shop_f9f6738a9071060e47c90a700fba41f2"
+      ],
+      "scenario_keys": [
+        [
+          "online_boutique",
+          "adservice",
+          "delay"
+        ],
+        [
+          "online_boutique",
+          "adservice",
+          "disk"
+        ],
+        [
+          "online_boutique",
+          "adservice",
+          "loss"
+        ],
+        [
+          "online_boutique",
+          "adservice",
+          "mem"
+        ],
+        [
+          "online_boutique",
+          "cartservice",
+          "delay"
+        ],
+        [
+          "online_boutique",
+          "cartservice",
+          "mem"
+        ],
+        [
+          "online_boutique",
+          "checkoutservice",
+          "cpu"
+        ],
+        [
+          "online_boutique",
+          "checkoutservice",
+          "disk"
+        ],
+        [
+          "online_boutique",
+          "checkoutservice",
+          "loss"
+        ],
+        [
+          "online_boutique",
+          "currencyservice",
+          "cpu"
+        ],
+        [
+          "online_boutique",
+          "currencyservice",
+          "delay"
+        ],
+        [
+          "online_boutique",
+          "productcatalogservice",
+          "cpu"
+        ],
+        [
+          "online_boutique",
+          "productcatalogservice",
+          "disk"
+        ],
+        [
+          "online_boutique",
+          "productcatalogservice",
+          "loss"
+        ],
+        [
+          "online_boutique",
+          "productcatalogservice",
+          "mem"
+        ],
+        [
+          "sock_shop",
+          "carts",
+          "cpu"
+        ],
+        [
+          "sock_shop",
+          "carts",
+          "delay"
+        ],
+        [
+          "sock_shop",
+          "carts",
+          "disk"
+        ],
+        [
+          "sock_shop",
+          "carts",
+          "loss"
+        ],
+        [
+          "sock_shop",
+          "catalogue",
+          "disk"
+        ],
+        [
+          "sock_shop",
+          "catalogue",
+          "loss"
+        ],
+        [
+          "sock_shop",
+          "catalogue",
+          "mem"
+        ],
+        [
+          "sock_shop",
+          "orders",
+          "cpu"
+        ],
+        [
+          "sock_shop",
+          "orders",
+          "loss"
+        ],
+        [
+          "sock_shop",
+          "orders",
+          "mem"
+        ],
+        [
+          "sock_shop",
+          "payment",
+          "delay"
+        ],
+        [
+          "sock_shop",
+          "payment",
+          "disk"
+        ],
+        [
+          "sock_shop",
+          "payment",
+          "mem"
+        ],
+        [
+          "sock_shop",
+          "user",
+          "cpu"
+        ],
+        [
+          "sock_shop",
+          "user",
+          "delay"
+        ]
+      ]
+    },
+    "val": {
+      "incident_count": 50,
+      "scenario_count": 10,
+      "effective_incident_ratio": 0.2,
+      "fraction_of_cohort_scenarios": 0.2,
+      "system_distribution": {
+        "online_boutique": 25,
+        "sock_shop": 25
+      },
+      "fault_family_distribution": {
+        "cpu": 10,
+        "delay": 10,
+        "disk": 10,
+        "loss": 10,
+        "mem": 10
+      },
+      "case_ids": [
+        "online_boutique_0acbf07864a7306fa417d59ed74d04e5",
+        "online_boutique_107eb9558a7c364ab43ca01964babf02",
+        "online_boutique_13827e2b6bb0147d1c7160e5390e4b08",
+        "online_boutique_14df4985ebdcbf92cdcf3318e447e4b4",
+        "online_boutique_1f31173646f24858854377e10830f617",
+        "online_boutique_1fc1febe7c1ee199889947151c6d0651",
+        "online_boutique_20ce7c7673b5f4480a268b02ef21a53c",
+        "online_boutique_438c0e24a7f66610277cf3ebb9c07199",
+        "online_boutique_4e3f355578f4daf2851e641200c1e341",
+        "online_boutique_5afd7e1d415ae037e5547e327d7a68f5",
+        "online_boutique_678c920c2254b84fe1d46e1ee507dc9a",
+        "online_boutique_67df5ada3bcd2652a79cd1aa33195a9f",
+        "online_boutique_6ddd10d9c5b638110b675983bb19cf2a",
+        "online_boutique_80c99a1c2659f54927d3a5647a6adf76",
+        "online_boutique_8548b85b671c50c8712924ad5e236ea3",
+        "online_boutique_867e7518068787c9ece96e7769e31ce3",
+        "online_boutique_88571f337d1075beb2a2314d56b9d18d",
+        "online_boutique_8b9ee507591998233b319820e3f0bad2",
+        "online_boutique_bbd45b32927107292cdc4dabd81c2105",
+        "online_boutique_dbec3b723c7993bcaa46d153cefcec8e",
+        "online_boutique_e3683561d0a60bb8979dd33a0cf35be8",
+        "online_boutique_ee003ca7a1dd87da20d7183dfd62ea8a",
+        "online_boutique_f1829c931d66256d182d70d619afd24c",
+        "online_boutique_f48e383dcdf6bdfd01dc7762bf7fe458",
+        "online_boutique_f580342c91cbf54943162af603b7d01b",
+        "sock_shop_006a63e899b0df709636b3c1a2e96421",
+        "sock_shop_024a1721e3216f46a33ae2a6788fcac8",
+        "sock_shop_0627ba03c3944bd6c896c94bb0685ef5",
+        "sock_shop_1a4fed781769d95ba472f7bf645e2a13",
+        "sock_shop_275c8da7e599f39ef6147d1c635cafc3",
+        "sock_shop_352befce0c4fa8a52f8f3cf7014c0b80",
+        "sock_shop_454727db4e8c9493b888a025f92590a8",
+        "sock_shop_47684ec52afecdf248bcca123a651ac5",
+        "sock_shop_4c89d4f28d0c5f2f3d122aeb8e05dd9b",
+        "sock_shop_54a9e1e8badaf79c9c2e3ad527d9bf60",
+        "sock_shop_5c5f299f89d0cc1a141e6e8ed7365478",
+        "sock_shop_62c52945f4db3894c4ea228114a4a5b3",
+        "sock_shop_65985667abab00314c053f66aea3e15f",
+        "sock_shop_7744350fc9e464d64bcfc6a7c9883bf8",
+        "sock_shop_7bb8c9b7c18bf5ee8bca908797fc16b6",
+        "sock_shop_98b13d2390900450e809cb253512832e",
+        "sock_shop_aaa70312edf130e98d79d60befb6551e",
+        "sock_shop_add248fbc17b592f9193de149c0eb0cf",
+        "sock_shop_b2d2c09bc401b206e54f9150e91a648f",
+        "sock_shop_d72efd7044b4118e7bc4b36a3aa23267",
+        "sock_shop_dba52e812e9cb79bb7bbca83d71b4914",
+        "sock_shop_ef4e4ece180c5fd40fa2d8bf3470e230",
+        "sock_shop_efb1b3f8225e76f43b1bafe1218cb8c6",
+        "sock_shop_faace9bdd9b9faf1869b5942cfab62f7",
+        "sock_shop_fbe568318a9a80f13cff451ad4bc1e71"
+      ],
+      "scenario_keys": [
+        [
+          "online_boutique",
+          "cartservice",
+          "cpu"
+        ],
+        [
+          "online_boutique",
+          "cartservice",
+          "disk"
+        ],
+        [
+          "online_boutique",
+          "checkoutservice",
+          "delay"
+        ],
+        [
+          "online_boutique",
+          "checkoutservice",
+          "mem"
+        ],
+        [
+          "online_boutique",
+          "currencyservice",
+          "loss"
+        ],
+        [
+          "sock_shop",
+          "carts",
+          "mem"
+        ],
+        [
+          "sock_shop",
+          "orders",
+          "delay"
+        ],
+        [
+          "sock_shop",
+          "payment",
+          "cpu"
+        ],
+        [
+          "sock_shop",
+          "user",
+          "disk"
+        ],
+        [
+          "sock_shop",
+          "user",
+          "loss"
+        ]
+      ]
+    },
+    "test": {
+      "incident_count": 50,
+      "scenario_count": 10,
+      "effective_incident_ratio": 0.2,
+      "fraction_of_cohort_scenarios": 0.2,
+      "system_distribution": {
+        "online_boutique": 25,
+        "sock_shop": 25
+      },
+      "fault_family_distribution": {
+        "cpu": 10,
+        "delay": 10,
+        "disk": 10,
+        "loss": 10,
+        "mem": 10
+      },
+      "case_ids": [
+        "online_boutique_10a926ac5426d8d5a1fece37acc5029e",
+        "online_boutique_1d1ff87ea37ab66fda46f221e06b7261",
+        "online_boutique_275ab7c59becc8db9789c9956ca7279b",
+        "online_boutique_287b731f4af43d9b7bab2341047902c9",
+        "online_boutique_2c9cebde8f9d9e5a8eb4850dbda56e02",
+        "online_boutique_3445fdc58ee8dd3e482a106b740e56cd",
+        "online_boutique_42e3a2d0c932d4fbed9faa5d473151fd",
+        "online_boutique_45f3b9087f573786bb77d2750449a06f",
+        "online_boutique_4eecff8cba3a022c37efb29095afcb4d",
+        "online_boutique_53c18122ab0138ed2a975017fe188106",
+        "online_boutique_53f4757c9d42d8cd2f840e8063e25190",
+        "online_boutique_5909e53804dc080bced0443a2f999702",
+        "online_boutique_600d1a3ccd403064a2439128c031fa50",
+        "online_boutique_61bac88a54598041d7bfed82d74e18b9",
+        "online_boutique_657ae29bec45fa81de5b294407f9ebb0",
+        "online_boutique_6b935b4dc6337ca8be4801b5750552d3",
+        "online_boutique_7472a8402e1611aa1903c92568d40ce5",
+        "online_boutique_7753450a81790dd061e5411a8e4e31b9",
+        "online_boutique_7d06c365428394d545d7f516041104c0",
+        "online_boutique_880520c4c088ead597f6e6ea03cb47b5",
+        "online_boutique_8f24c5628e3759ead56702bea2c2c2f6",
+        "online_boutique_b70e4257f49eaf677eff9d128eb7c1f1",
+        "online_boutique_bce2dc7c4a33c5f04c946ff34666aa55",
+        "online_boutique_c9632f0868584707c04c0335859b48cc",
+        "online_boutique_f014497600eda9a73ce6818ec30b3413",
+        "sock_shop_037e595b7ad814f0cde735eef59453c0",
+        "sock_shop_05e7a0c9fb333741ffdef3fc84995371",
+        "sock_shop_13184e3135d09e09c739512114a6085b",
+        "sock_shop_2275888082af37255b9f7cdd1726fec3",
+        "sock_shop_4d0d0c056b997e6bc96d2f7c016a088e",
+        "sock_shop_50408fc875a1cc003af9e406f121cfb1",
+        "sock_shop_64732cdb6d4d6f3af21e4f81a0a748dc",
+        "sock_shop_69339b4444e7158ae54d522eb59990c1",
+        "sock_shop_77f4041baab0d896f046cf50b2deed13",
+        "sock_shop_7b3a13b1615ec04d8b8264410421b690",
+        "sock_shop_7ebff790a398aa2f87602d36a6424ede",
+        "sock_shop_807d91763649e040ca3c036968c5e8c5",
+        "sock_shop_8680bcd6b4e19906d626733491152d76",
+        "sock_shop_89a8e2ba689aad4dbb9c827bd8660be6",
+        "sock_shop_95a63b82df2ee2733aacbc470d340c9b",
+        "sock_shop_9b18c50e7fd3b8acaaab0a5b44d45079",
+        "sock_shop_a85808c143fec28408d8c9c46b3accc2",
+        "sock_shop_b5980246641fbd9c21f616a2a5170b49",
+        "sock_shop_bb9a82a37d742fe01037e10be0694232",
+        "sock_shop_d460f50e7c470533fed9be7c0d39d29d",
+        "sock_shop_d5e6ea8ad6ffbd31a354bfe834081d9e",
+        "sock_shop_e3418cc0a3456004a18760d1115765a3",
+        "sock_shop_e34b1814faba3b1a438ce386a76e2532",
+        "sock_shop_e534bf82bc10b5a5e641aca562981f59",
+        "sock_shop_e6ec5af51c62b7fd326c28b11cdcfcbc"
+      ],
+      "scenario_keys": [
+        [
+          "online_boutique",
+          "adservice",
+          "cpu"
+        ],
+        [
+          "online_boutique",
+          "cartservice",
+          "loss"
+        ],
+        [
+          "online_boutique",
+          "currencyservice",
+          "disk"
+        ],
+        [
+          "online_boutique",
+          "currencyservice",
+          "mem"
+        ],
+        [
+          "online_boutique",
+          "productcatalogservice",
+          "delay"
+        ],
+        [
+          "sock_shop",
+          "catalogue",
+          "cpu"
+        ],
+        [
+          "sock_shop",
+          "catalogue",
+          "delay"
+        ],
+        [
+          "sock_shop",
+          "orders",
+          "disk"
+        ],
+        [
+          "sock_shop",
+          "payment",
+          "loss"
+        ],
+        [
+          "sock_shop",
+          "user",
+          "mem"
+        ]
+      ]
+    }
+  }
+}

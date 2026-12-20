@@ -1,0 +1,498 @@
+{
+  "status": "HOLD_SAMPLE",
+  "executable": false,
+  "reason": "No complete attested source campaign or independent run mapping. Overlap and fault/service proxies do not establish independence.",
+  "seed": 42,
+  "seed_used": false,
+  "verified_group_count": null,
+  "group_rule": "Require publisher-confirmed source groups, close transitively over shared runs or campaigns and overlapping half-open intervals within workspace/region. No group key derived from time order.",
+  "diagnostic_only": "Connected components of equal fault and target, interval overlap or common raw run literal. No inference of independence.",
+  "time_order": "1-based by UTC time_range_start, time_range_end, task_id",
+  "distribution": {
+    "oracle_counts": {
+      "service": 77,
+      "pod": 0,
+      "node": 15,
+      "multi_level": 0,
+      "unspecified": 11
+    },
+    "service_ids": [
+      "t001",
+      "t006",
+      "t007",
+      "t009",
+      "t010",
+      "t011",
+      "t012",
+      "t013",
+      "t014",
+      "t015",
+      "t016",
+      "t017",
+      "t018",
+      "t020",
+      "t021",
+      "t024",
+      "t025",
+      "t027",
+      "t028",
+      "t029",
+      "t030",
+      "t032",
+      "t033",
+      "t034",
+      "t035",
+      "t037",
+      "t039",
+      "t040",
+      "t041",
+      "t043",
+      "t044",
+      "t045",
+      "t046",
+      "t047",
+      "t049",
+      "t050",
+      "t051",
+      "t052",
+      "t053",
+      "t054",
+      "t056",
+      "t057",
+      "t058",
+      "t059",
+      "t061",
+      "t062",
+      "t063",
+      "t064",
+      "t065",
+      "t066",
+      "t067",
+      "t068",
+      "t070",
+      "t071",
+      "t072",
+      "t075",
+      "t076",
+      "t077",
+      "t078",
+      "t079",
+      "t081",
+      "t083",
+      "t084",
+      "t085",
+      "t086",
+      "t088",
+      "t089",
+      "t093",
+      "t094",
+      "t095",
+      "t096",
+      "t097",
+      "t099",
+      "t100",
+      "t101",
+      "t102",
+      "t103"
+    ],
+    "source_count": 1,
+    "start_utc": "2026-03-15T18:33:57.134542+00:00",
+    "end_utc": "2026-04-28T15:34:26+00:00",
+    "distinct_starts": 57,
+    "distinct_incidents": 77,
+    "metadata_nonempty": {
+      "campaign_id": 0,
+      "batch_id": 0,
+      "run_id": 1,
+      "source_injection_run_id": 0,
+      "injection_source_run_id": 0,
+      "follower_run_id": 1
+    },
+    "run_literal_cases": 4,
+    "repeated_run_literals": 0,
+    "overlap_size_histogram": {
+      "1": 41,
+      "2": 7,
+      "3": 3,
+      "6": 1,
+      "7": 1
+    },
+    "pair_exposed_cases": 66,
+    "pair_overlap_run_components": [
+      {
+        "n": 4,
+        "p0": 1
+      },
+      {
+        "n": 11,
+        "p0": 1
+      },
+      {
+        "n": 1,
+        "p0": 0
+      },
+      {
+        "n": 12,
+        "p0": 1
+      },
+      {
+        "n": 2,
+        "p0": 1
+      },
+      {
+        "n": 2,
+        "p0": 1
+      },
+      {
+        "n": 2,
+        "p0": 0
+      },
+      {
+        "n": 2,
+        "p0": 1
+      },
+      {
+        "n": 3,
+        "p0": 0
+      },
+      {
+        "n": 1,
+        "p0": 1
+      },
+      {
+        "n": 5,
+        "p0": 1
+      },
+      {
+        "n": 8,
+        "p0": 1
+      },
+      {
+        "n": 3,
+        "p0": 0
+      },
+      {
+        "n": 4,
+        "p0": 1
+      },
+      {
+        "n": 5,
+        "p0": 1
+      },
+      {
+        "n": 1,
+        "p0": 1
+      },
+      {
+        "n": 2,
+        "p0": 1
+      },
+      {
+        "n": 1,
+        "p0": 0
+      },
+      {
+        "n": 3,
+        "p0": 1
+      },
+      {
+        "n": 1,
+        "p0": 1
+      },
+      {
+        "n": 1,
+        "p0": 0
+      },
+      {
+        "n": 1,
+        "p0": 1
+      },
+      {
+        "n": 1,
+        "p0": 1
+      },
+      {
+        "n": 1,
+        "p0": 1
+      }
+    ],
+    "pairs": [
+      {
+        "fault_type": "F002-threadExhaustion",
+        "target_service": "inventory",
+        "n": 1,
+        "time_order": [
+          64
+        ]
+      },
+      {
+        "fault_type": "F004-trafficHotspot",
+        "target_service": "inventory",
+        "n": 3,
+        "time_order": [
+          56,
+          57,
+          58
+        ]
+      },
+      {
+        "fault_type": "F005-messageQueueBacklog",
+        "target_service": "fraud-detection",
+        "n": 1,
+        "time_order": [
+          61
+        ]
+      },
+      {
+        "fault_type": "F006-trafficSurge",
+        "target_service": "inventory",
+        "n": 2,
+        "time_order": [
+          1,
+          19
+        ]
+      },
+      {
+        "fault_type": "F007-memoryPressure",
+        "target_service": "inventory",
+        "n": 12,
+        "time_order": [
+          20,
+          29,
+          30,
+          31,
+          40,
+          42,
+          43,
+          44,
+          45,
+          46,
+          47,
+          48
+        ]
+      },
+      {
+        "fault_type": "F009-cacheBreakdown",
+        "target_service": "recommendation",
+        "n": 1,
+        "time_order": [
+          38
+        ]
+      },
+      {
+        "fault_type": "F010-slowSQL",
+        "target_service": "inventory",
+        "n": 5,
+        "time_order": [
+          6,
+          9,
+          10,
+          55,
+          65
+        ]
+      },
+      {
+        "fault_type": "F012-cpuDeadLoop",
+        "target_service": "ad",
+        "n": 1,
+        "time_order": [
+          62
+        ]
+      },
+      {
+        "fault_type": "F014-httpError5xx",
+        "target_service": "ad",
+        "n": 1,
+        "time_order": [
+          74
+        ]
+      },
+      {
+        "fault_type": "F014-httpError5xx",
+        "target_service": "cart",
+        "n": 3,
+        "time_order": [
+          8,
+          68,
+          72
+        ]
+      },
+      {
+        "fault_type": "F014-httpError5xx",
+        "target_service": "inventory",
+        "n": 3,
+        "time_order": [
+          14,
+          22,
+          35
+        ]
+      },
+      {
+        "fault_type": "F014-httpError5xx",
+        "target_service": "payment",
+        "n": 4,
+        "time_order": [
+          66,
+          70,
+          71,
+          73
+        ]
+      },
+      {
+        "fault_type": "F016-rateLimiting",
+        "target_service": "inventory",
+        "n": 11,
+        "time_order": [
+          2,
+          3,
+          16,
+          17,
+          21,
+          23,
+          32,
+          33,
+          34,
+          59,
+          60
+        ]
+      },
+      {
+        "fault_type": "F018-dbNetworkLatency",
+        "target_service": "inventory",
+        "n": 2,
+        "time_order": [
+          4,
+          5
+        ]
+      },
+      {
+        "fault_type": "F020-loadBalancerFailure",
+        "target_service": "inventory",
+        "n": 2,
+        "time_order": [
+          27,
+          28
+        ]
+      },
+      {
+        "fault_type": "F022-fullGC",
+        "target_service": "inventory",
+        "n": 2,
+        "time_order": [
+          15,
+          36
+        ]
+      },
+      {
+        "fault_type": "F023-nullPointerException",
+        "target_service": "inventory",
+        "n": 4,
+        "time_order": [
+          24,
+          25,
+          26,
+          37
+        ]
+      },
+      {
+        "fault_type": "F029-redisUnavailable",
+        "target_service": "cart",
+        "n": 2,
+        "time_order": [
+          63,
+          69
+        ]
+      },
+      {
+        "fault_type": "F034-cpuFullLoad",
+        "target_service": "inventory",
+        "n": 8,
+        "time_order": [
+          39,
+          41,
+          49,
+          50,
+          51,
+          52,
+          53,
+          54
+        ]
+      },
+      {
+        "fault_type": "F036-replicaScaleDown",
+        "target_service": "quote",
+        "n": 5,
+        "time_order": [
+          7,
+          12,
+          13,
+          18,
+          67
+        ]
+      },
+      {
+        "fault_type": "F036-replicaScaleDown",
+        "target_service": "shipping",
+        "n": 1,
+        "time_order": [
+          11
+        ]
+      },
+      {
+        "fault_type": "F051-podPendingUnschedulable",
+        "target_service": "shipping",
+        "n": 1,
+        "time_order": [
+          76
+        ]
+      },
+      {
+        "fault_type": "F056-networkPolicyIsolation",
+        "target_service": "shipping",
+        "n": 1,
+        "time_order": [
+          75
+        ]
+      },
+      {
+        "fault_type": "F057-dnsResolutionFailure",
+        "target_service": "shipping",
+        "n": 1,
+        "time_order": [
+          77
+        ]
+      }
+    ]
+  },
+  "partitions": {
+    "P1_dev": [],
+    "P1_cal": [],
+    "P1_eval": [],
+    "P4_confirm": []
+  },
+  "p0_reservations": {
+    "t010": "P1_dev",
+    "t014": "P1_dev",
+    "t015": "P1_dev",
+    "t018": "P1_dev",
+    "t027": "P1_dev",
+    "t033": "P1_dev",
+    "t039": "P1_dev",
+    "t049": "P1_dev",
+    "t050": "P1_dev",
+    "t059": "P1_dev",
+    "t062": "P1_dev",
+    "t066": "P1_dev",
+    "t068": "P1_dev",
+    "t075": "P1_dev",
+    "t077": "P1_dev",
+    "t079": "P1_dev",
+    "t085": "P1_dev",
+    "t095": "P1_dev"
+  },
+  "reservation_only": true,
+  "data_sha256": "60a23f4e6f4c2f8e628fa37bf07033cb840043e14924e3df568decceb32426cd",
+  "protocol_sha256": "aabeb203a2d3375bb2335a8e743892c7a401eca64791f9ef8903283a17718cc7",
+  "hash_rule": "SHA-256 on UTF-8 JSON sorted keys, ensure_ascii=False, separators comma and colon without spaces. Omit only the top-level sha256 for this lock. Protocol uses file bytes.",
+  "sha256": "8710c6f211fdabb4d6b3f5fae566b0f830bc36400e39a6a8fe8cef25d95dc894"
+}

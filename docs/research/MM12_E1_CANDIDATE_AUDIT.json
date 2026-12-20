@@ -1,0 +1,1089 @@
+{
+  "task": "MM12-E1",
+  "base": "9b008bd3e951557220c7df380dbdcd602152eda2",
+  "decision": "HOLD_E1",
+  "recommendation": null,
+  "telemetry_bytes_downloaded": 0,
+  "telemetry_requests": 0,
+  "models_run": 0,
+  "gate_p1": "HOLD_P1_COVERAGE",
+  "independent_confirmation": "HOLD_SAMPLE",
+  "disk_cap_bytes": 5000000000,
+  "decision_rule": "All eight criteria must have sufficient verified evidence for a source recommendation. Unknown campaign independence vs either reference blocks selection. No execution authority.",
+  "reference_limits": "RCA100 v1.1 has run_id on 1/77. No crosswalk to Mendes or RCA100 for any candidate. No sealed split access.",
+  "frozen_records": {
+    "artifacts/audits/MM12_P0_MANIFEST.json": {
+      "bytes": 9309,
+      "sha256": "1a1ada1a4d2d6dea3aefdb20c8ab3c8a64eaadfb771c039fd177c73db0d75da2"
+    },
+    "artifacts/audits/MM12_P1_DATA_VERIFICATION.json": {
+      "bytes": 16632,
+      "sha256": "a232d3cdff025fce7099a0c0fcc675071eedbf560ebdec8810cb56125da628bf"
+    },
+    "artifacts/audits/MM12_P1_EXPLORATORY_FOLDS_V2.json": {
+      "bytes": 20334,
+      "sha256": "8f73885e9e834590d2c5b09b3bfbe561387f1700620b5820741a49d368e56091"
+    },
+    "artifacts/audits/MM12_P1_SIZE_AND_P4_SCREENING.json": {
+      "bytes": 127324,
+      "sha256": "8245cd064a8f4e87d859880b1f79694d135fe207a31ef699c9ad3bc2b60da5ec"
+    },
+    "artifacts/audits/MM12_P1_SPLIT_LOCK.json": {
+      "bytes": 9431,
+      "sha256": "3fd7b019afcfa5d69750ad1d0b7f4ba6024aced4d40c4c20b6fd8f13a670714b"
+    },
+    "docs/research/MM12_P0_AUDIT_REPORT.md": {
+      "bytes": 4688,
+      "sha256": "c5bef9e26c4de972aa64ab2a7560eb85ddc4780c6ee3e31af84a7df3fb004685"
+    },
+    "docs/research/MM12_P1_DECISION.md": {
+      "bytes": 9544,
+      "sha256": "31698ffc7fd1a46d67a9814358de165c6ce2f42813190cbd422c8c7873315fca"
+    },
+    "docs/research/MM12_P1_OOF.json": {
+      "bytes": 1258098,
+      "sha256": "2dc9a2d4d99b91b39be4d0165d52169b53a6770eb17d4bec81c98b3a5ef35746"
+    },
+    "docs/research/MM12_P1_PHASE_A_REPORT.md": {
+      "bytes": 10803,
+      "sha256": "f53e3e10b984de42a0f86a535a4476ad6b0035520d0185f53bb5ec3e60f45c5f"
+    },
+    "docs/research/MM12_P1_PREFLIGHT_REPORT.md": {
+      "bytes": 6512,
+      "sha256": "6caa5a491169a150d252802043e56ac0576eb86f6522bfb2e41be61a70daf941"
+    },
+    "docs/research/MM12_P1_PROTOCOL.md": {
+      "bytes": 11912,
+      "sha256": "aabeb203a2d3375bb2335a8e743892c7a401eca64791f9ef8903283a17718cc7"
+    },
+    "docs/research/MM12_P1_PROTOCOL_V2.md": {
+      "bytes": 19996,
+      "sha256": "fba49155dbc8c16ed6ccf9130e074d0e1f1ec680850c01306ef4a5c4e1244678"
+    },
+    "docs/research/MM12_P1_RESULTS.json": {
+      "bytes": 616671,
+      "sha256": "82c40ef0f264e23912390b786d98dfa44c8ed6acde6f2e4fe80f7a1b97fb774a"
+    },
+    "docs/research/MM12_P1_RETRY_SMOKE.json": {
+      "bytes": 20239,
+      "sha256": "16ac6f2208dcfcea734fdf6ed0cbb9777bb0dfbdc9f464edc2b9ddcdc64ca7ff"
+    },
+    "docs/research/MM12_P1_TELEMETRY_MANIFEST.json": {
+      "bytes": 285350,
+      "sha256": "b9029f5403904904dbeac0bb576c40fac3b984ef58a05856c4ddc99c9d199d6a"
+    },
+    "docs/research/mm12_p1_initial_smoke/MM12_P1_DECISION.md": {
+      "bytes": 2904,
+      "sha256": "7a661d677d1a4bceb3b200dd24c5a6af3e7a5eb43fc1615142a48bbcabd2d128"
+    },
+    "docs/research/mm12_p1_initial_smoke/MM12_P1_RESULTS.json": {
+      "bytes": 1649,
+      "sha256": "da2fdfb7e71b5584c6e519da00170c8021200212eed80e22b9a072631b0f00ae"
+    },
+    "docs/research/mm12_p1_initial_smoke/MM12_P1_TELEMETRY_MANIFEST.json": {
+      "bytes": 10642,
+      "sha256": "034b9c5d3c606e0d9f39d75c7473a49272850eaf55e690dc5ed2908137aec8c0"
+    },
+    "scripts/audits/mm12_p0_audit.py": {
+      "bytes": 4194,
+      "sha256": "55e5cf61a118a169ad3bc9c95221a303de28ff250e2f0cebb45aa8e9a0c7f364"
+    },
+    "scripts/audits/mm12_p1_phase_a.py": {
+      "bytes": 12348,
+      "sha256": "388bc8736c523eb9072a47559f5a0239e65fe4c532b180ab0b2e70d8620f143c"
+    },
+    "scripts/audits/mm12_p1_phase_b_data.py": {
+      "bytes": 9376,
+      "sha256": "ec29e1b11eafd8cd10935f2cf90d322f81739643d194bf3787fb6acb330cce28"
+    },
+    "scripts/audits/mm12_p1_phase_b_features.py": {
+      "bytes": 7541,
+      "sha256": "c4e9e69f3ab2a5f6ec07851660a596114748b6890d6fadd4b1517491ca7e1a9c"
+    },
+    "scripts/audits/mm12_p1_phase_b_io.py": {
+      "bytes": 6021,
+      "sha256": "b6e2c1eebe575f8ee719af3149ffe9bc9d3dfba66d443cd16f0a7185175471f0"
+    },
+    "scripts/audits/mm12_p1_phase_b_model.py": {
+      "bytes": 4235,
+      "sha256": "9e5041070f45d4273c2e5c58ab5fedb32aac4c0f856490253086320359a3bc3c"
+    },
+    "scripts/audits/mm12_p1_phase_b_retry.py": {
+      "bytes": 10553,
+      "sha256": "eab33e7ccbdd0c979ffabdf0d4ebc63d154a0b96daadd53fe847d47ecde499bb"
+    },
+    "scripts/audits/mm12_p1_phase_b_run.py": {
+      "bytes": 10797,
+      "sha256": "7e18ee10f692aad7f377ecae62763259d52fe308d0e3e6a79d17a00efd053d0d"
+    },
+    "scripts/audits/mm12_p1_phase_b_smoke.py": {
+      "bytes": 9110,
+      "sha256": "b78f1ce8b9b45c44e40ccea25a813faa6d9c3bc9cc42bb3d785cd1eeb0466221"
+    },
+    "scripts/audits/mm12_p1_phase_b_stats.py": {
+      "bytes": 8859,
+      "sha256": "4779e3446d3905b62aaeea516123a06d9dae20fefa673ee72d8f811f983e52c4"
+    },
+    "scripts/audits/mm12_p1_preflight.py": {
+      "bytes": 10641,
+      "sha256": "aa07e6fa1db4b0b728ce0f7e9b251181ace8d64e72f648250241f3fd4b5d45fd"
+    },
+    "tests/test_mm12_p0_audit.py": {
+      "bytes": 1667,
+      "sha256": "569a767630c6b82847fcc60f3563e4ad9f714d8928946a9a6eca70ac773b5675"
+    },
+    "tests/test_mm12_p1_phase_a.py": {
+      "bytes": 8303,
+      "sha256": "0e12f5e1c780bae40a781bc38947f509552c6646e0feb0c32b89d6143567c3bf"
+    },
+    "tests/test_mm12_p1_phase_b.py": {
+      "bytes": 10358,
+      "sha256": "b781960bcaacc0251f5eea685232db5d8b3b7c9b1045fcb45c847546e4de9109"
+    },
+    "tests/test_mm12_p1_preflight.py": {
+      "bytes": 3987,
+      "sha256": "363715cf23e9831ede0188444599ae30710301a477a1a60e65625a476bf5833a"
+    }
+  },
+  "historical_metadata": {
+    "artifacts/manifests/public_metadata_snapshot.json": {
+      "bytes": 57708,
+      "sha256": "95a4bfcc79556e7a158ed8c094f7765964ab684d90614789887b3da20b0390c7"
+    },
+    "artifacts/manifests/extra_audit_details.json": {
+      "bytes": 162503,
+      "sha256": "f2ea43e7788a01d8a26feb562e1611954e0096e1167e37bd6773e291a60bbfe6"
+    },
+    "docs/research/MM_08_A3_RESULTS_20261215.md": {
+      "bytes": 3390,
+      "sha256": "34c1653a8bc775fb6773011d7653126f453662e7f9492de7d1872a7e84a6062d"
+    },
+    "docs/benchmark_audit.md": {
+      "bytes": 7081,
+      "sha256": "f7656ef3f20b3da9f90095fd447096eafac4801728f12390c32c0396694c356c"
+    },
+    "docs/research_decision.md": {
+      "bytes": 42454,
+      "sha256": "90c2183bbf1daa2034f1060a1eddbb26424d48d9aed977aef302e9392975b5f1"
+    }
+  },
+  "source_notes": "Hashes and bytes in requests refer to metadata response bodies. Non-200 bodies not retained. Archive checksums are published only. Zenodo evidence is from public_metadata_snapshot.json (17105974, 19494726) and extra_audit_details.json (18342898) at base. Discovery and blocked endpoints included.",
+  "requests": {
+    "ag_manifest": {
+      "url": "https://github.com/AgentiX-E/rcabench-data/releases/download/rcabench-shape-v1/manifest.json",
+      "status": 200,
+      "bytes": 1713,
+      "sha256": "8cdac744d26e3e4126abf1162204e9a2ceb705bb8ab91516ed74d4b58a0a64ef",
+      "kind": "manifest"
+    },
+    "ag_release": {
+      "url": "https://api.github.com/repos/AgentiX-E/rcabench-data/releases/latest",
+      "status": 200,
+      "bytes": 15408,
+      "sha256": "0989ce248c24ee617dc84266fde45ce18f2be551c3d8b4387f0d359dbd35a681",
+      "kind": "catalog_metadata"
+    },
+    "ag_tree": {
+      "url": "https://api.github.com/repos/AgentiX-E/rcabench-data/git/trees/HEAD?recursive=1",
+      "status": 200,
+      "bytes": 1091,
+      "sha256": "dbfe2bb0498851038f8a9abedf55943b44183514bd732aadad81b3a4a2bfa28f",
+      "kind": "listing"
+    },
+    "agentix": {
+      "url": "https://api.github.com/repos/AgentiX-E/rcabench-data/readme",
+      "status": 200,
+      "bytes": 4767,
+      "sha256": "ae2a7110b6ba6c53e3b22748c3741883a92267a61820b5e42f7e0db7ab68efcf",
+      "kind": "readme"
+    },
+    "ai_gt": {
+      "url": "https://www.aiops.cn/gitlab/aiops-live-benchmark/agenticopseval/-/raw/69cf36430b43024d02530c610b1a4738b5c9a7fb/AIOps2025/groundtruth.jsonl",
+      "status": 200,
+      "bytes": 335053,
+      "sha256": "e79a77f610b4a0d08f23c3a6d6aa96576035e4b7f5ec481abae90801d5e70eb0",
+      "kind": "ground_truth",
+      "git_blob_oid": "fd0a1a361564cbe3683223686915ca3c3dccf8f1"
+    },
+    "ai_idx": {
+      "url": "https://www.aiops.cn/gitlab/aiops-live-benchmark/agenticopseval/-/raw/69cf36430b43024d02530c610b1a4738b5c9a7fb/AIOps2025/input.json",
+      "status": 200,
+      "bytes": 74146,
+      "sha256": "db10c6d517ca5a8ab8fb73f203b345f729bdc396581e9d9d55afd92d6591f0e9",
+      "kind": "index",
+      "git_blob_oid": "c8316852bf5ca162dd19ed8aa7050c47a724b45f"
+    },
+    "ai_md5": {
+      "url": "https://www.aiops.cn/gitlab/aiops-live-benchmark/agenticopseval/-/raw/69cf36430b43024d02530c610b1a4738b5c9a7fb/AIOps2025/checksums.md5",
+      "status": 200,
+      "bytes": 936,
+      "sha256": "d56b44e56b8efcd1e735c3537a0f15ff193f822cdf42aaa65d44f375018dd141",
+      "kind": "manifest",
+      "git_blob_oid": "64a4d8bdafa3a208c038d0065650081a6b00e861"
+    },
+    "ai_readme": {
+      "url": "https://www.aiops.cn/gitlab/aiops-live-benchmark/agenticopseval/-/raw/69cf36430b43024d02530c610b1a4738b5c9a7fb/AIOps2025/README.md",
+      "status": 200,
+      "bytes": 6681,
+      "sha256": "0d016b29a7c71238b5e416b86e04678e042674aa17cedbe2d622659f0d243d95",
+      "kind": "readme",
+      "git_blob_oid": "29ebf0dc2f14799984b14adca0fccc75d83d82fe"
+    },
+    "ai_sizes": {
+      "url": "https://www.aiops.cn/gitlab/api/graphql",
+      "status": 200,
+      "bytes": 2703,
+      "sha256": "7de8348489b422e098b2ffd7d6a14faccae3eaaa772ffc66c17df3db1f088d03",
+      "graphql_query": "query { project(fullPath:\"aiops-live-benchmark/agenticopseval\") { repository { blobs(ref:\"69cf36430b43024d02530c610b1a4738b5c9a7fb\",paths:[\"AIOps2025/2025-06-06.tar.gz\", \"AIOps2025/2025-06-07.tar.gz\", \"AIOps2025/2025-06-08.tar.gz\", \"AIOps2025/2025-06-09.tar.gz\", \"AIOps2025/2025-06-10.tar.gz\", \"AIOps2025/2025-06-11.tar.gz\", \"AIOps2025/2025-06-12.tar.gz\", \"AIOps2025/2025-06-13.tar.gz\", \"AIOps2025/2025-06-14.tar.gz\", \"AIOps2025/2025-06-17.tar.gz\", \"AIOps2025/2025-06-18.tar.gz\", \"AIOps2025/2025-06-19.tar.gz\", \"AIOps2025/2025-06-20.tar.gz\", \"AIOps2025/2025-06-21.tar.gz\", \"AIOps2025/2025-06-24.tar.gz\", \"AIOps2025/2025-06-27.tar.gz\", \"AIOps2025/2025-06-28.tar.gz\", \"AIOps2025/2025-06-29.tar.gz\"]) { nodes { path oid size rawSize storedExternally } } } } }",
+      "kind": "manifest"
+    },
+    "ai_tree": {
+      "url": "https://www.aiops.cn/gitlab/api/v4/projects/110/repository/tree?ref=69cf36430b43024d02530c610b1a4738b5c9a7fb&path=AIOps2025&per_page=100",
+      "status": 200,
+      "bytes": 3131,
+      "sha256": "27c9aed246e50afcfe4af8747f945dfd89b58bb06ada5c5694e44781b68bbbb7",
+      "kind": "listing"
+    },
+    "algo_doc": {
+      "url": "https://raw.githubusercontent.com/OperationsPAI/rca-algo-contrib/55bdea5ed31ca1464887e24174eb980420b9f82b/README.md",
+      "status": 200,
+      "bytes": 19397,
+      "sha256": "31451663e53f256adcdf8ab4f623437f75b249a4c0172bcd6bc81c970d7ec100",
+      "kind": "readme"
+    },
+    "algo_ref": {
+      "url": "https://api.github.com/repos/OperationsPAI/rca-algo-contrib/commits?per_page=1",
+      "status": 200,
+      "bytes": 4593,
+      "sha256": "dff6b8eeaeae471b885b88ba7b1a4582765f6d0aa55e5af59a3b7fe9b543d258",
+      "kind": "catalog_metadata"
+    },
+    "algo_tree": {
+      "url": "https://api.github.com/repos/OperationsPAI/rca-algo-contrib/git/trees/55bdea5ed31ca1464887e24174eb980420b9f82b?recursive=1",
+      "status": 200,
+      "bytes": 7692,
+      "sha256": "abd5ea6000e1885c1c75ee47e47c325542aa14d7e41e583b5c2f289e4b79a06d",
+      "kind": "listing"
+    },
+    "ano_doi": {
+      "url": "https://api.datacite.org/dois/10.5281/zenodo.18342898",
+      "error": "ProxyError",
+      "status": "UNVERIFIED_PROXY_BLOCKED",
+      "bytes": "UNKNOWN",
+      "sha256": "UNKNOWN",
+      "kind": "catalog_metadata"
+    },
+    "ano_landing": {
+      "url": "https://zenodo.org/records/18342898",
+      "error": "ProxyError",
+      "status": "UNVERIFIED_PROXY_BLOCKED",
+      "bytes": "UNKNOWN",
+      "sha256": "UNKNOWN",
+      "kind": "catalog_metadata"
+    },
+    "ano_readme": {
+      "url": "https://raw.githubusercontent.com/EvoTestOps/AnoMod/fdece0e54d9a0a0d286ed16f9fe52b493be88277/README.md",
+      "status": 200,
+      "bytes": 1077,
+      "sha256": "c48ea6e64de8304180b3700e952ad654a54f87a340d313cafe4bc300936ad1f8",
+      "kind": "readme"
+    },
+    "catalog": {
+      "url": "https://raw.githubusercontent.com/OperationsPAI/AegisLab-doc/65cefb34d67b72452334e7050874d68914f3060e/content/algorithm-developers/reference/dataset-catalog/_index.md",
+      "status": 200,
+      "bytes": 5716,
+      "sha256": "ab182354e2082de74c98b9cd10063b7fd307435ac733f17254b40ffeff70c397",
+      "kind": "readme"
+    },
+    "cc_by": {
+      "url": "https://creativecommons.org/licenses/by/4.0/legalcode.en",
+      "error": "ProxyError",
+      "status": "UNVERIFIED_PROXY_BLOCKED",
+      "bytes": "UNKNOWN",
+      "sha256": "UNKNOWN",
+      "kind": "license"
+    },
+    "cc_nc": {
+      "url": "https://creativecommons.org/licenses/by-nc/4.0/legalcode.en",
+      "error": "ProxyError",
+      "status": "UNVERIFIED_PROXY_BLOCKED",
+      "bytes": "UNKNOWN",
+      "sha256": "UNKNOWN",
+      "kind": "license"
+    },
+    "doc_ref": {
+      "url": "https://api.github.com/repos/OperationsPAI/AegisLab-doc/commits?per_page=1",
+      "status": 200,
+      "bytes": 5071,
+      "sha256": "91f752344d976a9eac4f9152b73a60ecb3119372781df7389a22d59f7743ed22",
+      "kind": "catalog_metadata"
+    },
+    "doc_tree": {
+      "url": "https://api.github.com/repos/OperationsPAI/AegisLab-doc/git/trees/65cefb34d67b72452334e7050874d68914f3060e?recursive=1",
+      "status": 200,
+      "bytes": 49313,
+      "sha256": "408e21ff18f97f3ea79454a8985836c1982d90549b240108b4300d959f9dde71",
+      "kind": "listing"
+    },
+    "fse_doc": {
+      "url": "https://raw.githubusercontent.com/OperationsPAI/revisiting-rca-evaluation/a654cf79f9a550a10f54f5c1d19e5169cee4bd13/README.md",
+      "status": 404,
+      "bytes": "UNKNOWN",
+      "sha256": "UNKNOWN",
+      "kind": "readme"
+    },
+    "fse_page": {
+      "url": "https://raw.githubusercontent.com/OperationsPAI/revisiting-rca-evaluation/a654cf79f9a550a10f54f5c1d19e5169cee4bd13/index.html",
+      "status": 200,
+      "bytes": 16768,
+      "sha256": "70509d189bbf1d049b3a38fd4a91d0d96f2a0d871186aa6a71a5d17d1a9caffe",
+      "kind": "readme"
+    },
+    "fse_ref": {
+      "url": "https://api.github.com/repos/OperationsPAI/revisiting-rca-evaluation/commits?per_page=1",
+      "status": 200,
+      "bytes": 3345,
+      "sha256": "bdd84a61760c3fa1a585aa1ce7f27f6aca10c90f3c6705f74ec298cb45203905",
+      "kind": "catalog_metadata"
+    },
+    "fse_tree": {
+      "url": "https://api.github.com/repos/OperationsPAI/revisiting-rca-evaluation/git/trees/a654cf79f9a550a10f54f5c1d19e5169cee4bd13?recursive=1",
+      "status": 200,
+      "bytes": 6293,
+      "sha256": "d1328481c9eb3e427c6a5c22e08cee962b411eb8bed8eff24be1a9fbb4d0b96e",
+      "kind": "listing"
+    },
+    "hf": {
+      "url": "https://huggingface.co/api/datasets?search=rcabench&limit=20",
+      "error": "ProxyError",
+      "status": "UNVERIFIED_PROXY_BLOCKED",
+      "bytes": "UNKNOWN",
+      "sha256": "UNKNOWN",
+      "kind": "catalog_metadata"
+    },
+    "hf_card": {
+      "url": "https://huggingface.co/datasets/HamsterStation/rcabench-fse/raw/v1.0.0/README.md",
+      "error": "ProxyError",
+      "status": "UNVERIFIED_PROXY_BLOCKED",
+      "bytes": "UNKNOWN",
+      "sha256": "UNKNOWN",
+      "kind": "readme"
+    },
+    "hf_manifest": {
+      "url": "https://huggingface.co/datasets/HamsterStation/rcabench-fse/resolve/v1.0.0/manifests/all.txt",
+      "error": "ProxyError",
+      "status": "UNVERIFIED_PROXY_BLOCKED",
+      "bytes": "UNKNOWN",
+      "sha256": "UNKNOWN",
+      "kind": "manifest"
+    },
+    "lead_config": {
+      "url": "https://raw.githubusercontent.com/OperationsPAI/rcabench-leaderboard/a045386370157f66c27de4d2c45895d088929c3b/config/benchmark.json",
+      "status": 200,
+      "bytes": 729,
+      "sha256": "32ee6712c2ec95a9622e0a6a1c0100c80fdea5f52e7274daa1466213837ad1ef",
+      "kind": "manifest"
+    },
+    "lead_doc": {
+      "url": "https://raw.githubusercontent.com/OperationsPAI/rcabench-leaderboard/a045386370157f66c27de4d2c45895d088929c3b/README.md",
+      "status": 200,
+      "bytes": 7472,
+      "sha256": "d14a93b8563cbd6e79d2e1cccc83070b87c1ae272df9f5fabcfe3baa419f7102",
+      "kind": "readme"
+    },
+    "lead_index": {
+      "url": "https://raw.githubusercontent.com/OperationsPAI/rcabench-leaderboard/a045386370157f66c27de4d2c45895d088929c3b/config/datasets.json",
+      "status": 200,
+      "bytes": 324,
+      "sha256": "43e14667f2646390b854aa3f7fe5c35eef8673728ea63132f283505933a103af",
+      "kind": "manifest"
+    },
+    "lead_tree": {
+      "url": "https://api.github.com/repos/OperationsPAI/rcabench-leaderboard/git/trees/a045386370157f66c27de4d2c45895d088929c3b?recursive=1",
+      "status": 200,
+      "bytes": 45723,
+      "sha256": "7ac1480bc5eb3a3c77fc17bed39f273c2b1bc1c27f995142adcb7242dbccf981",
+      "kind": "listing"
+    },
+    "leader": {
+      "url": "https://api.github.com/repos/OperationsPAI/rcabench-leaderboard/commits/HEAD",
+      "status": 200,
+      "bytes": 37752,
+      "sha256": "f443c244dc6f03dbfadb69a699ebc40eca30031f3a515e9bee3187e863293767",
+      "kind": "catalog_metadata"
+    },
+    "lite_config": {
+      "url": "https://raw.githubusercontent.com/OperationsPAI/rcabench-leaderboard/a045386370157f66c27de4d2c45895d088929c3b/config/ops-lite.json",
+      "status": 200,
+      "bytes": 1462,
+      "sha256": "fc1830bf6adc0eb7b13ee503c9ac14e5973e46071109c9950c2f7f6704c63d73",
+      "kind": "manifest"
+    },
+    "org": {
+      "url": "https://api.github.com/orgs/OperationsPAI/repos?per_page=100",
+      "status": 200,
+      "bytes": 124691,
+      "sha256": "a6ef5849ca21f7a9ca6562bbe102d48772a00911562212e981d489973952a7bc",
+      "kind": "catalog_metadata"
+    },
+    "plat_doc": {
+      "url": "https://raw.githubusercontent.com/OperationsPAI/rcabench-platform/a14339077215690d895305e8898201ca6683cad8/README.md",
+      "status": 200,
+      "bytes": 2622,
+      "sha256": "3f1a59b629ce79881649da3018662fd49bdaaf226305c24001984cc5ad07d48d",
+      "kind": "readme"
+    },
+    "plat_tree": {
+      "url": "https://api.github.com/repos/OperationsPAI/rcabench-platform/git/trees/a14339077215690d895305e8898201ca6683cad8?recursive=1",
+      "status": 200,
+      "bytes": 107802,
+      "sha256": "774cbec9fae97b5288b6092218d1c49109d8fb53e8d60f3ebdc2f9e3e2bf8276",
+      "kind": "listing"
+    },
+    "platform": {
+      "url": "https://api.github.com/repos/OperationsPAI/rcabench-platform/commits/HEAD",
+      "status": 200,
+      "bytes": 4722,
+      "sha256": "66decf98f690720fadaefc88f0325325005453b4a1b44779babacd43f455198e",
+      "kind": "catalog_metadata"
+    },
+    "rca_doi": {
+      "url": "https://api.datacite.org/dois/10.5281/zenodo.17105974",
+      "error": "ProxyError",
+      "status": "UNVERIFIED_PROXY_BLOCKED",
+      "bytes": "UNKNOWN",
+      "sha256": "UNKNOWN",
+      "kind": "catalog_metadata"
+    },
+    "rca_fse": {
+      "url": "https://api.github.com/repos/OperationsPAI/rcabench-fse-26",
+      "status": 404,
+      "bytes": "UNKNOWN",
+      "sha256": "UNKNOWN",
+      "kind": "catalog_metadata"
+    },
+    "rca_repo": {
+      "url": "https://api.github.com/repos/OperationsPAI/RCABench",
+      "status": 404,
+      "bytes": "UNKNOWN",
+      "sha256": "UNKNOWN",
+      "kind": "catalog_metadata"
+    },
+    "rca_search": {
+      "url": "https://api.github.com/search/repositories?q=RCABench+in:name&per_page=10",
+      "status": 200,
+      "bytes": 33464,
+      "sha256": "7cb4017763494b9a394baeb27f90da35a9d7b5d0fada82bb7e6e584fac5bb4ac",
+      "kind": "catalog_metadata"
+    },
+    "rca_site": {
+      "url": "https://operationspai.github.io/revisiting-rca-evaluation/",
+      "error": "ProxyError",
+      "status": "UNVERIFIED_PROXY_BLOCKED",
+      "bytes": "UNKNOWN",
+      "sha256": "UNKNOWN",
+      "kind": "catalog_metadata"
+    },
+    "ric": {
+      "url": "https://api.github.com/repos/RICSecLab/RCABench/readme",
+      "status": 200,
+      "bytes": 11900,
+      "sha256": "62aa5c3c8ff597dbae5075942442eaa662faa80f1ef1f17c10f93cb2fbd9447d",
+      "kind": "readme"
+    },
+    "schema": {
+      "url": "https://raw.githubusercontent.com/OperationsPAI/AegisLab-doc/65cefb34d67b72452334e7050874d68914f3060e/content/dataset-creators/dataset-management/dataset-structure/_index.md",
+      "status": 200,
+      "bytes": 12161,
+      "sha256": "c2b5e26bd0cbee1928a115fd8c85a5ae6c000610ce8064312e5f888a839a5943",
+      "kind": "readme"
+    },
+    "wang": {
+      "url": "https://api.github.com/repos/wang-research-lab/RCAbench/readme",
+      "status": 200,
+      "bytes": 19541,
+      "sha256": "36850c8aac027534344eac7fecd040a49ef58aad4d641e52355938ae32776aab",
+      "kind": "readme"
+    },
+    "zen_ano": {
+      "url": "https://zenodo.org/api/records/18342898",
+      "error": "ProxyError",
+      "status": "UNVERIFIED_PROXY_BLOCKED",
+      "bytes": "UNKNOWN",
+      "sha256": "UNKNOWN",
+      "kind": "catalog_metadata"
+    },
+    "zen_fse": {
+      "url": "https://zenodo.org/api/records/19494726",
+      "error": "ProxyError",
+      "status": "UNVERIFIED_PROXY_BLOCKED",
+      "bytes": "UNKNOWN",
+      "sha256": "UNKNOWN",
+      "kind": "catalog_metadata"
+    },
+    "zen_landing": {
+      "url": "https://zenodo.org/records/17105974",
+      "error": "ProxyError",
+      "status": "UNVERIFIED_PROXY_BLOCKED",
+      "bytes": "UNKNOWN",
+      "sha256": "UNKNOWN",
+      "kind": "catalog_metadata"
+    },
+    "zen_rca": {
+      "url": "https://zenodo.org/api/records/17105974",
+      "error": "ProxyError",
+      "status": "UNVERIFIED_PROXY_BLOCKED",
+      "bytes": "UNKNOWN",
+      "sha256": "UNKNOWN",
+      "kind": "catalog_metadata"
+    }
+  },
+  "candidates": {
+    "AIOps2025": {
+      "evidence": [
+        "ai_tree",
+        "ai_md5",
+        "ai_sizes",
+        "ai_readme",
+        "ai_idx",
+        "ai_gt",
+        "cc_nc"
+      ],
+      "criteria": {
+        "provenance": {
+          "source": "AIOps Challenge 2025, Dan Pei. AgenticOpsEval GitLab project 110, AIOps2025",
+          "system": "HipsterShop + TiDB + Redis on Kubernetes",
+          "collection_dates": "UTC fault intervals 2025-06-05T16:10:02Z to 2025-06-28T12:26:28Z",
+          "campaign_or_run_ids": "UNKNOWN",
+          "independence_vs_RCA100_v1_1": "UNKNOWN",
+          "independence_vs_Mendes": "UNKNOWN",
+          "independence": "UNKNOWN",
+          "commit": "69cf36430b43024d02530c610b1a4738b5c9a7fb",
+          "archive_count": 18
+        },
+        "oracle": {
+          "cases": 400,
+          "basis": "instance_type=service, single nonempty string instance equal to service, no source/destination. Exclude multi-instance network targets.",
+          "pure_service": 122,
+          "pod": 123,
+          "node": 82,
+          "other": 73,
+          "declared_levels": {
+            "node": 82,
+            "pod": 123,
+            "service": 195
+          },
+          "other_definition": "73 declared service rows with instance list, empty service and both endpoints",
+          "network_faults": {
+            "network corrupt": 27,
+            "network delay": 25,
+            "network loss": 21
+          }
+        },
+        "groups": {
+          "verified_independent_count": "UNKNOWN",
+          "reason": "Case UUIDs and archive dates are not campaign identifiers. No run or campaign field in public labels.",
+          "unique_case_uuids": 400,
+          "distinct_start_days_UTC_plus_8": 17
+        },
+        "targets": {
+          "scope": "122 pure services",
+          "service_counts": {
+            "adservice": 39,
+            "cartservice": 12,
+            "checkoutservice": 18,
+            "currencyservice": 9,
+            "emailservice": 8,
+            "frontend": 6,
+            "paymentservice": 7,
+            "productcatalogservice": 7,
+            "recommendationservice": 9,
+            "shippingservice": 7
+          },
+          "majority_rate": 0.319672131147541,
+          "distinct_root_services": 10,
+          "distinct_fault_types": 11,
+          "fault_type_counts": {
+            "code error": 21,
+            "cpu stress": 14,
+            "dns error": 10,
+            "jvm cpu": 10,
+            "jvm exception": 10,
+            "jvm gc": 5,
+            "jvm latency": 7,
+            "memory stress": 8,
+            "pod failure": 12,
+            "pod kill": 7,
+            "target port misconfig": 18
+          },
+          "fault_types_all_levels": 18
+        },
+        "windows": {
+          "explicit_normal": "UNKNOWN",
+          "explicit_fault": true,
+          "alignment": "400 unique UUIDs join 1:1. Both UTC bounds match the input text for all 400. README gives Beijing file hours, UTC logs/metrics and startTimeMillis epoch ms for traces.",
+          "durations_seconds": [
+            1.0,
+            1500.0
+          ],
+          "overlapping_fault_intervals": 0,
+          "per_case_clock_and_completeness": "UNKNOWN"
+        },
+        "telemetry": {
+          "per_case_metrics": "UNKNOWN",
+          "per_case_logs": "UNKNOWN",
+          "per_case_traces": "UNKNOWN",
+          "unique_caller_callee": "UNKNOWN",
+          "same_case_span_pairing_without_label_leakage": "UNKNOWN",
+          "basis": "Daily log, metric and Jaeger trace partitions documented. Counts below are label annotations only. No bound schema for unique caller-side destination or case-level span counts.",
+          "observation_types_all": {
+            "log": 23,
+            "log+metric": 78,
+            "log+metric+trace": 124,
+            "metric": 121,
+            "metric+trace": 48,
+            "none": 6
+          },
+          "observation_types_pure": {
+            "log": 6,
+            "log+metric": 41,
+            "log+metric+trace": 39,
+            "metric": 29,
+            "metric+trace": 5,
+            "none": 2
+          }
+        },
+        "resources": {
+          "archive_bytes": 9741961087,
+          "full_disk_le_5GB": false,
+          "campaign_subset_le_5GB": "UNKNOWN",
+          "peak_ram": "NOT_MEASURED",
+          "runtime": "NOT_MEASURED",
+          "notes": "GitLab rawSize, archive MD5 values are publisher declarations. No payload downloaded. No campaign mapping for subsetting.",
+          "archives": {
+            "2025-06-06.tar.gz": {
+              "payload_bytes": 575490989,
+              "pointer_bytes": 134,
+              "pointer_git_oid": "e2070bf71db90aabc667d936ab4c014e43d01a02",
+              "published_md5": "471249e70a807e6234326a0756c84f05"
+            },
+            "2025-06-07.tar.gz": {
+              "payload_bytes": 555660683,
+              "pointer_bytes": 134,
+              "pointer_git_oid": "db16b424867fc32856c13c12c87d045f26cb87c2",
+              "published_md5": "279c0564593f95002c4ab55ef90d9d4f"
+            },
+            "2025-06-08.tar.gz": {
+              "payload_bytes": 532791590,
+              "pointer_bytes": 134,
+              "pointer_git_oid": "259b4ab3348a27cf8b55384267b00ae5a51c2c37",
+              "published_md5": "3d34b367b9af9719a9e01fde2294e8de"
+            },
+            "2025-06-09.tar.gz": {
+              "payload_bytes": 419611075,
+              "pointer_bytes": 134,
+              "pointer_git_oid": "2fca7898be05bf0c592acac3c45f84ec613ec192",
+              "published_md5": "13b568b8f3da2b77ffa765cf20502253"
+            },
+            "2025-06-10.tar.gz": {
+              "payload_bytes": 539983092,
+              "pointer_bytes": 134,
+              "pointer_git_oid": "806cbaf4923a92be13367696b3cd8d5d96d0e35b",
+              "published_md5": "39ec1c1d7b6b5885d29212fd4ecdf3d7"
+            },
+            "2025-06-11.tar.gz": {
+              "payload_bytes": 610407037,
+              "pointer_bytes": 134,
+              "pointer_git_oid": "ce57ed4bca52348da9dea7f9c29bf43179939915",
+              "published_md5": "3cb9c3756ee3c78774f151a68bee3155"
+            },
+            "2025-06-12.tar.gz": {
+              "payload_bytes": 478686696,
+              "pointer_bytes": 134,
+              "pointer_git_oid": "cdb6885ebe5347f7e9851a143ec68764dee71bf6",
+              "published_md5": "b8ae5ba33d0a330f45eb7437c1087aef"
+            },
+            "2025-06-13.tar.gz": {
+              "payload_bytes": 465409134,
+              "pointer_bytes": 134,
+              "pointer_git_oid": "7e657956474912fe1545d0b966a51eaec8df126f",
+              "published_md5": "9109696d9bf0ff152894012086f08033"
+            },
+            "2025-06-14.tar.gz": {
+              "payload_bytes": 531046913,
+              "pointer_bytes": 134,
+              "pointer_git_oid": "4732586ed13a44610d79aba9c5b34593bf3f34bb",
+              "published_md5": "470538db9f97e2d7a5bc876f7ba51fbf"
+            },
+            "2025-06-17.tar.gz": {
+              "payload_bytes": 450546122,
+              "pointer_bytes": 134,
+              "pointer_git_oid": "7fb6d99e19c6954ada6f7fb37c6f6d90d922c4ae",
+              "published_md5": "9e19c346a5f1095c523c1901df89330e"
+            },
+            "2025-06-18.tar.gz": {
+              "payload_bytes": 472359711,
+              "pointer_bytes": 134,
+              "pointer_git_oid": "2fa6d45af1519c01fa98fd9fce0ab9b429b00e01",
+              "published_md5": "aa43548b39da19ce7b87997183634a54"
+            },
+            "2025-06-19.tar.gz": {
+              "payload_bytes": 555227586,
+              "pointer_bytes": 134,
+              "pointer_git_oid": "9bc277ae4648e4f982460e14729b06638364884a",
+              "published_md5": "19fcd4e7067f7c2f93a96b9ed76f1884"
+            },
+            "2025-06-20.tar.gz": {
+              "payload_bytes": 534741934,
+              "pointer_bytes": 134,
+              "pointer_git_oid": "e70dbad80ca9f16429edd8cf6e2f44514260a611",
+              "published_md5": "a6246b7f4868ab233db059b00df8ce9b"
+            },
+            "2025-06-21.tar.gz": {
+              "payload_bytes": 539397050,
+              "pointer_bytes": 134,
+              "pointer_git_oid": "a8d220b24718fbac29a2c0ac0c9b659af7adb1f6",
+              "published_md5": "fbfd802a5d11912cfd9b83c69c1a0184"
+            },
+            "2025-06-24.tar.gz": {
+              "payload_bytes": 575654448,
+              "pointer_bytes": 134,
+              "pointer_git_oid": "5f2f6492ca205eaa838ec6a3e257938e3bfe4b47",
+              "published_md5": "cc7485bd64becbd128bc97bae2a00941"
+            },
+            "2025-06-27.tar.gz": {
+              "payload_bytes": 561312636,
+              "pointer_bytes": 134,
+              "pointer_git_oid": "71f70e0680c0211de7fbf274265f181202a63225",
+              "published_md5": "60ddab1458967a840991be70bf1a00c5"
+            },
+            "2025-06-28.tar.gz": {
+              "payload_bytes": 574353317,
+              "pointer_bytes": 134,
+              "pointer_git_oid": "3c255b8a1ea36c6491fb11cecfc811a6987ec2f4",
+              "published_md5": "21b9cf1d4f35c442162b023827ba3732"
+            },
+            "2025-06-29.tar.gz": {
+              "payload_bytes": 769281074,
+              "pointer_bytes": 134,
+              "pointer_git_oid": "6571736657fc96deff73e179930f215a510772e7",
+              "published_md5": "0341f078258dc50d1a7791033e0da838"
+            }
+          }
+        },
+        "license": {
+          "identifier": "CC-BY-NC-4.0",
+          "scope": "Dataset, Dan Pei 2025, pinned README License section",
+          "attribution": true,
+          "noncommercial_only": true,
+          "derivatives_and_redistribution": "Credit creator, link license, identify changes, retain notices, no additional legal/technical restrictions. Noncommercial use only.",
+          "metadata_access": "Public labels, index and listings without sign-in",
+          "automated_benchmark_without_registration": "UNKNOWN",
+          "license_url": "https://creativecommons.org/licenses/by-nc/4.0/",
+          "rights": "Noncommercial research under license conditions. Archive delivery and host automation conditions unverified."
+        }
+      },
+      "blocking_facts": [
+        "No cross-source campaign lineage or verified independent group count",
+        "No explicit certified normal windows",
+        "No case-level M/L/T completeness, unique caller mapping or matched-span feasibility",
+        "Full archive over budget and no verified campaign-grouped subset",
+        "Automated archive access terms unverified"
+      ],
+      "eligible": false
+    },
+    "RCABench": {
+      "evidence": [
+        "fse_page",
+        "zen_rca",
+        "zen_fse",
+        "zen_landing",
+        "lead_doc",
+        "lead_config",
+        "hf_card",
+        "hf_manifest",
+        "schema",
+        "ag_release",
+        "ag_manifest",
+        "agentix",
+        "cc_by"
+      ],
+      "criteria": {
+        "provenance": {
+          "source": "OperationsPAI FSE fault propagation benchmark, Zenodo 17105974",
+          "system": "TrainTicket (50+ services)",
+          "collection_dates": "UNKNOWN",
+          "campaign_or_run_ids": "UNKNOWN",
+          "independence_vs_RCA100_v1_1": "UNKNOWN",
+          "independence_vs_Mendes": "UNKNOWN",
+          "independence": "UNKNOWN",
+          "record_publication": "2025-09-12",
+          "reported_injections": 9152,
+          "access": "UNVERIFIED_PROXY_BLOCKED"
+        },
+        "oracle": {
+          "cases": 1430,
+          "basis": "Project-reported validated cases with hierarchical labels through code level. No verified single-service count.",
+          "pure_service": "UNKNOWN",
+          "pod": "UNKNOWN",
+          "node": "UNKNOWN",
+          "other": "UNKNOWN",
+          "leaderboard_expected": {
+            "all": 1422,
+            "train": 1126,
+            "test": 296
+          },
+          "derived_cases": 1422,
+          "cohort_crosswalk": "UNKNOWN"
+        },
+        "groups": {
+          "verified_independent_count": "UNKNOWN",
+          "reason": "9152 injection attempts, validated cases, categories and split names do not establish independent runs."
+        },
+        "targets": {
+          "service_counts": "UNKNOWN",
+          "distinct_root_services": "UNKNOWN",
+          "majority_rate": "UNKNOWN",
+          "distinct_fault_types": "UNKNOWN",
+          "reported_fault_types_all": 25,
+          "reported_categories_all": 6,
+          "source_scope": "Author project page, not a pure-service histogram."
+        },
+        "windows": {
+          "explicit_normal": "UNKNOWN",
+          "explicit_fault": "UNKNOWN",
+          "alignment": "UNKNOWN",
+          "basis": "No pinned FSE per-case normal and fault clock table available."
+        },
+        "telemetry": {
+          "per_case_metrics": "UNKNOWN",
+          "per_case_logs": "UNKNOWN",
+          "per_case_traces": "UNKNOWN",
+          "unique_caller_callee": "UNKNOWN",
+          "same_case_span_pairing_without_label_leakage": "UNKNOWN",
+          "basis": "AegisLab generic schema describes M/L/T, span_id, parent_span_id and emitting service. Membership and unique client-side peer resolution for this release unverified."
+        },
+        "resources": {
+          "archive_bytes": 13444974981,
+          "full_disk_le_5GB": false,
+          "campaign_subset_le_5GB": "UNKNOWN",
+          "peak_ram": "NOT_MEASURED",
+          "runtime": "NOT_MEASURED",
+          "notes": "Historical Zenodo file metadata. Auxiliary ZIPs and reviewer package excluded from telemetry size. Converted shards are grouped by fault category, not verified campaigns.",
+          "zenodo_files": [
+            {
+              "key": "rcabench-platform-feat-fse26.zip",
+              "size_bytes": 557891,
+              "checksum": "md5:b363d3a0fff3a1047c907648afbe8575"
+            },
+            {
+              "key": "rcabench-fse-26.zip",
+              "size_bytes": 1436695,
+              "checksum": "md5:51b80c5d7b79c67e531c2639ec43412f"
+            },
+            {
+              "key": "rcabench-absolute_anomaly.tar.gz",
+              "size_bytes": 13444974981,
+              "checksum": "md5:96d32ae290e06be7d4e251be02b36cb8"
+            }
+          ],
+          "reviewer_only": {
+            "record": "10.5281/zenodo.19494726",
+            "license": "Apache-2.0",
+            "files": [
+              {
+                "key": "FSE_26_RCA_dataset_study_clean.tar.gz",
+                "size_bytes": 2414028,
+                "checksum": "md5:2a317b6106ff1d01d7fe4222240eacc3"
+              }
+            ]
+          },
+          "leaderboard_manifest_declared": {
+            "repo_id": "HamsterStation/rcabench-fse",
+            "repo_type": "dataset",
+            "revision": "v1.0.0",
+            "manifest_sha256": "588165081264b3de851b7b3b7ec59d27a5258107ad04c56d8c1c3f2a5ff76da7",
+            "data_dir": ".",
+            "manifests": {
+              "all": "manifests/all.txt",
+              "train": "manifests/train.txt",
+              "test": "manifests/test.txt"
+            },
+            "expected_cases": {
+              "all": 1422,
+              "train": 1126,
+              "test": 296
+            }
+          },
+          "converted_release": {
+            "tag": "rcabench-shape-v1",
+            "archive_bytes": 2888936013,
+            "shards": [
+              {
+                "category": "DNS",
+                "cases": 1,
+                "shard": "rcabench-DNS.tar.gz",
+                "bytes": 2931047,
+                "sha256": "37717637dfdd8daf83f0cd097951f877b5b3c4a91027198d12855b132d81077e"
+              },
+              {
+                "category": "HTTP",
+                "cases": 796,
+                "shard": "rcabench-HTTP.tar.gz",
+                "bytes": 1623697782,
+                "sha256": "f8bcd512d27864aca6dc08404be5e4ad9fae3cc958ceba6902bb37f7d1e5c13a"
+              },
+              {
+                "category": "JVM",
+                "cases": 73,
+                "shard": "rcabench-JVM.tar.gz",
+                "bytes": 163300030,
+                "sha256": "d38d5aeac9ca9a236762b68a95b81679810ba7544fa195cc12f2a13232e8eb57"
+              },
+              {
+                "category": "Network",
+                "cases": 254,
+                "shard": "rcabench-Network.tar.gz",
+                "bytes": 419613365,
+                "sha256": "47946308265d1b8c9066d21cb09f03b7af0f0f4c54527936d60e303eac949fb6"
+              },
+              {
+                "category": "Pod",
+                "cases": 123,
+                "shard": "rcabench-Pod.tar.gz",
+                "bytes": 265867477,
+                "sha256": "1128a5bf69db23de880d5ee618ec01f53fa0ddce2520bb5aab634383b444b4b2"
+              },
+              {
+                "category": "Resource",
+                "cases": 173,
+                "shard": "rcabench-Resource.tar.gz",
+                "bytes": 410244501,
+                "sha256": "374d3ba28b4bbb9f9d21640933a60882a5cbd5a4e89d3c7c77fe574d555baacb"
+              },
+              {
+                "category": "Time",
+                "cases": 2,
+                "shard": "rcabench-Time.tar.gz",
+                "bytes": 3281811,
+                "sha256": "f64e3dd9c9769b5e1a1c9d3c1b37478aeea04532bb2b0f531dbd8ee6a8335530"
+              }
+            ],
+            "full_disk_le_5GB": "UNKNOWN",
+            "cohort_equivalence": "UNKNOWN"
+          }
+        },
+        "license": {
+          "identifier": "CC-BY-4.0",
+          "scope": "Zenodo 17105974 per historical metadata. Not the reviewer license or blanket mirror permission.",
+          "attribution": true,
+          "noncommercial_only": false,
+          "derivatives_and_redistribution": "Credit creator, link license, identify changes, retain notices, no additional legal/technical restrictions. Commercial use also allowed.",
+          "metadata_access": "UNVERIFIED_PROXY_BLOCKED",
+          "automated_benchmark_without_registration": "UNKNOWN",
+          "license_url": "https://creativecommons.org/licenses/by/4.0/",
+          "mirror_redistribution": "UNKNOWN",
+          "warning": "Leaderboard README says redistribution terms need confirmation."
+        }
+      },
+      "blocking_facts": [
+        "No campaign provenance crosswalk or verified independent groups",
+        "1430 vs 1422 unresolved, no exact pure-service oracle or target distribution",
+        "No release-specific windows, per-case M/L/T inventory or client-side pairing evidence",
+        "Canonical payload over budget and no verified grouped subset",
+        "Zenodo and HF proxy blocked, current automation and mirror terms unverified"
+      ],
+      "eligible": false
+    },
+    "AnoMod": {
+      "evidence": [
+        "ano_readme",
+        "zen_ano",
+        "ano_landing",
+        "cc_by"
+      ],
+      "criteria": {
+        "provenance": {
+          "source": "EvoTestOps/AnoMod, Zenodo 18342898",
+          "system": "SocialNetwork and TrainTicket",
+          "collection_dates": "UNKNOWN",
+          "campaign_or_run_ids": "UNKNOWN",
+          "independence_vs_RCA100_v1_1": "UNKNOWN",
+          "independence_vs_Mendes": "UNKNOWN",
+          "independence": "UNKNOWN",
+          "access": "UNVERIFIED_PROXY_BLOCKED"
+        },
+        "oracle": {
+          "cases": "UNKNOWN",
+          "basis": "No target field verified in prior metadata inspection. Folder names excluded as labels.",
+          "pure_service": "UNKNOWN",
+          "pod": "UNKNOWN",
+          "node": "UNKNOWN",
+          "other": "UNKNOWN"
+        },
+        "groups": {
+          "verified_independent_count": "UNKNOWN",
+          "reason": "MM08-A3 reports 13 triplet folders per system. No campaign lineage or independence evidence."
+        },
+        "targets": {
+          "service_counts": "UNKNOWN",
+          "distinct_root_services": "UNKNOWN",
+          "majority_rate": "UNKNOWN",
+          "distinct_fault_types": "UNKNOWN"
+        },
+        "windows": {
+          "explicit_normal": "UNKNOWN",
+          "explicit_fault": "UNKNOWN",
+          "alignment": "UNKNOWN",
+          "basis": "Collection_Timestamp in prior metadata does not locate injection or recovery."
+        },
+        "telemetry": {
+          "per_case_metrics": "UNKNOWN",
+          "per_case_logs": "UNKNOWN",
+          "per_case_traces": "UNKNOWN",
+          "unique_caller_callee": "UNKNOWN",
+          "same_case_span_pairing_without_label_leakage": "UNKNOWN",
+          "basis": "README points to Zenodo. Prior folder triplets do not verify complete per-case data, span alignment or schema.",
+          "historical_complete_file_triplets": {
+            "TrainTicket": 13,
+            "SocialNetwork": 13
+          }
+        },
+        "resources": {
+          "archive_bytes": 201917396,
+          "full_disk_le_5GB": "UNKNOWN",
+          "campaign_subset_le_5GB": "UNKNOWN",
+          "peak_ram": "NOT_MEASURED",
+          "runtime": "NOT_MEASURED",
+          "notes": "Historical Zenodo snapshot. MM08-A3 recorded 1158 selected members and 2400621330 declared bytes. Full extraction, cache and temporary footprint unknown.",
+          "zenodo_files": [
+            {
+              "key": "AnoMod.zip",
+              "size_bytes": 201917396,
+              "checksum": "md5:30c5835190c3550c5efc34d6be4f9238"
+            }
+          ]
+        },
+        "license": {
+          "identifier": "CC-BY-4.0",
+          "scope": "Zenodo 18342898 per historical metadata, separate from software license.",
+          "attribution": true,
+          "noncommercial_only": false,
+          "derivatives_and_redistribution": "Credit creator, link license, identify changes, retain notices, no additional legal/technical restrictions. Commercial use also allowed.",
+          "metadata_access": "UNVERIFIED_PROXY_BLOCKED",
+          "automated_benchmark_without_registration": "UNKNOWN",
+          "license_url": "https://creativecommons.org/licenses/by/4.0/"
+        }
+      },
+      "blocking_facts": [
+        "No campaign provenance or verified independent groups",
+        "No explicit service oracle, level counts or target distribution",
+        "No aligned normal and injection bounds",
+        "No verified per-case M/L/T and caller schema",
+        "Working disk and registration-free benchmarking unverified, Zenodo proxy blocked"
+      ],
+      "eligible": false
+    }
+  },
+  "sha256": "8845dd491c130c04d83be4594d2da2c6eea2f021e47914a18ebd30621d6ae684"
+}

@@ -1,0 +1,4103 @@
+{
+  "base": "ada5d61d417f3a955d6e7ba479cc12f9d0dd2217",
+  "source": "https://www.aiops.cn/gitlab/aiops-live-benchmark/agenticopseval",
+  "project_id": 110,
+  "commit": "69cf36430b43024d02530c610b1a4738b5c9a7fb",
+  "metadata_api": "https://www.aiops.cn/gitlab/api/graphql",
+  "fields": "path oid size rawSize storedExternally externalStorage",
+  "size_basis": "GitLab RepositoryBlob.rawSize in bytes. size represents pointer length for LFS. Git blob OID identifies pointer or ordinary Git object.",
+  "files": {
+    "RCA100/cases/t001/alerts.parquet": {
+      "oid": "7d8a8dbb41042286932e2cd4c7662d41ba1406f7",
+      "size": 130,
+      "rawSize": 24770,
+      "storedExternally": true,
+      "externalStorage": "lfs"
+    },
+    "RCA100/cases/t001/events.parquet": {
+      "oid": "e7f71fb6806197b71dfa1ddc1a63453ac7ea27d2",
+      "size": 130,
+      "rawSize": 38570,
+      "storedExternally": true,
+      "externalStorage": "lfs"
+    },
+    "RCA100/cases/t001/logs.parquet": {
+      "oid": "002f923e6dfcb3d87d062f0ba0bcdb62c95147fd",
+      "size": 132,
+      "rawSize": 8499175,
+      "storedExternally": true,
+      "externalStorage": "lfs"
+    },
+    "RCA100/cases/t001/metrics.parquet": {
+      "oid": "86798832d7d187d9f01c6eae0e766af3a4d2f918",
+      "size": 131,
+      "rawSize": 388424,
+      "storedExternally": true,
+      "externalStorage": "lfs"
+    },
+    "RCA100/cases/t001/task.json": {
+      "oid": "fe6ab1e8469d0e58c3651cdf7d4f940d647cf0a5",
+      "size": 1396,
+      "rawSize": 1396,
+      "storedExternally": null,
+      "externalStorage": null
+    },
+    "RCA100/cases/t001/topology.json": {
+      "oid": "b72a14042350df1442a83b9bb9c368aeb73b06df",
+      "size": 184494,
+      "rawSize": 184494,
+      "storedExternally": null,
+      "externalStorage": null
+    },
+    "RCA100/cases/t001/traces.parquet": {
+      "oid": "e45ecfb5277f70493c08b60fcb200f441abb29c9",
+      "size": 133,
+      "rawSize": 26159836,
+      "storedExternally": true,
+      "externalStorage": "lfs"
+    },
+    "RCA100/cases/t006/alerts.parquet": {
+      "oid": "50d6f7657816a35263cd33554a5fb8f9e3a59b7a",
+      "size": 130,
+      "rawSize": 26714,
+      "storedExternally": true,
+      "externalStorage": "lfs"
+    },
+    "RCA100/cases/t006/events.parquet": {
+      "oid": "350d73a98d1c6f9a110806108051aba1efd332ca",
+      "size": 130,
+      "rawSize": 27145,
+      "storedExternally": true,
+      "externalStorage": "lfs"
+    },
+    "RCA100/cases/t006/logs.parquet": {
+      "oid": "e8956c8eaf5c91b3dafbc526e116700854b76547",
+      "size": 132,
+      "rawSize": 6942895,
+      "storedExternally": true,
+      "externalStorage": "lfs"
+    },
+    "RCA100/cases/t006/metrics.parquet": {
+      "oid": "043c374544e17fdae83675a93d1de323fbc6992f",
+      "size": 131,
+      "rawSize": 363877,
+      "storedExternally": true,
+      "externalStorage": "lfs"
+    },
+    "RCA100/cases/t006/task.json": {
+      "oid": "08f6a89c29c0d345f9b6b0a817383ba1d557628c",
+      "size": 1288,
+      "rawSize": 1288,
+      "storedExternally": null,
+      "externalStorage": null
+    },
+    "RCA100/cases/t006/topology.json": {
+      "oid": "983abe07aff2495f84a3b1cfd0fa62c36fd64cf4",
+      "size": 183660,
+      "rawSize": 183660,
+      "storedExternally": null,
+      "externalStorage": null
+    },
+    "RCA100/cases/t006/traces.parquet": {
+      "oid": "6bfc1eb676986a828c813a45ed43f877f283d7ea",
+      "size": 133,
+      "rawSize": 31078564,
+      "storedExternally": true,
+      "externalStorage": "lfs"
+    },
+    "RCA100/cases/t007/alerts.parquet": {
+      "oid": "798cc3aff181e020ada3bc7fa9d5c4a47e3ff06c",
+      "size": 130,
+      "rawSize": 25924,
+      "storedExternally": true,
+      "externalStorage": "lfs"
+    },
+    "RCA100/cases/t007/events.parquet": {
+      "oid": "43f8f40b95a783189aeb3dc81dd71f3ef6431a26",
+      "size": 130,
+      "rawSize": 43995,
+      "storedExternally": true,
+      "externalStorage": "lfs"
+    },
+    "RCA100/cases/t007/logs.parquet": {
+      "oid": "dc597ceac4bbe55bffa7d8c03e19482c98cb8250",
+      "size": 132,
+      "rawSize": 8926550,
+      "storedExternally": true,
+      "externalStorage": "lfs"
+    },
+    "RCA100/cases/t007/metrics.parquet": {
+      "oid": "a122039cf54fc5d3308fadff9a415ddc38860bac",
+      "size": 131,
+      "rawSize": 382352,
+      "storedExternally": true,
+      "externalStorage": "lfs"
+    },
+    "RCA100/cases/t007/task.json": {
+      "oid": "86966f6683f1efc4c964cc20dd09f540e2e463fa",
+      "size": 1340,
+      "rawSize": 1340,
+      "storedExternally": null,
+      "externalStorage": null
+    },
+    "RCA100/cases/t007/topology.json": {
+      "oid": "d35eb96bff55b0310a0a5456cf827efec3b2be57",
+      "size": 238316,
+      "rawSize": 238316,
+      "storedExternally": null,
+      "externalStorage": null
+    },
+    "RCA100/cases/t007/traces.parquet": {
+      "oid": "3471bf953110b0341d384013e6e907c96a789e69",
+      "size": 133,
+      "rawSize": 24396012,
+      "storedExternally": true,
+      "externalStorage": "lfs"
+    },
+    "RCA100/cases/t009/alerts.parquet": {
+      "oid": "0b7b88b2fc972fa47646b25729b935a05d9b6991",
+      "size": 130,
+      "rawSize": 29569,
+      "storedExternally": true,
+      "externalStorage": "lfs"
+    },
+    "RCA100/cases/t009/events.parquet": {
+      "oid": "49e36e354755ada774da591ad7969929902c7150",
+      "size": 130,
+      "rawSize": 26141,
+      "storedExternally": true,
+      "externalStorage": "lfs"
+    },
+    "RCA100/cases/t009/logs.parquet": {
+      "oid": "1220310104061cc8dbe6322876f0dad453b5af3c",
+      "size": 132,
+      "rawSize": 8024487,
+      "storedExternally": true,
+      "externalStorage": "lfs"
+    },
+    "RCA100/cases/t009/metrics.parquet": {
+      "oid": "789b1fd09392faea901cf756dc636f2cc46f2e15",
+      "size": 131,
+      "rawSize": 354524,
+      "storedExternally": true,
+      "externalStorage": "lfs"
+    },
+    "RCA100/cases/t009/task.json": {
+      "oid": "83fdb84be43b72fef06f370de793fb764f14e1d6",
+      "size": 1397,
+      "rawSize": 1397,
+      "storedExternally": null,
+      "externalStorage": null
+    },
+    "RCA100/cases/t009/topology.json": {
+      "oid": "13fb51ebf5fd639751eded27f9393d5b4b56fe86",
+      "size": 187563,
+      "rawSize": 187563,
+      "storedExternally": null,
+      "externalStorage": null
+    },
+    "RCA100/cases/t009/traces.parquet": {
+      "oid": "5093221aee328b4bcbac688849f82b45cd8bc7a8",
+      "size": 133,
+      "rawSize": 25939675,
+      "storedExternally": true,
+      "externalStorage": "lfs"
+    },
+    "RCA100/cases/t010/alerts.parquet": {
+      "oid": "018c6ccbfea777ef06250de611fdd47822ac5ff2",
+      "size": 130,
+      "rawSize": 25128,
+      "storedExternally": true,
+      "externalStorage": "lfs"
+    },
+    "RCA100/cases/t010/events.parquet": {
+      "oid": "1ac509bd14d2665e7d81374757d3e1a2535944b0",
+      "size": 130,
+      "rawSize": 32428,
+      "storedExternally": true,
+      "externalStorage": "lfs"
+    },
+    "RCA100/cases/t010/logs.parquet": {
+      "oid": "c9fdcd253c3aa69deae5e5603ceeee81998ac3c0",
+      "size": 132,
+      "rawSize": 9338337,
+      "storedExternally": true,
+      "externalStorage": "lfs"
+    },
+    "RCA100/cases/t010/metrics.parquet": {
+      "oid": "15de5531008f8a3e140710a01fa80a95e0cb760c",
+      "size": 131,
+      "rawSize": 343272,
+      "storedExternally": true,
+      "externalStorage": "lfs"
+    },
+    "RCA100/cases/t010/task.json": {
+      "oid": "e6e374922611c853123b60d7c04950587760e6f7",
+      "size": 1450,
+      "rawSize": 1450,
+      "storedExternally": null,
+      "externalStorage": null
+    },
+    "RCA100/cases/t010/topology.json": {
+      "oid": "9acfa94909ad30a0a653620e0b7cfadcc6574f9c",
+      "size": 203021,
+      "rawSize": 203021,
+      "storedExternally": null,
+      "externalStorage": null
+    },
+    "RCA100/cases/t010/traces.parquet": {
+      "oid": "1d7fe9ab4be6c66ed677c0787ce11debfe129a5a",
+      "size": 133,
+      "rawSize": 26854381,
+      "storedExternally": true,
+      "externalStorage": "lfs"
+    },
+    "RCA100/cases/t011/alerts.parquet": {
+      "oid": "3f06e4feb763050ad8498214fca1a1dafb5ff0b2",
+      "size": 130,
+      "rawSize": 26014,
+      "storedExternally": true,
+      "externalStorage": "lfs"
+    },
+    "RCA100/cases/t011/events.parquet": {
+      "oid": "841e4b857b83f36be6bec4ed8ff831f3e76185f7",
+      "size": 130,
+      "rawSize": 13576,
+      "storedExternally": true,
+      "externalStorage": "lfs"
+    },
+    "RCA100/cases/t011/logs.parquet": {
+      "oid": "7c1010bd47e728a6b506182a2d4e0ca487e81da8",
+      "size": 132,
+      "rawSize": 7098273,
+      "storedExternally": true,
+      "externalStorage": "lfs"
+    },
+    "RCA100/cases/t011/metrics.parquet": {
+      "oid": "a2067d36517bfa12e4158d26b848f17d1d696ebe",
+      "size": 131,
+      "rawSize": 355736,
+      "storedExternally": true,
+      "externalStorage": "lfs"
+    },
+    "RCA100/cases/t011/task.json": {
+      "oid": "cb33c5b820faf7f999558b166c26f7b7f5f189a1",
+      "size": 1288,
+      "rawSize": 1288,
+      "storedExternally": null,
+      "externalStorage": null
+    },
+    "RCA100/cases/t011/topology.json": {
+      "oid": "69ce8d138a812e877f43c9acb732b2f44f576905",
+      "size": 810546,
+      "rawSize": 810546,
+      "storedExternally": null,
+      "externalStorage": null
+    },
+    "RCA100/cases/t011/traces.parquet": {
+      "oid": "fd7017690c05f1cf9314924cef21f51bc3883655",
+      "size": 133,
+      "rawSize": 23077667,
+      "storedExternally": true,
+      "externalStorage": "lfs"
+    },
+    "RCA100/cases/t012/alerts.parquet": {
+      "oid": "e03a62f4eef01651fd0a30c5dcf87587fd36e51a",
+      "size": 130,
+      "rawSize": 23276,
+      "storedExternally": true,
+      "externalStorage": "lfs"
+    },
+    "RCA100/cases/t012/events.parquet": {
+      "oid": "6cb3aedeaa655623094ebc4d17be2df79c95750e",
+      "size": 130,
+      "rawSize": 15814,
+      "storedExternally": true,
+      "externalStorage": "lfs"
+    },
+    "RCA100/cases/t012/logs.parquet": {
+      "oid": "d9c3b67376efdefe3811b124fa0ff5ad60a28c56",
+      "size": 132,
+      "rawSize": 8025403,
+      "storedExternally": true,
+      "externalStorage": "lfs"
+    },
+    "RCA100/cases/t012/metrics.parquet": {
+      "oid": "b3fcd0ab3586d2d88274ba2e605c906fa06e6345",
+      "size": 131,
+      "rawSize": 343329,
+      "storedExternally": true,
+      "externalStorage": "lfs"
+    },
+    "RCA100/cases/t012/task.json": {
+      "oid": "5a9acac9e082249c04aae61170785ff3299cfa2c",
+      "size": 1315,
+      "rawSize": 1315,
+      "storedExternally": null,
+      "externalStorage": null
+    },
+    "RCA100/cases/t012/topology.json": {
+      "oid": "4eaba6977426f549a381f3e068b84c0ebbefe6a4",
+      "size": 180138,
+      "rawSize": 180138,
+      "storedExternally": null,
+      "externalStorage": null
+    },
+    "RCA100/cases/t012/traces.parquet": {
+      "oid": "e31c82b4fa18a22ffd2a50fb0335efad5a8107f2",
+      "size": 133,
+      "rawSize": 24179379,
+      "storedExternally": true,
+      "externalStorage": "lfs"
+    },
+    "RCA100/cases/t013/alerts.parquet": {
+      "oid": "d98b59ee944e02094b08904745ba56a46d619939",
+      "size": 130,
+      "rawSize": 26051,
+      "storedExternally": true,
+      "externalStorage": "lfs"
+    },
+    "RCA100/cases/t013/events.parquet": {
+      "oid": "596fb31ec374bf5089f73257ccc022f1df3e4c6c",
+      "size": 130,
+      "rawSize": 27718,
+      "storedExternally": true,
+      "externalStorage": "lfs"
+    },
+    "RCA100/cases/t013/logs.parquet": {
+      "oid": "b645d30fb5c46d13b4596771c714e3165da2ac4e",
+      "size": 132,
+      "rawSize": 7391815,
+      "storedExternally": true,
+      "externalStorage": "lfs"
+    },
+    "RCA100/cases/t013/metrics.parquet": {
+      "oid": "665f5222e4a66afc4fec3980bdf3799584cbf457",
+      "size": 131,
+      "rawSize": 343420,
+      "storedExternally": true,
+      "externalStorage": "lfs"
+    },
+    "RCA100/cases/t013/task.json": {
+      "oid": "f77244aee538450f5b83c8bf7e1364396918e42e",
+      "size": 1327,
+      "rawSize": 1327,
+      "storedExternally": null,
+      "externalStorage": null
+    },
+    "RCA100/cases/t013/topology.json": {
+      "oid": "75fd324b40aa049d34a2fb101082c4d8911b58e2",
+      "size": 185473,
+      "rawSize": 185473,
+      "storedExternally": null,
+      "externalStorage": null
+    },
+    "RCA100/cases/t013/traces.parquet": {
+      "oid": "e669799b8311064713f73fe1cb39524ea5952fa3",
+      "size": 133,
+      "rawSize": 30971959,
+      "storedExternally": true,
+      "externalStorage": "lfs"
+    },
+    "RCA100/cases/t014/alerts.parquet": {
+      "oid": "c30e83c9232406662832b9145db2f8d427f496cb",
+      "size": 130,
+      "rawSize": 24355,
+      "storedExternally": true,
+      "externalStorage": "lfs"
+    },
+    "RCA100/cases/t014/events.parquet": {
+      "oid": "f80d5bd59feb5d20c63843fd61f50a282ca9684b",
+      "size": 130,
+      "rawSize": 34298,
+      "storedExternally": true,
+      "externalStorage": "lfs"
+    },
+    "RCA100/cases/t014/logs.parquet": {
+      "oid": "b5c76187764e2fa644f248f4f4f6d34cd0df70ed",
+      "size": 133,
+      "rawSize": 10928268,
+      "storedExternally": true,
+      "externalStorage": "lfs"
+    },
+    "RCA100/cases/t014/metrics.parquet": {
+      "oid": "6e1b214fbd174faa4144beb33db0a7e7b368f520",
+      "size": 131,
+      "rawSize": 376946,
+      "storedExternally": true,
+      "externalStorage": "lfs"
+    },
+    "RCA100/cases/t014/task.json": {
+      "oid": "a0b9d384db83c77a71288e0ef667ac84fa0d7d02",
+      "size": 1560,
+      "rawSize": 1560,
+      "storedExternally": null,
+      "externalStorage": null
+    },
+    "RCA100/cases/t014/topology.json": {
+      "oid": "8f80a636813a344156a5fe405c6d179ef77f693a",
+      "size": 181382,
+      "rawSize": 181382,
+      "storedExternally": null,
+      "externalStorage": null
+    },
+    "RCA100/cases/t014/traces.parquet": {
+      "oid": "4614ff740e319c120efa1a3db0f97cc5a051c8d1",
+      "size": 133,
+      "rawSize": 21711992,
+      "storedExternally": true,
+      "externalStorage": "lfs"
+    },
+    "RCA100/cases/t015/alerts.parquet": {
+      "oid": "ee0fe7dc33e35ced61c89cf42e006b49a1bbcf06",
+      "size": 130,
+      "rawSize": 24972,
+      "storedExternally": true,
+      "externalStorage": "lfs"
+    },
+    "RCA100/cases/t015/events.parquet": {
+      "oid": "0d7b6c2011e3440a29666b1a3dcedb7461abb42d",
+      "size": 130,
+      "rawSize": 26356,
+      "storedExternally": true,
+      "externalStorage": "lfs"
+    },
+    "RCA100/cases/t015/logs.parquet": {
+      "oid": "72721dc2a31137e597d92e1bab40ca81dd3b9fca",
+      "size": 132,
+      "rawSize": 7634214,
+      "storedExternally": true,
+      "externalStorage": "lfs"
+    },
+    "RCA100/cases/t015/metrics.parquet": {
+      "oid": "f632e646cd2ad4b7445e286de5bd8a083454d520",
+      "size": 131,
+      "rawSize": 313737,
+      "storedExternally": true,
+      "externalStorage": "lfs"
+    },
+    "RCA100/cases/t015/task.json": {
+      "oid": "deca9b29967c8eee5410f09e63cfe78c1f950aa6",
+      "size": 1379,
+      "rawSize": 1379,
+      "storedExternally": null,
+      "externalStorage": null
+    },
+    "RCA100/cases/t015/topology.json": {
+      "oid": "f05a52d53c0daf31263358f9983dc9fa2d62f6ae",
+      "size": 171712,
+      "rawSize": 171712,
+      "storedExternally": null,
+      "externalStorage": null
+    },
+    "RCA100/cases/t015/traces.parquet": {
+      "oid": "797020e4545527e773b27f90e6a6f48512b229fb",
+      "size": 133,
+      "rawSize": 33365176,
+      "storedExternally": true,
+      "externalStorage": "lfs"
+    },
+    "RCA100/cases/t016/alerts.parquet": {
+      "oid": "d5f0e1a522fd1f908d52617020c47aff3fc58c1c",
+      "size": 130,
+      "rawSize": 25995,
+      "storedExternally": true,
+      "externalStorage": "lfs"
+    },
+    "RCA100/cases/t016/events.parquet": {
+      "oid": "b5925ab42213283279b46191d4e6e3c855232aad",
+      "size": 130,
+      "rawSize": 26802,
+      "storedExternally": true,
+      "externalStorage": "lfs"
+    },
+    "RCA100/cases/t016/logs.parquet": {
+      "oid": "5a60bcdbc810c1861a5dcaec653698bf95b61706",
+      "size": 133,
+      "rawSize": 11560631,
+      "storedExternally": true,
+      "externalStorage": "lfs"
+    },
+    "RCA100/cases/t016/metrics.parquet": {
+      "oid": "30dff634ce8249e61dd0b363218a562a8def66ba",
+      "size": 131,
+      "rawSize": 384206,
+      "storedExternally": true,
+      "externalStorage": "lfs"
+    },
+    "RCA100/cases/t016/task.json": {
+      "oid": "82b00a6d84557f58e231a9d1116a95484b6f126e",
+      "size": 1387,
+      "rawSize": 1387,
+      "storedExternally": null,
+      "externalStorage": null
+    },
+    "RCA100/cases/t016/topology.json": {
+      "oid": "737b9e2e9fe719a90d74723afd2e44f7320a902d",
+      "size": 179058,
+      "rawSize": 179058,
+      "storedExternally": null,
+      "externalStorage": null
+    },
+    "RCA100/cases/t016/traces.parquet": {
+      "oid": "c1efd127c5cd5c1d8d822464d915a7c8c80bbb53",
+      "size": 133,
+      "rawSize": 27983747,
+      "storedExternally": true,
+      "externalStorage": "lfs"
+    },
+    "RCA100/cases/t017/alerts.parquet": {
+      "oid": "9b599dce6500161bae78ecfcd08e53a7e35bb544",
+      "size": 130,
+      "rawSize": 23817,
+      "storedExternally": true,
+      "externalStorage": "lfs"
+    },
+    "RCA100/cases/t017/events.parquet": {
+      "oid": "e8cec0d3df71f75c333cdaf7c1899b10d4f9013e",
+      "size": 130,
+      "rawSize": 13260,
+      "storedExternally": true,
+      "externalStorage": "lfs"
+    },
+    "RCA100/cases/t017/logs.parquet": {
+      "oid": "63d2550c8c6ba2154cebaab929389a1759e5cfe6",
+      "size": 132,
+      "rawSize": 8078636,
+      "storedExternally": true,
+      "externalStorage": "lfs"
+    },
+    "RCA100/cases/t017/metrics.parquet": {
+      "oid": "90438f0b379836c3cf795b37250d6eea8ee5d39c",
+      "size": 131,
+      "rawSize": 344395,
+      "storedExternally": true,
+      "externalStorage": "lfs"
+    },
+    "RCA100/cases/t017/task.json": {
+      "oid": "61856963d91369fdfd14217b96157e43f8372844",
+      "size": 1361,
+      "rawSize": 1361,
+      "storedExternally": null,
+      "externalStorage": null
+    },
+    "RCA100/cases/t017/topology.json": {
+      "oid": "a797fd875d042d7fcf38ae84ace362567fa2c40f",
+      "size": 201331,
+      "rawSize": 201331,
+      "storedExternally": null,
+      "externalStorage": null
+    },
+    "RCA100/cases/t017/traces.parquet": {
+      "oid": "14fc84472b835913a9e1be2b78f0a77af1434f09",
+      "size": 133,
+      "rawSize": 21815138,
+      "storedExternally": true,
+      "externalStorage": "lfs"
+    },
+    "RCA100/cases/t018/alerts.parquet": {
+      "oid": "9f2c780c867fc8f91af7b24d5e84858b1aa95b25",
+      "size": 130,
+      "rawSize": 25394,
+      "storedExternally": true,
+      "externalStorage": "lfs"
+    },
+    "RCA100/cases/t018/events.parquet": {
+      "oid": "62b25bb8236ea23f843366b9eca8a1d348e7c253",
+      "size": 130,
+      "rawSize": 37438,
+      "storedExternally": true,
+      "externalStorage": "lfs"
+    },
+    "RCA100/cases/t018/logs.parquet": {
+      "oid": "1124285466d6d13c34cd414f904a46248b54fe5e",
+      "size": 132,
+      "rawSize": 9813817,
+      "storedExternally": true,
+      "externalStorage": "lfs"
+    },
+    "RCA100/cases/t018/metrics.parquet": {
+      "oid": "36099231455d20aaeb45170c7f6df8386a6ba022",
+      "size": 131,
+      "rawSize": 380878,
+      "storedExternally": true,
+      "externalStorage": "lfs"
+    },
+    "RCA100/cases/t018/task.json": {
+      "oid": "16bca695817acafe3a7ff985018520e44c15de5f",
+      "size": 1372,
+      "rawSize": 1372,
+      "storedExternally": null,
+      "externalStorage": null
+    },
+    "RCA100/cases/t018/topology.json": {
+      "oid": "9e1701dfa73e921b065d65f69a4be490ae1e0edc",
+      "size": 204464,
+      "rawSize": 204464,
+      "storedExternally": null,
+      "externalStorage": null
+    },
+    "RCA100/cases/t018/traces.parquet": {
+      "oid": "e1f21d9d363b6628a15812b1910de7e978598e50",
+      "size": 133,
+      "rawSize": 28214041,
+      "storedExternally": true,
+      "externalStorage": "lfs"
+    },
+    "RCA100/cases/t020/alerts.parquet": {
+      "oid": "3e186eb49fdab6dea4665f6192ac142f8d66772d",
+      "size": 130,
+      "rawSize": 26703,
+      "storedExternally": true,
+      "externalStorage": "lfs"
+    },
+    "RCA100/cases/t020/events.parquet": {
+      "oid": "68f1030d72d0af34ace2e431b921b869c6a353c6",
+      "size": 130,
+      "rawSize": 21712,
+      "storedExternally": true,
+      "externalStorage": "lfs"
+    },
+    "RCA100/cases/t020/logs.parquet": {
+      "oid": "18fa20fc79d09b74025c2c5eb68d182f3539f38c",
+      "size": 132,
+      "rawSize": 8149861,
+      "storedExternally": true,
+      "externalStorage": "lfs"
+    },
+    "RCA100/cases/t020/metrics.parquet": {
+      "oid": "6f382c28a979cfdd4a111f0cdc8a661e79926f5a",
+      "size": 131,
+      "rawSize": 315413,
+      "storedExternally": true,
+      "externalStorage": "lfs"
+    },
+    "RCA100/cases/t020/task.json": {
+      "oid": "39cef2bd9242b36e41c265701082b4156e9841c7",
+      "size": 1308,
+      "rawSize": 1308,
+      "storedExternally": null,
+      "externalStorage": null
+    },
+    "RCA100/cases/t020/topology.json": {
+      "oid": "73104149a0401e6a831c41ac3b46ab3feb6ee874",
+      "size": 171036,
+      "rawSize": 171036,
+      "storedExternally": null,
+      "externalStorage": null
+    },
+    "RCA100/cases/t020/traces.parquet": {
+      "oid": "68648755a400238d896423a48c012738fcc49666",
+      "size": 133,
+      "rawSize": 35169251,
+      "storedExternally": true,
+      "externalStorage": "lfs"
+    },
+    "RCA100/cases/t021/alerts.parquet": {
+      "oid": "3670faa4bdfa5623046db472f308c5bba924114f",
+      "size": 130,
+      "rawSize": 25888,
+      "storedExternally": true,
+      "externalStorage": "lfs"
+    },
+    "RCA100/cases/t021/events.parquet": {
+      "oid": "9b3fefc97d5713bab740012f797746715cf040b0",
+      "size": 130,
+      "rawSize": 15855,
+      "storedExternally": true,
+      "externalStorage": "lfs"
+    },
+    "RCA100/cases/t021/logs.parquet": {
+      "oid": "1c1505f000b47ddde523fea8b4a99916a3e5cab1",
+      "size": 132,
+      "rawSize": 9007141,
+      "storedExternally": true,
+      "externalStorage": "lfs"
+    },
+    "RCA100/cases/t021/metrics.parquet": {
+      "oid": "76e733841c8894ffb20233ff1c9b54ccfd27b516",
+      "size": 131,
+      "rawSize": 315477,
+      "storedExternally": true,
+      "externalStorage": "lfs"
+    },
+    "RCA100/cases/t021/task.json": {
+      "oid": "3f82b6b35278b7387b36a739dba6705ad41860e2",
+      "size": 1344,
+      "rawSize": 1344,
+      "storedExternally": null,
+      "externalStorage": null
+    },
+    "RCA100/cases/t021/topology.json": {
+      "oid": "c10580814520de5232066defc4287b7494e9b742",
+      "size": 174168,
+      "rawSize": 174168,
+      "storedExternally": null,
+      "externalStorage": null
+    },
+    "RCA100/cases/t021/traces.parquet": {
+      "oid": "3f86658c04a7e88a93dd4902d78039bf490f855a",
+      "size": 133,
+      "rawSize": 25061684,
+      "storedExternally": true,
+      "externalStorage": "lfs"
+    },
+    "RCA100/cases/t024/alerts.parquet": {
+      "oid": "e1d8d3a061a9d07e74390a655edb15eee89e665b",
+      "size": 130,
+      "rawSize": 23117,
+      "storedExternally": true,
+      "externalStorage": "lfs"
+    },
+    "RCA100/cases/t024/events.parquet": {
+      "oid": "6019f38c69efcaa201d5189029b4012eabd5121e",
+      "size": 130,
+      "rawSize": 23200,
+      "storedExternally": true,
+      "externalStorage": "lfs"
+    },
+    "RCA100/cases/t024/logs.parquet": {
+      "oid": "f306afb5239d074d9646215b0e1764fc9a40efbb",
+      "size": 132,
+      "rawSize": 6789394,
+      "storedExternally": true,
+      "externalStorage": "lfs"
+    },
+    "RCA100/cases/t024/metrics.parquet": {
+      "oid": "7a5288ea633a9460be1526deb0584919e76908a0",
+      "size": 131,
+      "rawSize": 364069,
+      "storedExternally": true,
+      "externalStorage": "lfs"
+    },
+    "RCA100/cases/t024/task.json": {
+      "oid": "fe4d123539c25f4fc30aa7ef2b3f7daa098664c9",
+      "size": 1364,
+      "rawSize": 1364,
+      "storedExternally": null,
+      "externalStorage": null
+    },
+    "RCA100/cases/t024/topology.json": {
+      "oid": "5ba768eaef404d1b3a93849ee39a6b80b0e7558f",
+      "size": 169785,
+      "rawSize": 169785,
+      "storedExternally": null,
+      "externalStorage": null
+    },
+    "RCA100/cases/t024/traces.parquet": {
+      "oid": "a4733e888be813999b696cad8003a9a108941722",
+      "size": 133,
+      "rawSize": 31166767,
+      "storedExternally": true,
+      "externalStorage": "lfs"
+    },
+    "RCA100/cases/t025/alerts.parquet": {
+      "oid": "d03363cd43a7f74da9304fc525533eef6128f677",
+      "size": 130,
+      "rawSize": 25891,
+      "storedExternally": true,
+      "externalStorage": "lfs"
+    },
+    "RCA100/cases/t025/events.parquet": {
+      "oid": "0d7b6c2011e3440a29666b1a3dcedb7461abb42d",
+      "size": 130,
+      "rawSize": 26356,
+      "storedExternally": true,
+      "externalStorage": "lfs"
+    },
+    "RCA100/cases/t025/logs.parquet": {
+      "oid": "12d744ec0e2d6df23b2f806180ce4c9f28b346e4",
+      "size": 132,
+      "rawSize": 7724416,
+      "storedExternally": true,
+      "externalStorage": "lfs"
+    },
+    "RCA100/cases/t025/metrics.parquet": {
+      "oid": "feb3011230bee9a553c6a7d0399614b422fad85b",
+      "size": 131,
+      "rawSize": 313631,
+      "storedExternally": true,
+      "externalStorage": "lfs"
+    },
+    "RCA100/cases/t025/task.json": {
+      "oid": "5612e9e5e4bc09617a4c726daebb519719f4fb93",
+      "size": 1379,
+      "rawSize": 1379,
+      "storedExternally": null,
+      "externalStorage": null
+    },
+    "RCA100/cases/t025/topology.json": {
+      "oid": "f427c16df8e77cb97db88e8706d9bbb795623231",
+      "size": 171712,
+      "rawSize": 171712,
+      "storedExternally": null,
+      "externalStorage": null
+    },
+    "RCA100/cases/t025/traces.parquet": {
+      "oid": "93eded6e292773c5b3eff6db6a4e485daeffef87",
+      "size": 133,
+      "rawSize": 25246895,
+      "storedExternally": true,
+      "externalStorage": "lfs"
+    },
+    "RCA100/cases/t027/alerts.parquet": {
+      "oid": "512521f04e80c4c5ddbb5540d5b6a1f82670c4d6",
+      "size": 130,
+      "rawSize": 25341,
+      "storedExternally": true,
+      "externalStorage": "lfs"
+    },
+    "RCA100/cases/t027/events.parquet": {
+      "oid": "ae2d1de20a3b5d67aaf8dc8f1605374da41643fb",
+      "size": 130,
+      "rawSize": 25695,
+      "storedExternally": true,
+      "externalStorage": "lfs"
+    },
+    "RCA100/cases/t027/logs.parquet": {
+      "oid": "9505a9752d19cd2de828fdf96ec4b2b0d2c179bc",
+      "size": 132,
+      "rawSize": 8841411,
+      "storedExternally": true,
+      "externalStorage": "lfs"
+    },
+    "RCA100/cases/t027/metrics.parquet": {
+      "oid": "787fbedb14bd7e23c57785b5a7d4a1e7426c1f9f",
+      "size": 131,
+      "rawSize": 357975,
+      "storedExternally": true,
+      "externalStorage": "lfs"
+    },
+    "RCA100/cases/t027/task.json": {
+      "oid": "af87aaa6e3744abf56d7e668fc2226d4f800c1ec",
+      "size": 1348,
+      "rawSize": 1348,
+      "storedExternally": null,
+      "externalStorage": null
+    },
+    "RCA100/cases/t027/topology.json": {
+      "oid": "d9d620cabea9d2a63cda3f692a3d0c823a0b8c49",
+      "size": 186042,
+      "rawSize": 186042,
+      "storedExternally": null,
+      "externalStorage": null
+    },
+    "RCA100/cases/t027/traces.parquet": {
+      "oid": "7266750e6ddc5249cce1c3b49a99b8f220beb6e2",
+      "size": 133,
+      "rawSize": 28621983,
+      "storedExternally": true,
+      "externalStorage": "lfs"
+    },
+    "RCA100/cases/t028/alerts.parquet": {
+      "oid": "1cce26eb42cd26a7807f3fccd0e72037641411d9",
+      "size": 130,
+      "rawSize": 24955,
+      "storedExternally": true,
+      "externalStorage": "lfs"
+    },
+    "RCA100/cases/t028/events.parquet": {
+      "oid": "d4c4d7bcfacea01564ffc7b1db669d679cdf7ad0",
+      "size": 130,
+      "rawSize": 19411,
+      "storedExternally": true,
+      "externalStorage": "lfs"
+    },
+    "RCA100/cases/t028/logs.parquet": {
+      "oid": "be716d4467d0d4e0889599e22ac02e8b3b50d0b2",
+      "size": 132,
+      "rawSize": 7980729,
+      "storedExternally": true,
+      "externalStorage": "lfs"
+    },
+    "RCA100/cases/t028/metrics.parquet": {
+      "oid": "83399e69dc4aa49ec17967a015424926ce51c165",
+      "size": 131,
+      "rawSize": 345316,
+      "storedExternally": true,
+      "externalStorage": "lfs"
+    },
+    "RCA100/cases/t028/task.json": {
+      "oid": "d8700632cb95ba60b9184de2e174b4cc7c137b01",
+      "size": 1379,
+      "rawSize": 1379,
+      "storedExternally": null,
+      "externalStorage": null
+    },
+    "RCA100/cases/t028/topology.json": {
+      "oid": "73dead555217dae13b93ec8c2c47f932871855d2",
+      "size": 195688,
+      "rawSize": 195688,
+      "storedExternally": null,
+      "externalStorage": null
+    },
+    "RCA100/cases/t028/traces.parquet": {
+      "oid": "9c41a329598d043fa0e98c9c230234d4fddf4e6f",
+      "size": 133,
+      "rawSize": 26047305,
+      "storedExternally": true,
+      "externalStorage": "lfs"
+    },
+    "RCA100/cases/t029/alerts.parquet": {
+      "oid": "75259e8e96ad2c4995f03102d169f5537c2ddbb5",
+      "size": 130,
+      "rawSize": 23835,
+      "storedExternally": true,
+      "externalStorage": "lfs"
+    },
+    "RCA100/cases/t029/events.parquet": {
+      "oid": "eca9a672842c86d6dbb17463b53960a2238ea3f4",
+      "size": 130,
+      "rawSize": 14656,
+      "storedExternally": true,
+      "externalStorage": "lfs"
+    },
+    "RCA100/cases/t029/logs.parquet": {
+      "oid": "f46f1ae73b77f69d2ba4a4e3cb182cc0a312ac98",
+      "size": 132,
+      "rawSize": 7652742,
+      "storedExternally": true,
+      "externalStorage": "lfs"
+    },
+    "RCA100/cases/t029/metrics.parquet": {
+      "oid": "bc87867d5c869d442613d3519acd96e7fd40e66f",
+      "size": 131,
+      "rawSize": 345990,
+      "storedExternally": true,
+      "externalStorage": "lfs"
+    },
+    "RCA100/cases/t029/task.json": {
+      "oid": "97899b262c3ed3ba54f9a2f588ca324d357a5d6d",
+      "size": 1361,
+      "rawSize": 1361,
+      "storedExternally": null,
+      "externalStorage": null
+    },
+    "RCA100/cases/t029/topology.json": {
+      "oid": "7b0ed561a580b41152279b9a5c3089443ca79c54",
+      "size": 181966,
+      "rawSize": 181966,
+      "storedExternally": null,
+      "externalStorage": null
+    },
+    "RCA100/cases/t029/traces.parquet": {
+      "oid": "8f7697a28b3f11c1453db47afc59646a8d05aa91",
+      "size": 133,
+      "rawSize": 21705215,
+      "storedExternally": true,
+      "externalStorage": "lfs"
+    },
+    "RCA100/cases/t030/alerts.parquet": {
+      "oid": "b9d52ef88076863a4aacc085eb294304c5eb46c4",
+      "size": 130,
+      "rawSize": 26331,
+      "storedExternally": true,
+      "externalStorage": "lfs"
+    },
+    "RCA100/cases/t030/events.parquet": {
+      "oid": "82c9a9299c12bee83462e43541441de0b3704a21",
+      "size": 130,
+      "rawSize": 28592,
+      "storedExternally": true,
+      "externalStorage": "lfs"
+    },
+    "RCA100/cases/t030/logs.parquet": {
+      "oid": "3cad24ef660a87f1450c2fed80694f954a689ce7",
+      "size": 133,
+      "rawSize": 10835950,
+      "storedExternally": true,
+      "externalStorage": "lfs"
+    },
+    "RCA100/cases/t030/metrics.parquet": {
+      "oid": "2e5a2e6a6532ac77dd61f88e79889e1640e5de2b",
+      "size": 131,
+      "rawSize": 321592,
+      "storedExternally": true,
+      "externalStorage": "lfs"
+    },
+    "RCA100/cases/t030/task.json": {
+      "oid": "5df4d99da0ee182d00bbb70b6bfed72b0a1156c2",
+      "size": 1379,
+      "rawSize": 1379,
+      "storedExternally": null,
+      "externalStorage": null
+    },
+    "RCA100/cases/t030/topology.json": {
+      "oid": "b04168d9f2b0fa55ac71fe7e18b4c2768fa52aaf",
+      "size": 172755,
+      "rawSize": 172755,
+      "storedExternally": null,
+      "externalStorage": null
+    },
+    "RCA100/cases/t030/traces.parquet": {
+      "oid": "73886f989293e5db8acce5069c5d72804fbd6afb",
+      "size": 133,
+      "rawSize": 23013196,
+      "storedExternally": true,
+      "externalStorage": "lfs"
+    },
+    "RCA100/cases/t032/alerts.parquet": {
+      "oid": "ef8879087750015fc8f41afe32a895fe767b33a0",
+      "size": 130,
+      "rawSize": 23848,
+      "storedExternally": true,
+      "externalStorage": "lfs"
+    },
+    "RCA100/cases/t032/events.parquet": {
+      "oid": "68f1030d72d0af34ace2e431b921b869c6a353c6",
+      "size": 130,
+      "rawSize": 21712,
+      "storedExternally": true,
+      "externalStorage": "lfs"
+    },
+    "RCA100/cases/t032/logs.parquet": {
+      "oid": "f8a01bee607c977d8ed291b0af42c6b7cdf83379",
+      "size": 132,
+      "rawSize": 7776638,
+      "storedExternally": true,
+      "externalStorage": "lfs"
+    },
+    "RCA100/cases/t032/metrics.parquet": {
+      "oid": "5ad62c8d785cef2fcdde0e4e4642092290628786",
+      "size": 131,
+      "rawSize": 310555,
+      "storedExternally": true,
+      "externalStorage": "lfs"
+    },
+    "RCA100/cases/t032/task.json": {
+      "oid": "30f8ee6f3962339d9c2256b2287abcd7679a76ce",
+      "size": 1361,
+      "rawSize": 1361,
+      "storedExternally": null,
+      "externalStorage": null
+    },
+    "RCA100/cases/t032/topology.json": {
+      "oid": "3e5167ff023e80b6a1cbd2ccd384bd1c330a9037",
+      "size": 171036,
+      "rawSize": 171036,
+      "storedExternally": null,
+      "externalStorage": null
+    },
+    "RCA100/cases/t032/traces.parquet": {
+      "oid": "aa7bf49d6635378a55db2e21aa60e325ab225407",
+      "size": 133,
+      "rawSize": 33794157,
+      "storedExternally": true,
+      "externalStorage": "lfs"
+    },
+    "RCA100/cases/t033/alerts.parquet": {
+      "oid": "b414ec46f490b1b5dae75193077664352893c970",
+      "size": 130,
+      "rawSize": 24090,
+      "storedExternally": true,
+      "externalStorage": "lfs"
+    },
+    "RCA100/cases/t033/events.parquet": {
+      "oid": "1a0eae7dd54417d8fd5dc49a2d11ba2288dd49ba",
+      "size": 130,
+      "rawSize": 15981,
+      "storedExternally": true,
+      "externalStorage": "lfs"
+    },
+    "RCA100/cases/t033/logs.parquet": {
+      "oid": "6c998c1723d724237e8187c587aa42d0c981c693",
+      "size": 133,
+      "rawSize": 10683139,
+      "storedExternally": true,
+      "externalStorage": "lfs"
+    },
+    "RCA100/cases/t033/metrics.parquet": {
+      "oid": "52bc2254b7e11e1cbb4c0a870b44f338599fdb5f",
+      "size": 131,
+      "rawSize": 327289,
+      "storedExternally": true,
+      "externalStorage": "lfs"
+    },
+    "RCA100/cases/t033/task.json": {
+      "oid": "a94590282ebc9d812fdbb928e9b35a07a3b68ab5",
+      "size": 1422,
+      "rawSize": 1422,
+      "storedExternally": null,
+      "externalStorage": null
+    },
+    "RCA100/cases/t033/topology.json": {
+      "oid": "6fe33e74502010338940229595db559f7e18ec8c",
+      "size": 170403,
+      "rawSize": 170403,
+      "storedExternally": null,
+      "externalStorage": null
+    },
+    "RCA100/cases/t033/traces.parquet": {
+      "oid": "e42a97a581483590424fb4fc14b747f2cbc6643f",
+      "size": 133,
+      "rawSize": 29960919,
+      "storedExternally": true,
+      "externalStorage": "lfs"
+    },
+    "RCA100/cases/t034/alerts.parquet": {
+      "oid": "25f29acce6e0fa92c6d3000130fe2ca79457eb90",
+      "size": 130,
+      "rawSize": 25923,
+      "storedExternally": true,
+      "externalStorage": "lfs"
+    },
+    "RCA100/cases/t034/events.parquet": {
+      "oid": "d4c71fe6db492fbc76f93a6fd8b22a91cda1635e",
+      "size": 130,
+      "rawSize": 18109,
+      "storedExternally": true,
+      "externalStorage": "lfs"
+    },
+    "RCA100/cases/t034/logs.parquet": {
+      "oid": "ba0842e4557d7a364481fc9dbd88d507d459ddf8",
+      "size": 132,
+      "rawSize": 8135921,
+      "storedExternally": true,
+      "externalStorage": "lfs"
+    },
+    "RCA100/cases/t034/metrics.parquet": {
+      "oid": "4b4782c4efc58a54a0816a8d5e08e222c87a18f4",
+      "size": 131,
+      "rawSize": 348455,
+      "storedExternally": true,
+      "externalStorage": "lfs"
+    },
+    "RCA100/cases/t034/task.json": {
+      "oid": "601f4437fc618a101dffd42325a2ccba6a979a21",
+      "size": 1308,
+      "rawSize": 1308,
+      "storedExternally": null,
+      "externalStorage": null
+    },
+    "RCA100/cases/t034/topology.json": {
+      "oid": "39401de5f0364d1ffa97380d72613d80f366b26c",
+      "size": 193095,
+      "rawSize": 193095,
+      "storedExternally": null,
+      "externalStorage": null
+    },
+    "RCA100/cases/t034/traces.parquet": {
+      "oid": "a8fa77b6e13ca0a3a84b444653e9f3a15743c418",
+      "size": 133,
+      "rawSize": 31153059,
+      "storedExternally": true,
+      "externalStorage": "lfs"
+    },
+    "RCA100/cases/t035/alerts.parquet": {
+      "oid": "56fb757967b9aa96c3b090b56ab041d8fd3437cc",
+      "size": 130,
+      "rawSize": 24922,
+      "storedExternally": true,
+      "externalStorage": "lfs"
+    },
+    "RCA100/cases/t035/events.parquet": {
+      "oid": "89724e33d96f4f297f550be00b928408bdeadb8e",
+      "size": 130,
+      "rawSize": 14684,
+      "storedExternally": true,
+      "externalStorage": "lfs"
+    },
+    "RCA100/cases/t035/logs.parquet": {
+      "oid": "c16af083907b7922e7321f475ace27afa56f0e5b",
+      "size": 132,
+      "rawSize": 5743305,
+      "storedExternally": true,
+      "externalStorage": "lfs"
+    },
+    "RCA100/cases/t035/metrics.parquet": {
+      "oid": "c45852b897ffa30001e6793f6f97ecd28f0cbc54",
+      "size": 131,
+      "rawSize": 359464,
+      "storedExternally": true,
+      "externalStorage": "lfs"
+    },
+    "RCA100/cases/t035/task.json": {
+      "oid": "f76f2e6878563738e7237e306f1350b80b33d915",
+      "size": 1379,
+      "rawSize": 1379,
+      "storedExternally": null,
+      "externalStorage": null
+    },
+    "RCA100/cases/t035/topology.json": {
+      "oid": "a25750e988a25fb355c805222a001c6ff8a708de",
+      "size": 181966,
+      "rawSize": 181966,
+      "storedExternally": null,
+      "externalStorage": null
+    },
+    "RCA100/cases/t035/traces.parquet": {
+      "oid": "e9a885ae42306b0e062df7287f14ab2ffe1a37e7",
+      "size": 133,
+      "rawSize": 26661764,
+      "storedExternally": true,
+      "externalStorage": "lfs"
+    },
+    "RCA100/cases/t037/alerts.parquet": {
+      "oid": "6fb402abfde100cf3254d78c0b0e1df53ed66f9c",
+      "size": 130,
+      "rawSize": 24932,
+      "storedExternally": true,
+      "externalStorage": "lfs"
+    },
+    "RCA100/cases/t037/events.parquet": {
+      "oid": "9cda035a73664961997b6939f8abd682d819e1c9",
+      "size": 130,
+      "rawSize": 25972,
+      "storedExternally": true,
+      "externalStorage": "lfs"
+    },
+    "RCA100/cases/t037/logs.parquet": {
+      "oid": "a1f3fc0ab50e39987dc7f6ae090bbf2d729e1f86",
+      "size": 132,
+      "rawSize": 8597739,
+      "storedExternally": true,
+      "externalStorage": "lfs"
+    },
+    "RCA100/cases/t037/metrics.parquet": {
+      "oid": "98d1287df7eac69d8a09bfd37626c24fa8d4782b",
+      "size": 131,
+      "rawSize": 371952,
+      "storedExternally": true,
+      "externalStorage": "lfs"
+    },
+    "RCA100/cases/t037/task.json": {
+      "oid": "6c5ef20d3cbe68fcbcdaa14db6a18932c6f92646",
+      "size": 1379,
+      "rawSize": 1379,
+      "storedExternally": null,
+      "externalStorage": null
+    },
+    "RCA100/cases/t037/topology.json": {
+      "oid": "67d29eb2c84b1e0f257d9a7998010d04136cfcae",
+      "size": 198601,
+      "rawSize": 198601,
+      "storedExternally": null,
+      "externalStorage": null
+    },
+    "RCA100/cases/t037/traces.parquet": {
+      "oid": "09e051e59f595b476ff6b9557910d9b50bab9533",
+      "size": 133,
+      "rawSize": 31568899,
+      "storedExternally": true,
+      "externalStorage": "lfs"
+    },
+    "RCA100/cases/t039/alerts.parquet": {
+      "oid": "186096160ddc3b920f9e7c5e8beb9049469aae82",
+      "size": 130,
+      "rawSize": 24807,
+      "storedExternally": true,
+      "externalStorage": "lfs"
+    },
+    "RCA100/cases/t039/events.parquet": {
+      "oid": "bd21e6042ee86cf501ab4040342c83f167ec071b",
+      "size": 130,
+      "rawSize": 43694,
+      "storedExternally": true,
+      "externalStorage": "lfs"
+    },
+    "RCA100/cases/t039/logs.parquet": {
+      "oid": "80c882c927a2ebc323169c0f0bd1408caa70e2ca",
+      "size": 132,
+      "rawSize": 8354801,
+      "storedExternally": true,
+      "externalStorage": "lfs"
+    },
+    "RCA100/cases/t039/metrics.parquet": {
+      "oid": "35bc348a270c3f61a2d4f5adc44fd055765a9eb9",
+      "size": 131,
+      "rawSize": 380393,
+      "storedExternally": true,
+      "externalStorage": "lfs"
+    },
+    "RCA100/cases/t039/task.json": {
+      "oid": "24e83f6ee6bbffdbce5325fa6eb770b317184daf",
+      "size": 1588,
+      "rawSize": 1588,
+      "storedExternally": null,
+      "externalStorage": null
+    },
+    "RCA100/cases/t039/topology.json": {
+      "oid": "859ddca201adc94bea36f46d65cc629049b27938",
+      "size": 198144,
+      "rawSize": 198144,
+      "storedExternally": null,
+      "externalStorage": null
+    },
+    "RCA100/cases/t039/traces.parquet": {
+      "oid": "a280e8f4499663965ca87e11a86d7a30051fa4ad",
+      "size": 133,
+      "rawSize": 23793635,
+      "storedExternally": true,
+      "externalStorage": "lfs"
+    },
+    "RCA100/cases/t040/alerts.parquet": {
+      "oid": "8ff1e8eafe18f41ff43d09f032d3f42fe11c5cb3",
+      "size": 130,
+      "rawSize": 26032,
+      "storedExternally": true,
+      "externalStorage": "lfs"
+    },
+    "RCA100/cases/t040/events.parquet": {
+      "oid": "f86bc3c77de38772bb0ee2d209e430606fb8f6dd",
+      "size": 130,
+      "rawSize": 22206,
+      "storedExternally": true,
+      "externalStorage": "lfs"
+    },
+    "RCA100/cases/t040/logs.parquet": {
+      "oid": "7e515130dee164c461ff48b0adb38ff6e1617e20",
+      "size": 132,
+      "rawSize": 8182365,
+      "storedExternally": true,
+      "externalStorage": "lfs"
+    },
+    "RCA100/cases/t040/metrics.parquet": {
+      "oid": "fa0a2eebdcc297d6693967d61d780ad4c58f5729",
+      "size": 131,
+      "rawSize": 351421,
+      "storedExternally": true,
+      "externalStorage": "lfs"
+    },
+    "RCA100/cases/t040/task.json": {
+      "oid": "12eee42e3d2ca6e73190cf85ec4cfc2a4846b684",
+      "size": 1317,
+      "rawSize": 1317,
+      "storedExternally": null,
+      "externalStorage": null
+    },
+    "RCA100/cases/t040/topology.json": {
+      "oid": "d13218a217fba89b8bc844fc85e26bb6ac1394d4",
+      "size": 192856,
+      "rawSize": 192856,
+      "storedExternally": null,
+      "externalStorage": null
+    },
+    "RCA100/cases/t040/traces.parquet": {
+      "oid": "00b84968082c5a19f247e9eed5095d8dbfb34862",
+      "size": 133,
+      "rawSize": 25987094,
+      "storedExternally": true,
+      "externalStorage": "lfs"
+    },
+    "RCA100/cases/t041/alerts.parquet": {
+      "oid": "2384db1f9de9ca80291e7786d3c2711424d61d9c",
+      "size": 130,
+      "rawSize": 27154,
+      "storedExternally": true,
+      "externalStorage": "lfs"
+    },
+    "RCA100/cases/t041/events.parquet": {
+      "oid": "a5374b494917838ce3601b9b2046f6bf9203c1f8",
+      "size": 130,
+      "rawSize": 19816,
+      "storedExternally": true,
+      "externalStorage": "lfs"
+    },
+    "RCA100/cases/t041/logs.parquet": {
+      "oid": "2afb31dccdcff381808ac2931a3ceb387c0ff633",
+      "size": 132,
+      "rawSize": 8713068,
+      "storedExternally": true,
+      "externalStorage": "lfs"
+    },
+    "RCA100/cases/t041/metrics.parquet": {
+      "oid": "3f417f4312e7e92833217f6060bc692e984c807d",
+      "size": 131,
+      "rawSize": 345284,
+      "storedExternally": true,
+      "externalStorage": "lfs"
+    },
+    "RCA100/cases/t041/task.json": {
+      "oid": "6fa7a02516aea77a7391ce91a7e2649fce49095e",
+      "size": 1396,
+      "rawSize": 1396,
+      "storedExternally": null,
+      "externalStorage": null
+    },
+    "RCA100/cases/t041/topology.json": {
+      "oid": "8b1d2a9477ac3a10e852a857c3e75ebf1d54cfa9",
+      "size": 192670,
+      "rawSize": 192670,
+      "storedExternally": null,
+      "externalStorage": null
+    },
+    "RCA100/cases/t041/traces.parquet": {
+      "oid": "b0dcff25321bbc362d40277173b71973ad017cc9",
+      "size": 133,
+      "rawSize": 30723311,
+      "storedExternally": true,
+      "externalStorage": "lfs"
+    },
+    "RCA100/cases/t043/alerts.parquet": {
+      "oid": "d430e877fe7441a17724d870099e5bc6026e661a",
+      "size": 130,
+      "rawSize": 25498,
+      "storedExternally": true,
+      "externalStorage": "lfs"
+    },
+    "RCA100/cases/t043/events.parquet": {
+      "oid": "47bcd34a1ecbaa7cea71c453d71417b4842c8868",
+      "size": 130,
+      "rawSize": 25470,
+      "storedExternally": true,
+      "externalStorage": "lfs"
+    },
+    "RCA100/cases/t043/logs.parquet": {
+      "oid": "876fac5361912e95b481ad20c1f41e0b10f3d404",
+      "size": 133,
+      "rawSize": 11459549,
+      "storedExternally": true,
+      "externalStorage": "lfs"
+    },
+    "RCA100/cases/t043/metrics.parquet": {
+      "oid": "8f33f54ce7f86a6984c0434b8324c92cd9219d80",
+      "size": 131,
+      "rawSize": 385075,
+      "storedExternally": true,
+      "externalStorage": "lfs"
+    },
+    "RCA100/cases/t043/task.json": {
+      "oid": "7120cbfce3b6c95002f441352330b0fcafe92beb",
+      "size": 1402,
+      "rawSize": 1402,
+      "storedExternally": null,
+      "externalStorage": null
+    },
+    "RCA100/cases/t043/topology.json": {
+      "oid": "153c694cbc7f53374d8a6e877fd4e8ad829ca8eb",
+      "size": 178498,
+      "rawSize": 178498,
+      "storedExternally": null,
+      "externalStorage": null
+    },
+    "RCA100/cases/t043/traces.parquet": {
+      "oid": "4f9126bd49742b6c5633bd0d31431e4ca4d45cc8",
+      "size": 133,
+      "rawSize": 36553477,
+      "storedExternally": true,
+      "externalStorage": "lfs"
+    },
+    "RCA100/cases/t044/alerts.parquet": {
+      "oid": "97a8fb304373420ac874787a2944e6fb3083ba2f",
+      "size": 130,
+      "rawSize": 27993,
+      "storedExternally": true,
+      "externalStorage": "lfs"
+    },
+    "RCA100/cases/t044/events.parquet": {
+      "oid": "dfdab7311da0ed500e85230bd512d97490fb87ea",
+      "size": 130,
+      "rawSize": 22843,
+      "storedExternally": true,
+      "externalStorage": "lfs"
+    },
+    "RCA100/cases/t044/logs.parquet": {
+      "oid": "58fbd50c8080ccfcba50a5bd0e0463ee8164fa36",
+      "size": 132,
+      "rawSize": 7275257,
+      "storedExternally": true,
+      "externalStorage": "lfs"
+    },
+    "RCA100/cases/t044/metrics.parquet": {
+      "oid": "c11a9fd601c68054f62568a2796ca8c48fc8a761",
+      "size": 131,
+      "rawSize": 355490,
+      "storedExternally": true,
+      "externalStorage": "lfs"
+    },
+    "RCA100/cases/t044/task.json": {
+      "oid": "c79cb7f6559f7f32942d0f1929f403c82f58f88b",
+      "size": 1344,
+      "rawSize": 1344,
+      "storedExternally": null,
+      "externalStorage": null
+    },
+    "RCA100/cases/t044/topology.json": {
+      "oid": "f4497fcf08d1d8d47612f206076f5a1b1d157a68",
+      "size": 169789,
+      "rawSize": 169789,
+      "storedExternally": null,
+      "externalStorage": null
+    },
+    "RCA100/cases/t044/traces.parquet": {
+      "oid": "a4733e888be813999b696cad8003a9a108941722",
+      "size": 133,
+      "rawSize": 31166767,
+      "storedExternally": true,
+      "externalStorage": "lfs"
+    },
+    "RCA100/cases/t045/alerts.parquet": {
+      "oid": "2b5e7e443123abb6566486bb07675e9dba451077",
+      "size": 130,
+      "rawSize": 23831,
+      "storedExternally": true,
+      "externalStorage": "lfs"
+    },
+    "RCA100/cases/t045/events.parquet": {
+      "oid": "6531e96ab3e366e0a26f90e796e677ad98857fb4",
+      "size": 130,
+      "rawSize": 39625,
+      "storedExternally": true,
+      "externalStorage": "lfs"
+    },
+    "RCA100/cases/t045/logs.parquet": {
+      "oid": "698104d94ec4471d3d922f40191e17152e285533",
+      "size": 132,
+      "rawSize": 8317057,
+      "storedExternally": true,
+      "externalStorage": "lfs"
+    },
+    "RCA100/cases/t045/metrics.parquet": {
+      "oid": "d2c3033c5438b9a360ce9bd124c845bff1bce3dd",
+      "size": 131,
+      "rawSize": 407958,
+      "storedExternally": true,
+      "externalStorage": "lfs"
+    },
+    "RCA100/cases/t045/task.json": {
+      "oid": "b376074baa95ccdfe7edb74a47b0025664614da9",
+      "size": 1373,
+      "rawSize": 1373,
+      "storedExternally": null,
+      "externalStorage": null
+    },
+    "RCA100/cases/t045/topology.json": {
+      "oid": "adb19b99cf08c6f73752b281e41e2d1f79ea9be2",
+      "size": 206453,
+      "rawSize": 206453,
+      "storedExternally": null,
+      "externalStorage": null
+    },
+    "RCA100/cases/t045/traces.parquet": {
+      "oid": "1107104608d6d00b9fc097b0b057c83de682fef6",
+      "size": 133,
+      "rawSize": 30155570,
+      "storedExternally": true,
+      "externalStorage": "lfs"
+    },
+    "RCA100/cases/t046/alerts.parquet": {
+      "oid": "e8003681fe3124e4157cd039e1c600a5ac5e70a2",
+      "size": 130,
+      "rawSize": 23928,
+      "storedExternally": true,
+      "externalStorage": "lfs"
+    },
+    "RCA100/cases/t046/events.parquet": {
+      "oid": "673ea3f1a4873aeade0515aef2b08985b0df1cb4",
+      "size": 130,
+      "rawSize": 37047,
+      "storedExternally": true,
+      "externalStorage": "lfs"
+    },
+    "RCA100/cases/t046/logs.parquet": {
+      "oid": "1d02007c214fec860b67d173d1b204ca62fcb8c3",
+      "size": 132,
+      "rawSize": 9397992,
+      "storedExternally": true,
+      "externalStorage": "lfs"
+    },
+    "RCA100/cases/t046/metrics.parquet": {
+      "oid": "9e8a099954a28106e394290636199fffb687384b",
+      "size": 131,
+      "rawSize": 388031,
+      "storedExternally": true,
+      "externalStorage": "lfs"
+    },
+    "RCA100/cases/t046/task.json": {
+      "oid": "60de4e7ac085bcdd689848035ed2a94430a75090",
+      "size": 1416,
+      "rawSize": 1416,
+      "storedExternally": null,
+      "externalStorage": null
+    },
+    "RCA100/cases/t046/topology.json": {
+      "oid": "2f11e6441aa798b44a1c560a8a42ddd8e262d609",
+      "size": 182815,
+      "rawSize": 182815,
+      "storedExternally": null,
+      "externalStorage": null
+    },
+    "RCA100/cases/t046/traces.parquet": {
+      "oid": "b1c8f894bc5b2e80a46d3da6884bfe484b2ae880",
+      "size": 133,
+      "rawSize": 28348643,
+      "storedExternally": true,
+      "externalStorage": "lfs"
+    },
+    "RCA100/cases/t047/alerts.parquet": {
+      "oid": "d655e3e9fa8218a9a95e4904c97e4e9835ba3e2c",
+      "size": 130,
+      "rawSize": 31560,
+      "storedExternally": true,
+      "externalStorage": "lfs"
+    },
+    "RCA100/cases/t047/events.parquet": {
+      "oid": "16643654bc35629076a2a229c287c58d829c2a7e",
+      "size": 130,
+      "rawSize": 22672,
+      "storedExternally": true,
+      "externalStorage": "lfs"
+    },
+    "RCA100/cases/t047/logs.parquet": {
+      "oid": "6f54226fdb09d4c770e4e8570cea06dda55fb549",
+      "size": 132,
+      "rawSize": 8840387,
+      "storedExternally": true,
+      "externalStorage": "lfs"
+    },
+    "RCA100/cases/t047/metrics.parquet": {
+      "oid": "94bd97c4e00aa4659e8c2a2b12d85a8756fc750f",
+      "size": 131,
+      "rawSize": 352938,
+      "storedExternally": true,
+      "externalStorage": "lfs"
+    },
+    "RCA100/cases/t047/task.json": {
+      "oid": "7796661a8677cd6f7f580d3cd66957243eced6aa",
+      "size": 1338,
+      "rawSize": 1338,
+      "storedExternally": null,
+      "externalStorage": null
+    },
+    "RCA100/cases/t047/topology.json": {
+      "oid": "27cc3fd02cec7bb8bacd0a623114ab5a8febd25d",
+      "size": 169062,
+      "rawSize": 169062,
+      "storedExternally": null,
+      "externalStorage": null
+    },
+    "RCA100/cases/t047/traces.parquet": {
+      "oid": "c8734c36b53ef7108b5e3737e5d0934a66f30d79",
+      "size": 133,
+      "rawSize": 21352073,
+      "storedExternally": true,
+      "externalStorage": "lfs"
+    },
+    "RCA100/cases/t049/alerts.parquet": {
+      "oid": "893e6721b775abcc0408aba978017f81f9a3dc76",
+      "size": 130,
+      "rawSize": 30888,
+      "storedExternally": true,
+      "externalStorage": "lfs"
+    },
+    "RCA100/cases/t049/events.parquet": {
+      "oid": "06606bc69b750214074a65d0115e6ad45c75a2d1",
+      "size": 130,
+      "rawSize": 28497,
+      "storedExternally": true,
+      "externalStorage": "lfs"
+    },
+    "RCA100/cases/t049/logs.parquet": {
+      "oid": "c431340ff403fb0b8f55d8284b56e6f20f942476",
+      "size": 132,
+      "rawSize": 5286803,
+      "storedExternally": true,
+      "externalStorage": "lfs"
+    },
+    "RCA100/cases/t049/metrics.parquet": {
+      "oid": "f85eaacc85a9e536ca58a9d135885137a78bf2c9",
+      "size": 131,
+      "rawSize": 348798,
+      "storedExternally": true,
+      "externalStorage": "lfs"
+    },
+    "RCA100/cases/t049/task.json": {
+      "oid": "7e133dd682bb69ccd4470408893db1c700503fc8",
+      "size": 1403,
+      "rawSize": 1403,
+      "storedExternally": null,
+      "externalStorage": null
+    },
+    "RCA100/cases/t049/topology.json": {
+      "oid": "c3b853d5f6cd14b524454c5cdc264863f824e31c",
+      "size": 189309,
+      "rawSize": 189309,
+      "storedExternally": null,
+      "externalStorage": null
+    },
+    "RCA100/cases/t049/traces.parquet": {
+      "oid": "4bb7713c7fa3d0803955c6debc669874093137ac",
+      "size": 133,
+      "rawSize": 23068510,
+      "storedExternally": true,
+      "externalStorage": "lfs"
+    },
+    "RCA100/cases/t050/alerts.parquet": {
+      "oid": "8698b09c9ce4cbbf65b4a83191504c81613b3385",
+      "size": 130,
+      "rawSize": 26665,
+      "storedExternally": true,
+      "externalStorage": "lfs"
+    },
+    "RCA100/cases/t050/events.parquet": {
+      "oid": "eca9a672842c86d6dbb17463b53960a2238ea3f4",
+      "size": 130,
+      "rawSize": 14656,
+      "storedExternally": true,
+      "externalStorage": "lfs"
+    },
+    "RCA100/cases/t050/logs.parquet": {
+      "oid": "05119780aa75e293d319da17147bcd05f94ab725",
+      "size": 132,
+      "rawSize": 8768872,
+      "storedExternally": true,
+      "externalStorage": "lfs"
+    },
+    "RCA100/cases/t050/metrics.parquet": {
+      "oid": "8a263bd87bf00bb16da849af89c53250f54095f9",
+      "size": 131,
+      "rawSize": 349659,
+      "storedExternally": true,
+      "externalStorage": "lfs"
+    },
+    "RCA100/cases/t050/task.json": {
+      "oid": "43fed121da55d7f199259cdda3185d6215d7af00",
+      "size": 1288,
+      "rawSize": 1288,
+      "storedExternally": null,
+      "externalStorage": null
+    },
+    "RCA100/cases/t050/topology.json": {
+      "oid": "fa751316bd281d9f3548f0fa3f84e5abf45f7821",
+      "size": 181966,
+      "rawSize": 181966,
+      "storedExternally": null,
+      "externalStorage": null
+    },
+    "RCA100/cases/t050/traces.parquet": {
+      "oid": "e3b04315d1fdbb0af49c89141608a06892ef2495",
+      "size": 133,
+      "rawSize": 31870095,
+      "storedExternally": true,
+      "externalStorage": "lfs"
+    },
+    "RCA100/cases/t051/alerts.parquet": {
+      "oid": "63d673c8ef63ddd952e759e9bd872a38217da287",
+      "size": 130,
+      "rawSize": 26415,
+      "storedExternally": true,
+      "externalStorage": "lfs"
+    },
+    "RCA100/cases/t051/events.parquet": {
+      "oid": "030b6002d68a7698ec7a1988c5c949c4444fe362",
+      "size": 130,
+      "rawSize": 34004,
+      "storedExternally": true,
+      "externalStorage": "lfs"
+    },
+    "RCA100/cases/t051/logs.parquet": {
+      "oid": "8891b8eab49473c32dc4afee07ba3932fc933aad",
+      "size": 132,
+      "rawSize": 5158078,
+      "storedExternally": true,
+      "externalStorage": "lfs"
+    },
+    "RCA100/cases/t051/metrics.parquet": {
+      "oid": "52408a81a0a350874682fe67665a35fb85dfa92c",
+      "size": 131,
+      "rawSize": 340399,
+      "storedExternally": true,
+      "externalStorage": "lfs"
+    },
+    "RCA100/cases/t051/task.json": {
+      "oid": "02880f3d7c2df20527960736ca6651cca4349b6d",
+      "size": 1364,
+      "rawSize": 1364,
+      "storedExternally": null,
+      "externalStorage": null
+    },
+    "RCA100/cases/t051/topology.json": {
+      "oid": "83ad9e47fa95fd000dbdd61d1534e282fb873966",
+      "size": 170769,
+      "rawSize": 170769,
+      "storedExternally": null,
+      "externalStorage": null
+    },
+    "RCA100/cases/t051/traces.parquet": {
+      "oid": "bde3bdba633f4f85efc278f19aef6b97b76e781e",
+      "size": 133,
+      "rawSize": 30941676,
+      "storedExternally": true,
+      "externalStorage": "lfs"
+    },
+    "RCA100/cases/t052/alerts.parquet": {
+      "oid": "5e820c1e75b2ae5a64870e18d1e2f3ed0649d63b",
+      "size": 130,
+      "rawSize": 25980,
+      "storedExternally": true,
+      "externalStorage": "lfs"
+    },
+    "RCA100/cases/t052/events.parquet": {
+      "oid": "9d4858100fa7520d5a792a29c11cc1a14d14e264",
+      "size": 130,
+      "rawSize": 39499,
+      "storedExternally": true,
+      "externalStorage": "lfs"
+    },
+    "RCA100/cases/t052/logs.parquet": {
+      "oid": "33d6d95f2f498962f65fe3a785fa30112bac40a2",
+      "size": 132,
+      "rawSize": 8160974,
+      "storedExternally": true,
+      "externalStorage": "lfs"
+    },
+    "RCA100/cases/t052/metrics.parquet": {
+      "oid": "c7d424cdd18b97727a71fd0e2caa0e215bb7e716",
+      "size": 131,
+      "rawSize": 353103,
+      "storedExternally": true,
+      "externalStorage": "lfs"
+    },
+    "RCA100/cases/t052/task.json": {
+      "oid": "7df7be95fd86a318ee00dec0faa02665257721ce",
+      "size": 1357,
+      "rawSize": 1357,
+      "storedExternally": null,
+      "externalStorage": null
+    },
+    "RCA100/cases/t052/topology.json": {
+      "oid": "05c9b2505aa6c0d4d68d8a47c497f016011f59c3",
+      "size": 189592,
+      "rawSize": 189592,
+      "storedExternally": null,
+      "externalStorage": null
+    },
+    "RCA100/cases/t052/traces.parquet": {
+      "oid": "f06cc736e99467fc3a8824a5b36ea011f65bf02c",
+      "size": 133,
+      "rawSize": 25721304,
+      "storedExternally": true,
+      "externalStorage": "lfs"
+    },
+    "RCA100/cases/t053/alerts.parquet": {
+      "oid": "3ec9640b03df2bec0bb352aac16a64f7a41750fe",
+      "size": 130,
+      "rawSize": 29208,
+      "storedExternally": true,
+      "externalStorage": "lfs"
+    },
+    "RCA100/cases/t053/events.parquet": {
+      "oid": "fb6313bed9c221c622f113c318851a1a6445a7fe",
+      "size": 130,
+      "rawSize": 23275,
+      "storedExternally": true,
+      "externalStorage": "lfs"
+    },
+    "RCA100/cases/t053/logs.parquet": {
+      "oid": "341d53ead7996f0abc6232ac1172a23a83a3c78c",
+      "size": 132,
+      "rawSize": 7154256,
+      "storedExternally": true,
+      "externalStorage": "lfs"
+    },
+    "RCA100/cases/t053/metrics.parquet": {
+      "oid": "a07452a286b2a707bd6669ed074e30b2535fd833",
+      "size": 131,
+      "rawSize": 355101,
+      "storedExternally": true,
+      "externalStorage": "lfs"
+    },
+    "RCA100/cases/t053/task.json": {
+      "oid": "3927f1e0ed79ef777b816a4ef1beed094dc35323",
+      "size": 1396,
+      "rawSize": 1396,
+      "storedExternally": null,
+      "externalStorage": null
+    },
+    "RCA100/cases/t053/topology.json": {
+      "oid": "bd134eddfba402142cd858e83c1ba3d6c04c6fc5",
+      "size": 180525,
+      "rawSize": 180525,
+      "storedExternally": null,
+      "externalStorage": null
+    },
+    "RCA100/cases/t053/traces.parquet": {
+      "oid": "68ed9c05d997a95388f1cd35990f72a56426cc5b",
+      "size": 133,
+      "rawSize": 29864147,
+      "storedExternally": true,
+      "externalStorage": "lfs"
+    },
+    "RCA100/cases/t054/alerts.parquet": {
+      "oid": "994520c9b9b0ef3d89b6f6ffec6a671458a917e3",
+      "size": 130,
+      "rawSize": 25981,
+      "storedExternally": true,
+      "externalStorage": "lfs"
+    },
+    "RCA100/cases/t054/events.parquet": {
+      "oid": "8ae7381c506334fc6d591e21ff8b5bcd7b915989",
+      "size": 130,
+      "rawSize": 27619,
+      "storedExternally": true,
+      "externalStorage": "lfs"
+    },
+    "RCA100/cases/t054/logs.parquet": {
+      "oid": "45129f0b96401f06ee4174a7bbd841999b501004",
+      "size": 132,
+      "rawSize": 9538249,
+      "storedExternally": true,
+      "externalStorage": "lfs"
+    },
+    "RCA100/cases/t054/metrics.parquet": {
+      "oid": "87cf0a19b733185aff8c20bc362104a7343abc74",
+      "size": 131,
+      "rawSize": 343010,
+      "storedExternally": true,
+      "externalStorage": "lfs"
+    },
+    "RCA100/cases/t054/task.json": {
+      "oid": "89e2b4f54e5719d15254f310af3b8f39ae9d55a4",
+      "size": 1347,
+      "rawSize": 1347,
+      "storedExternally": null,
+      "externalStorage": null
+    },
+    "RCA100/cases/t054/topology.json": {
+      "oid": "cf681fbb45d53a0394548729bd99f19432649fd9",
+      "size": 185847,
+      "rawSize": 185847,
+      "storedExternally": null,
+      "externalStorage": null
+    },
+    "RCA100/cases/t054/traces.parquet": {
+      "oid": "6c92dbc558789709a0df626046b209ed6162435f",
+      "size": 133,
+      "rawSize": 30995439,
+      "storedExternally": true,
+      "externalStorage": "lfs"
+    },
+    "RCA100/cases/t056/alerts.parquet": {
+      "oid": "aea244791b25c7bf21fa468dac2bf2cad6563a7a",
+      "size": 130,
+      "rawSize": 23588,
+      "storedExternally": true,
+      "externalStorage": "lfs"
+    },
+    "RCA100/cases/t056/events.parquet": {
+      "oid": "a6368082c3367e1cea43145f79c1a0c8172e3fc3",
+      "size": 130,
+      "rawSize": 14339,
+      "storedExternally": true,
+      "externalStorage": "lfs"
+    },
+    "RCA100/cases/t056/logs.parquet": {
+      "oid": "88fde4f4f9b3324e2491a8aca2ba5f2b599e5724",
+      "size": 132,
+      "rawSize": 8094480,
+      "storedExternally": true,
+      "externalStorage": "lfs"
+    },
+    "RCA100/cases/t056/metrics.parquet": {
+      "oid": "fb33e2d1520d336b64642ee5cffd2821bfb6c2c0",
+      "size": 131,
+      "rawSize": 348023,
+      "storedExternally": true,
+      "externalStorage": "lfs"
+    },
+    "RCA100/cases/t056/task.json": {
+      "oid": "3a796605c58ac20118c5d3fd0b195b706d939d08",
+      "size": 1361,
+      "rawSize": 1361,
+      "storedExternally": null,
+      "externalStorage": null
+    },
+    "RCA100/cases/t056/topology.json": {
+      "oid": "b485f023700b3568381c2ba460587953cc7408bd",
+      "size": 189290,
+      "rawSize": 189290,
+      "storedExternally": null,
+      "externalStorage": null
+    },
+    "RCA100/cases/t056/traces.parquet": {
+      "oid": "82a614718643e8c1a89958aa42b71242ce406cc5",
+      "size": 133,
+      "rawSize": 20897356,
+      "storedExternally": true,
+      "externalStorage": "lfs"
+    },
+    "RCA100/cases/t057/alerts.parquet": {
+      "oid": "f63c2cd642883255d5ef017ba93b6ace047b5031",
+      "size": 130,
+      "rawSize": 26693,
+      "storedExternally": true,
+      "externalStorage": "lfs"
+    },
+    "RCA100/cases/t057/events.parquet": {
+      "oid": "16643654bc35629076a2a229c287c58d829c2a7e",
+      "size": 130,
+      "rawSize": 22672,
+      "storedExternally": true,
+      "externalStorage": "lfs"
+    },
+    "RCA100/cases/t057/logs.parquet": {
+      "oid": "47330c158fbde4e8e434bd484923e6557236656c",
+      "size": 132,
+      "rawSize": 7319369,
+      "storedExternally": true,
+      "externalStorage": "lfs"
+    },
+    "RCA100/cases/t057/metrics.parquet": {
+      "oid": "02ade60d308090319d1d1f9a53acc6457cba550e",
+      "size": 131,
+      "rawSize": 353418,
+      "storedExternally": true,
+      "externalStorage": "lfs"
+    },
+    "RCA100/cases/t057/task.json": {
+      "oid": "dcfecd96b21a102aeede6c03452a0799de5800f9",
+      "size": 1338,
+      "rawSize": 1338,
+      "storedExternally": null,
+      "externalStorage": null
+    },
+    "RCA100/cases/t057/topology.json": {
+      "oid": "a685ebd0948ad458f81ab2e2a3c9c71799617427",
+      "size": 169062,
+      "rawSize": 169062,
+      "storedExternally": null,
+      "externalStorage": null
+    },
+    "RCA100/cases/t057/traces.parquet": {
+      "oid": "484284c171930fa4b18fd3b3cdc06da4c08a8644",
+      "size": 133,
+      "rawSize": 15952496,
+      "storedExternally": true,
+      "externalStorage": "lfs"
+    },
+    "RCA100/cases/t058/alerts.parquet": {
+      "oid": "4279da3a89cbe93b7820c79202570491919af29f",
+      "size": 130,
+      "rawSize": 23352,
+      "storedExternally": true,
+      "externalStorage": "lfs"
+    },
+    "RCA100/cases/t058/events.parquet": {
+      "oid": "2ae995caba7a8a464dbfed34baa51fc8a14471e3",
+      "size": 130,
+      "rawSize": 18185,
+      "storedExternally": true,
+      "externalStorage": "lfs"
+    },
+    "RCA100/cases/t058/logs.parquet": {
+      "oid": "b80e2ba85e6c14da91644bf658021a13ea3e52d2",
+      "size": 133,
+      "rawSize": 10387671,
+      "storedExternally": true,
+      "externalStorage": "lfs"
+    },
+    "RCA100/cases/t058/metrics.parquet": {
+      "oid": "321b9e03cb26c4443309ee30acabb803ae491ae8",
+      "size": 131,
+      "rawSize": 336026,
+      "storedExternally": true,
+      "externalStorage": "lfs"
+    },
+    "RCA100/cases/t058/task.json": {
+      "oid": "3c20ccb45d2e8d45182496eb4b65c365668152a0",
+      "size": 1307,
+      "rawSize": 1307,
+      "storedExternally": null,
+      "externalStorage": null
+    },
+    "RCA100/cases/t058/topology.json": {
+      "oid": "a05814d9f877f30c490be3762e7dec341cfa70c1",
+      "size": 195373,
+      "rawSize": 195373,
+      "storedExternally": null,
+      "externalStorage": null
+    },
+    "RCA100/cases/t058/traces.parquet": {
+      "oid": "1c452b2f8d2a83910f15be3b4e444d8caca70e8e",
+      "size": 133,
+      "rawSize": 32571992,
+      "storedExternally": true,
+      "externalStorage": "lfs"
+    },
+    "RCA100/cases/t059/alerts.parquet": {
+      "oid": "c695cbdfa0cadca2ef1eb1d8bce133dead9b6352",
+      "size": 130,
+      "rawSize": 26049,
+      "storedExternally": true,
+      "externalStorage": "lfs"
+    },
+    "RCA100/cases/t059/events.parquet": {
+      "oid": "ba083889c76602ade7c2863e7e699092c99de2a4",
+      "size": 130,
+      "rawSize": 25525,
+      "storedExternally": true,
+      "externalStorage": "lfs"
+    },
+    "RCA100/cases/t059/logs.parquet": {
+      "oid": "0b5cd2fe38c67da50b642d339b2e6ec2726b10c8",
+      "size": 132,
+      "rawSize": 8608437,
+      "storedExternally": true,
+      "externalStorage": "lfs"
+    },
+    "RCA100/cases/t059/metrics.parquet": {
+      "oid": "489c7afe997e9b3d771fcc84badb730c7157e6fe",
+      "size": 131,
+      "rawSize": 340829,
+      "storedExternally": true,
+      "externalStorage": "lfs"
+    },
+    "RCA100/cases/t059/task.json": {
+      "oid": "ad0536fb921b92b4b89d01a316e227136c92e56a",
+      "size": 1387,
+      "rawSize": 1387,
+      "storedExternally": null,
+      "externalStorage": null
+    },
+    "RCA100/cases/t059/topology.json": {
+      "oid": "1b8e3b3760074c80aca0fcb7f97a569388a9ea1d",
+      "size": 199307,
+      "rawSize": 199307,
+      "storedExternally": null,
+      "externalStorage": null
+    },
+    "RCA100/cases/t059/traces.parquet": {
+      "oid": "0d95f40ce76e30570d60fbb2dc826591f83f82d9",
+      "size": 133,
+      "rawSize": 22467687,
+      "storedExternally": true,
+      "externalStorage": "lfs"
+    },
+    "RCA100/cases/t061/alerts.parquet": {
+      "oid": "1c288eb5c8f6698c564636f8bda64b344644a526",
+      "size": 130,
+      "rawSize": 27633,
+      "storedExternally": true,
+      "externalStorage": "lfs"
+    },
+    "RCA100/cases/t061/events.parquet": {
+      "oid": "16643654bc35629076a2a229c287c58d829c2a7e",
+      "size": 130,
+      "rawSize": 22672,
+      "storedExternally": true,
+      "externalStorage": "lfs"
+    },
+    "RCA100/cases/t061/logs.parquet": {
+      "oid": "293a7cfaaaacc1b3422639af189e31ae71fff1be",
+      "size": 132,
+      "rawSize": 8317789,
+      "storedExternally": true,
+      "externalStorage": "lfs"
+    },
+    "RCA100/cases/t061/metrics.parquet": {
+      "oid": "ee2126f089fc45c34b8f935930d7f0f996c9437d",
+      "size": 131,
+      "rawSize": 353940,
+      "storedExternally": true,
+      "externalStorage": "lfs"
+    },
+    "RCA100/cases/t061/task.json": {
+      "oid": "22b2b12d521a33d4422d1f290b509e7d9531f3c5",
+      "size": 1332,
+      "rawSize": 1332,
+      "storedExternally": null,
+      "externalStorage": null
+    },
+    "RCA100/cases/t061/topology.json": {
+      "oid": "d2ac101bd599277f556be5b0eff21e86f0c46797",
+      "size": 169062,
+      "rawSize": 169062,
+      "storedExternally": null,
+      "externalStorage": null
+    },
+    "RCA100/cases/t061/traces.parquet": {
+      "oid": "734b050eb9d4a8f070b7b0d876cc1fbf349912b3",
+      "size": 133,
+      "rawSize": 26767304,
+      "storedExternally": true,
+      "externalStorage": "lfs"
+    },
+    "RCA100/cases/t062/alerts.parquet": {
+      "oid": "17a88a9320003013af7a8e0752baee15d44b99ab",
+      "size": 130,
+      "rawSize": 26400,
+      "storedExternally": true,
+      "externalStorage": "lfs"
+    },
+    "RCA100/cases/t062/events.parquet": {
+      "oid": "f014fbb76c7f7716f0dcf11025f0e1d219df15e3",
+      "size": 130,
+      "rawSize": 31690,
+      "storedExternally": true,
+      "externalStorage": "lfs"
+    },
+    "RCA100/cases/t062/logs.parquet": {
+      "oid": "a19022c824c8332f1d0ff57e23e19fc29948eda8",
+      "size": 132,
+      "rawSize": 9495889,
+      "storedExternally": true,
+      "externalStorage": "lfs"
+    },
+    "RCA100/cases/t062/metrics.parquet": {
+      "oid": "2bb36a8fec7bf4690ab35f58015d5a0de9ff8e28",
+      "size": 131,
+      "rawSize": 385981,
+      "storedExternally": true,
+      "externalStorage": "lfs"
+    },
+    "RCA100/cases/t062/task.json": {
+      "oid": "20b1958d4fb23ac008e32ec70837bf2a7a36fbdf",
+      "size": 1373,
+      "rawSize": 1373,
+      "storedExternally": null,
+      "externalStorage": null
+    },
+    "RCA100/cases/t062/topology.json": {
+      "oid": "852804aae67376c55a39b8f5aa770b6535893514",
+      "size": 189760,
+      "rawSize": 189760,
+      "storedExternally": null,
+      "externalStorage": null
+    },
+    "RCA100/cases/t062/traces.parquet": {
+      "oid": "cffa43d961eb3fa35942351b46b262c5251a04a3",
+      "size": 133,
+      "rawSize": 41006288,
+      "storedExternally": true,
+      "externalStorage": "lfs"
+    },
+    "RCA100/cases/t063/alerts.parquet": {
+      "oid": "6ed6bbca4d8502103ed883eeab3c29f391a2fc0a",
+      "size": 130,
+      "rawSize": 25463,
+      "storedExternally": true,
+      "externalStorage": "lfs"
+    },
+    "RCA100/cases/t063/events.parquet": {
+      "oid": "df348639b508b94aa430059c6fcecdc0bf7afc36",
+      "size": 130,
+      "rawSize": 27337,
+      "storedExternally": true,
+      "externalStorage": "lfs"
+    },
+    "RCA100/cases/t063/logs.parquet": {
+      "oid": "2395dfcd4d666a316aafc389cce647f30bb5dd82",
+      "size": 132,
+      "rawSize": 8784704,
+      "storedExternally": true,
+      "externalStorage": "lfs"
+    },
+    "RCA100/cases/t063/metrics.parquet": {
+      "oid": "6f9496e2a5d798716158cf9960f76b55045ebd8c",
+      "size": 131,
+      "rawSize": 355430,
+      "storedExternally": true,
+      "externalStorage": "lfs"
+    },
+    "RCA100/cases/t063/task.json": {
+      "oid": "8cdf8fdc01c7b13e122f73667f8a0758c176492f",
+      "size": 1379,
+      "rawSize": 1379,
+      "storedExternally": null,
+      "externalStorage": null
+    },
+    "RCA100/cases/t063/topology.json": {
+      "oid": "0058ac49bead08905094788600f7069f433a0578",
+      "size": 181979,
+      "rawSize": 181979,
+      "storedExternally": null,
+      "externalStorage": null
+    },
+    "RCA100/cases/t063/traces.parquet": {
+      "oid": "aae6739a045487a46dd6362ac452d427a7ff399b",
+      "size": 133,
+      "rawSize": 25944719,
+      "storedExternally": true,
+      "externalStorage": "lfs"
+    },
+    "RCA100/cases/t064/alerts.parquet": {
+      "oid": "5762e2ba775eec46c63842d271d3c6947ba89eeb",
+      "size": 130,
+      "rawSize": 29041,
+      "storedExternally": true,
+      "externalStorage": "lfs"
+    },
+    "RCA100/cases/t064/events.parquet": {
+      "oid": "ae2d1de20a3b5d67aaf8dc8f1605374da41643fb",
+      "size": 130,
+      "rawSize": 25695,
+      "storedExternally": true,
+      "externalStorage": "lfs"
+    },
+    "RCA100/cases/t064/logs.parquet": {
+      "oid": "9505a9752d19cd2de828fdf96ec4b2b0d2c179bc",
+      "size": 132,
+      "rawSize": 8841411,
+      "storedExternally": true,
+      "externalStorage": "lfs"
+    },
+    "RCA100/cases/t064/metrics.parquet": {
+      "oid": "c22e2be9fed1545ff077c17d0a7017b481ee715e",
+      "size": 131,
+      "rawSize": 358327,
+      "storedExternally": true,
+      "externalStorage": "lfs"
+    },
+    "RCA100/cases/t064/task.json": {
+      "oid": "c5f7a019949a5200a1da1d076d5cf32627dcd8fa",
+      "size": 1322,
+      "rawSize": 1322,
+      "storedExternally": null,
+      "externalStorage": null
+    },
+    "RCA100/cases/t064/topology.json": {
+      "oid": "540fdfed73d395947730a19697d5999e526a0ef6",
+      "size": 186494,
+      "rawSize": 186494,
+      "storedExternally": null,
+      "externalStorage": null
+    },
+    "RCA100/cases/t064/traces.parquet": {
+      "oid": "582c47aeb4cca1332642a62274c7df615d6d9b97",
+      "size": 133,
+      "rawSize": 30909188,
+      "storedExternally": true,
+      "externalStorage": "lfs"
+    },
+    "RCA100/cases/t065/alerts.parquet": {
+      "oid": "fb729146d51af0ac0bc40a789e829c23674ee2bb",
+      "size": 130,
+      "rawSize": 32866,
+      "storedExternally": true,
+      "externalStorage": "lfs"
+    },
+    "RCA100/cases/t065/events.parquet": {
+      "oid": "320e9d8ef2e254e43853ac8392ea9ce9d11912ba",
+      "size": 130,
+      "rawSize": 20229,
+      "storedExternally": true,
+      "externalStorage": "lfs"
+    },
+    "RCA100/cases/t065/logs.parquet": {
+      "oid": "e3fa3505c9240a326716c33120df6ba6bceb3385",
+      "size": 132,
+      "rawSize": 6521016,
+      "storedExternally": true,
+      "externalStorage": "lfs"
+    },
+    "RCA100/cases/t065/metrics.parquet": {
+      "oid": "88b3fe64a7cb5aad4bbdb3b51a0e2e2fdaae953c",
+      "size": 131,
+      "rawSize": 311026,
+      "storedExternally": true,
+      "externalStorage": "lfs"
+    },
+    "RCA100/cases/t065/task.json": {
+      "oid": "b1029d18214d6a436ed6ea97adc57a66e5877f6d",
+      "size": 1316,
+      "rawSize": 1316,
+      "storedExternally": null,
+      "externalStorage": null
+    },
+    "RCA100/cases/t065/topology.json": {
+      "oid": "0d75715207b33ca9116d4b323140ea45fbb40276",
+      "size": 180138,
+      "rawSize": 180138,
+      "storedExternally": null,
+      "externalStorage": null
+    },
+    "RCA100/cases/t065/traces.parquet": {
+      "oid": "998e37a9687b2c50d4e4feb8003b30635861da8b",
+      "size": 133,
+      "rawSize": 17082038,
+      "storedExternally": true,
+      "externalStorage": "lfs"
+    },
+    "RCA100/cases/t066/alerts.parquet": {
+      "oid": "607d7c9b95ce30f77686588b4e47045d9fa82332",
+      "size": 130,
+      "rawSize": 24636,
+      "storedExternally": true,
+      "externalStorage": "lfs"
+    },
+    "RCA100/cases/t066/events.parquet": {
+      "oid": "70f148e14c752e10a2a2c43fad8142a60cdc181a",
+      "size": 130,
+      "rawSize": 26976,
+      "storedExternally": true,
+      "externalStorage": "lfs"
+    },
+    "RCA100/cases/t066/logs.parquet": {
+      "oid": "e95086f7690c7a0735ece938207302350abbb998",
+      "size": 132,
+      "rawSize": 7067378,
+      "storedExternally": true,
+      "externalStorage": "lfs"
+    },
+    "RCA100/cases/t066/metrics.parquet": {
+      "oid": "19bd28e3d7cdbed0cbbd4f5a6036219cdf199b2b",
+      "size": 131,
+      "rawSize": 381372,
+      "storedExternally": true,
+      "externalStorage": "lfs"
+    },
+    "RCA100/cases/t066/task.json": {
+      "oid": "0472703ea06081bdf37fd1298a9575c62e732f96",
+      "size": 1440,
+      "rawSize": 1440,
+      "storedExternally": null,
+      "externalStorage": null
+    },
+    "RCA100/cases/t066/topology.json": {
+      "oid": "aede072e52dd252485d520d933778231dc7c8cbc",
+      "size": 198064,
+      "rawSize": 198064,
+      "storedExternally": null,
+      "externalStorage": null
+    },
+    "RCA100/cases/t066/traces.parquet": {
+      "oid": "a8a34a5d17d743fd0247c14e8c8abacfe613a195",
+      "size": 133,
+      "rawSize": 19056918,
+      "storedExternally": true,
+      "externalStorage": "lfs"
+    },
+    "RCA100/cases/t067/alerts.parquet": {
+      "oid": "e39e48b1cd556e341b1ae11d4dd3a0bbc4677acb",
+      "size": 130,
+      "rawSize": 29185,
+      "storedExternally": true,
+      "externalStorage": "lfs"
+    },
+    "RCA100/cases/t067/events.parquet": {
+      "oid": "fc208d40598aa7657d6fb4ab0c737e2eb2822b90",
+      "size": 130,
+      "rawSize": 25762,
+      "storedExternally": true,
+      "externalStorage": "lfs"
+    },
+    "RCA100/cases/t067/logs.parquet": {
+      "oid": "7f596590e1117ae91d99f37426ac57b14f404d30",
+      "size": 132,
+      "rawSize": 7161627,
+      "storedExternally": true,
+      "externalStorage": "lfs"
+    },
+    "RCA100/cases/t067/metrics.parquet": {
+      "oid": "115617e7ac41f020c2dcbaa82fd3818aca43253e",
+      "size": 131,
+      "rawSize": 363681,
+      "storedExternally": true,
+      "externalStorage": "lfs"
+    },
+    "RCA100/cases/t067/task.json": {
+      "oid": "e5f011feb5e33eb3be4f34988b2ac950025b2fc1",
+      "size": 1308,
+      "rawSize": 1308,
+      "storedExternally": null,
+      "externalStorage": null
+    },
+    "RCA100/cases/t067/topology.json": {
+      "oid": "4012b0a46c8cd47900e014bc025dc99020e2a01d",
+      "size": 186042,
+      "rawSize": 186042,
+      "storedExternally": null,
+      "externalStorage": null
+    },
+    "RCA100/cases/t067/traces.parquet": {
+      "oid": "c750eda4d68462eec243a2c71fe9bef32632910c",
+      "size": 133,
+      "rawSize": 30916404,
+      "storedExternally": true,
+      "externalStorage": "lfs"
+    },
+    "RCA100/cases/t068/alerts.parquet": {
+      "oid": "7c2ad01a1c125fc191ad3e84505b57de54ff23ef",
+      "size": 130,
+      "rawSize": 26806,
+      "storedExternally": true,
+      "externalStorage": "lfs"
+    },
+    "RCA100/cases/t068/events.parquet": {
+      "oid": "49e36e354755ada774da591ad7969929902c7150",
+      "size": 130,
+      "rawSize": 26141,
+      "storedExternally": true,
+      "externalStorage": "lfs"
+    },
+    "RCA100/cases/t068/logs.parquet": {
+      "oid": "3f9838f2d71024202ea58fd4f2ebfecc5ce92b87",
+      "size": 132,
+      "rawSize": 8635323,
+      "storedExternally": true,
+      "externalStorage": "lfs"
+    },
+    "RCA100/cases/t068/metrics.parquet": {
+      "oid": "f3b57ed13b96710fef4837a435a10a279209d202",
+      "size": 131,
+      "rawSize": 359426,
+      "storedExternally": true,
+      "externalStorage": "lfs"
+    },
+    "RCA100/cases/t068/task.json": {
+      "oid": "1fba12922aa3aacc9205a1b94c36cf15573b9974",
+      "size": 1364,
+      "rawSize": 1364,
+      "storedExternally": null,
+      "externalStorage": null
+    },
+    "RCA100/cases/t068/topology.json": {
+      "oid": "8b8a3d5adfde7328502070f9a9a46d0b7b98285b",
+      "size": 187093,
+      "rawSize": 187093,
+      "storedExternally": null,
+      "externalStorage": null
+    },
+    "RCA100/cases/t068/traces.parquet": {
+      "oid": "58f92ea6b232edcb1d7734a04e0d771d300b72a1",
+      "size": 133,
+      "rawSize": 25205338,
+      "storedExternally": true,
+      "externalStorage": "lfs"
+    },
+    "RCA100/cases/t070/alerts.parquet": {
+      "oid": "4460f0ff1c8e8b3b4b4f9f334738132a0d8539e4",
+      "size": 130,
+      "rawSize": 27656,
+      "storedExternally": true,
+      "externalStorage": "lfs"
+    },
+    "RCA100/cases/t070/events.parquet": {
+      "oid": "bb62c1e7a3c52330bbf88e18d1e1d7271e183f5c",
+      "size": 130,
+      "rawSize": 11303,
+      "storedExternally": true,
+      "externalStorage": "lfs"
+    },
+    "RCA100/cases/t070/logs.parquet": {
+      "oid": "deb3e70ecacad0454562d347667c85d476368377",
+      "size": 133,
+      "rawSize": 11310103,
+      "storedExternally": true,
+      "externalStorage": "lfs"
+    },
+    "RCA100/cases/t070/metrics.parquet": {
+      "oid": "b5c80642c2106fb28bcbc54ea71461186278745a",
+      "size": 131,
+      "rawSize": 308090,
+      "storedExternally": true,
+      "externalStorage": "lfs"
+    },
+    "RCA100/cases/t070/task.json": {
+      "oid": "9cf6625f4dcf6ae933f05b4ee7139d65c7b4809d",
+      "size": 1352,
+      "rawSize": 1352,
+      "storedExternally": null,
+      "externalStorage": null
+    },
+    "RCA100/cases/t070/topology.json": {
+      "oid": "0caee441a63242fdb5e2f1170b75ff0d338c910c",
+      "size": 173301,
+      "rawSize": 173301,
+      "storedExternally": null,
+      "externalStorage": null
+    },
+    "RCA100/cases/t070/traces.parquet": {
+      "oid": "0a874bd70073162e54528d85061a81ba9d523b45",
+      "size": 133,
+      "rawSize": 24415877,
+      "storedExternally": true,
+      "externalStorage": "lfs"
+    },
+    "RCA100/cases/t071/alerts.parquet": {
+      "oid": "0e2cf6d3102f19f187e8883adb96c724d5ac9cc3",
+      "size": 130,
+      "rawSize": 28254,
+      "storedExternally": true,
+      "externalStorage": "lfs"
+    },
+    "RCA100/cases/t071/events.parquet": {
+      "oid": "ae2d1de20a3b5d67aaf8dc8f1605374da41643fb",
+      "size": 130,
+      "rawSize": 25695,
+      "storedExternally": true,
+      "externalStorage": "lfs"
+    },
+    "RCA100/cases/t071/logs.parquet": {
+      "oid": "28c6fb8ce8b6335d9e1132a4c11b56c83d6194ef",
+      "size": 132,
+      "rawSize": 6080074,
+      "storedExternally": true,
+      "externalStorage": "lfs"
+    },
+    "RCA100/cases/t071/metrics.parquet": {
+      "oid": "01fe05de4cc9ea47873919bc2b12e822bf52da9b",
+      "size": 131,
+      "rawSize": 358772,
+      "storedExternally": true,
+      "externalStorage": "lfs"
+    },
+    "RCA100/cases/t071/task.json": {
+      "oid": "14c497d3dee8a7a66e5438a51b7fbca0ce15dceb",
+      "size": 1314,
+      "rawSize": 1314,
+      "storedExternally": null,
+      "externalStorage": null
+    },
+    "RCA100/cases/t071/topology.json": {
+      "oid": "9464847ce7ffaf1300c25e65143b114efead74c6",
+      "size": 186042,
+      "rawSize": 186042,
+      "storedExternally": null,
+      "externalStorage": null
+    },
+    "RCA100/cases/t071/traces.parquet": {
+      "oid": "9d4d9fc9e0596de9a8526cd63645fe54f39a438a",
+      "size": 133,
+      "rawSize": 31121225,
+      "storedExternally": true,
+      "externalStorage": "lfs"
+    },
+    "RCA100/cases/t072/alerts.parquet": {
+      "oid": "85f28c8a095adb2fbcfac0dc237f29d03a3ea1d9",
+      "size": 130,
+      "rawSize": 25719,
+      "storedExternally": true,
+      "externalStorage": "lfs"
+    },
+    "RCA100/cases/t072/events.parquet": {
+      "oid": "715179c3e01e1e6b57ec0235d1ac3f42268ce6d0",
+      "size": 130,
+      "rawSize": 22495,
+      "storedExternally": true,
+      "externalStorage": "lfs"
+    },
+    "RCA100/cases/t072/logs.parquet": {
+      "oid": "6f54226fdb09d4c770e4e8570cea06dda55fb549",
+      "size": 132,
+      "rawSize": 8840387,
+      "storedExternally": true,
+      "externalStorage": "lfs"
+    },
+    "RCA100/cases/t072/metrics.parquet": {
+      "oid": "236da85b73e8a5118cac88bf199cb832df209ece",
+      "size": 131,
+      "rawSize": 347840,
+      "storedExternally": true,
+      "externalStorage": "lfs"
+    },
+    "RCA100/cases/t072/task.json": {
+      "oid": "86801488fe58b571f28129484b6d4b318f64248d",
+      "size": 1348,
+      "rawSize": 1348,
+      "storedExternally": null,
+      "externalStorage": null
+    },
+    "RCA100/cases/t072/topology.json": {
+      "oid": "b495a7a2f01244e3454a9bb87db60fa3fefd084d",
+      "size": 169062,
+      "rawSize": 169062,
+      "storedExternally": null,
+      "externalStorage": null
+    },
+    "RCA100/cases/t072/traces.parquet": {
+      "oid": "7afd6bcb2b89346958c82385864de1d775dd6de8",
+      "size": 133,
+      "rawSize": 16220599,
+      "storedExternally": true,
+      "externalStorage": "lfs"
+    },
+    "RCA100/cases/t075/alerts.parquet": {
+      "oid": "a58fd4ecbd627c4df149c29134a41592ac939d22",
+      "size": 130,
+      "rawSize": 24985,
+      "storedExternally": true,
+      "externalStorage": "lfs"
+    },
+    "RCA100/cases/t075/events.parquet": {
+      "oid": "841e4b857b83f36be6bec4ed8ff831f3e76185f7",
+      "size": 130,
+      "rawSize": 13576,
+      "storedExternally": true,
+      "externalStorage": "lfs"
+    },
+    "RCA100/cases/t075/logs.parquet": {
+      "oid": "7b1fd181e1943670cd64da3bd455b8b6b6ea2b89",
+      "size": 132,
+      "rawSize": 7846363,
+      "storedExternally": true,
+      "externalStorage": "lfs"
+    },
+    "RCA100/cases/t075/metrics.parquet": {
+      "oid": "601fe73fb77c088ad7bf2fe11e1ac12933404776",
+      "size": 131,
+      "rawSize": 351211,
+      "storedExternally": true,
+      "externalStorage": "lfs"
+    },
+    "RCA100/cases/t075/task.json": {
+      "oid": "5eaf1de5bd997ffa4aadfb92b021ff8286c5bbc3",
+      "size": 1379,
+      "rawSize": 1379,
+      "storedExternally": null,
+      "externalStorage": null
+    },
+    "RCA100/cases/t075/topology.json": {
+      "oid": "04857b10f5b5886eb6f87b9269d623162224c61c",
+      "size": 682156,
+      "rawSize": 682156,
+      "storedExternally": null,
+      "externalStorage": null
+    },
+    "RCA100/cases/t075/traces.parquet": {
+      "oid": "cb2e65c18db0b75420986ab227d93a0b03e3090f",
+      "size": 133,
+      "rawSize": 19480619,
+      "storedExternally": true,
+      "externalStorage": "lfs"
+    },
+    "RCA100/cases/t076/alerts.parquet": {
+      "oid": "c1b3ae8e6b9068d97f9155cfdfb44bc0a5bbf0fa",
+      "size": 130,
+      "rawSize": 24144,
+      "storedExternally": true,
+      "externalStorage": "lfs"
+    },
+    "RCA100/cases/t076/events.parquet": {
+      "oid": "80dff14a9160d50ff49d8fb1bb759f200ef92c54",
+      "size": 130,
+      "rawSize": 28868,
+      "storedExternally": true,
+      "externalStorage": "lfs"
+    },
+    "RCA100/cases/t076/logs.parquet": {
+      "oid": "a93b32a406d953d1bad0c73dc2c1be97ce1a09ae",
+      "size": 132,
+      "rawSize": 5962146,
+      "storedExternally": true,
+      "externalStorage": "lfs"
+    },
+    "RCA100/cases/t076/metrics.parquet": {
+      "oid": "d152dbb0ae074a31fada0f9d4febb8f822976b8f",
+      "size": 131,
+      "rawSize": 343082,
+      "storedExternally": true,
+      "externalStorage": "lfs"
+    },
+    "RCA100/cases/t076/task.json": {
+      "oid": "81f91fec4d8cbddd2fbaec97fbabc854f3badf8f",
+      "size": 1412,
+      "rawSize": 1412,
+      "storedExternally": null,
+      "externalStorage": null
+    },
+    "RCA100/cases/t076/topology.json": {
+      "oid": "77da92161071e3b12af3dd98fcf23a0c0d3a9633",
+      "size": 183308,
+      "rawSize": 183308,
+      "storedExternally": null,
+      "externalStorage": null
+    },
+    "RCA100/cases/t076/traces.parquet": {
+      "oid": "b0c8b5aa80a905e4b6f6d8e7cb15fc3b6ce05ce9",
+      "size": 133,
+      "rawSize": 26461202,
+      "storedExternally": true,
+      "externalStorage": "lfs"
+    },
+    "RCA100/cases/t077/alerts.parquet": {
+      "oid": "690552166f42b1ae490943d23de00211556787ee",
+      "size": 130,
+      "rawSize": 25991,
+      "storedExternally": true,
+      "externalStorage": "lfs"
+    },
+    "RCA100/cases/t077/events.parquet": {
+      "oid": "e8cec0d3df71f75c333cdaf7c1899b10d4f9013e",
+      "size": 130,
+      "rawSize": 13260,
+      "storedExternally": true,
+      "externalStorage": "lfs"
+    },
+    "RCA100/cases/t077/logs.parquet": {
+      "oid": "c3787b6e166e84b367f548d2de68ac7a35d6a06d",
+      "size": 132,
+      "rawSize": 9734287,
+      "storedExternally": true,
+      "externalStorage": "lfs"
+    },
+    "RCA100/cases/t077/metrics.parquet": {
+      "oid": "83a26e58ef11943c4323f2e6201a4763d94faa94",
+      "size": 131,
+      "rawSize": 350898,
+      "storedExternally": true,
+      "externalStorage": "lfs"
+    },
+    "RCA100/cases/t077/task.json": {
+      "oid": "cb64cebbe3e9f408c0109bd94f65c8bc1b0e1f83",
+      "size": 1288,
+      "rawSize": 1288,
+      "storedExternally": null,
+      "externalStorage": null
+    },
+    "RCA100/cases/t077/topology.json": {
+      "oid": "10a931668e2847e8911053b429b35451166f2d5b",
+      "size": 201331,
+      "rawSize": 201331,
+      "storedExternally": null,
+      "externalStorage": null
+    },
+    "RCA100/cases/t077/traces.parquet": {
+      "oid": "aa1d9576a82d1fe86d68776d099bf421c5433438",
+      "size": 133,
+      "rawSize": 31550793,
+      "storedExternally": true,
+      "externalStorage": "lfs"
+    },
+    "RCA100/cases/t078/alerts.parquet": {
+      "oid": "4f62d07575e7c0b525eb5597832def1b6ab88204",
+      "size": 130,
+      "rawSize": 25967,
+      "storedExternally": true,
+      "externalStorage": "lfs"
+    },
+    "RCA100/cases/t078/events.parquet": {
+      "oid": "22c2503ae6d86b8ea870f9c619dd55aaaa713199",
+      "size": 130,
+      "rawSize": 13022,
+      "storedExternally": true,
+      "externalStorage": "lfs"
+    },
+    "RCA100/cases/t078/logs.parquet": {
+      "oid": "71deeff9c48fd9757af626518fbb51cf1d041488",
+      "size": 132,
+      "rawSize": 6243183,
+      "storedExternally": true,
+      "externalStorage": "lfs"
+    },
+    "RCA100/cases/t078/metrics.parquet": {
+      "oid": "93c3db18a44f24cd9b520edf67f3864c6bb34e6b",
+      "size": 131,
+      "rawSize": 310390,
+      "storedExternally": true,
+      "externalStorage": "lfs"
+    },
+    "RCA100/cases/t078/task.json": {
+      "oid": "38c3c2f038db418f286811628124b86038d0a8ca",
+      "size": 1316,
+      "rawSize": 1316,
+      "storedExternally": null,
+      "externalStorage": null
+    },
+    "RCA100/cases/t078/topology.json": {
+      "oid": "db34474d5abaea2b8cd636ccffd2039912bbd4fe",
+      "size": 168057,
+      "rawSize": 168057,
+      "storedExternally": null,
+      "externalStorage": null
+    },
+    "RCA100/cases/t078/traces.parquet": {
+      "oid": "45549e4a763403ac37f4e7ff4d7e2404f89c2b33",
+      "size": 133,
+      "rawSize": 33781765,
+      "storedExternally": true,
+      "externalStorage": "lfs"
+    },
+    "RCA100/cases/t079/alerts.parquet": {
+      "oid": "a50ff461a5d77e5f4703be0cd3211280939ad407",
+      "size": 130,
+      "rawSize": 24841,
+      "storedExternally": true,
+      "externalStorage": "lfs"
+    },
+    "RCA100/cases/t079/events.parquet": {
+      "oid": "3fb937c672e1cb213e29411adc7c7d85d662543e",
+      "size": 130,
+      "rawSize": 36131,
+      "storedExternally": true,
+      "externalStorage": "lfs"
+    },
+    "RCA100/cases/t079/logs.parquet": {
+      "oid": "e9326737f4382fe2d233fc76f66322d62f8e9bd4",
+      "size": 132,
+      "rawSize": 8434724,
+      "storedExternally": true,
+      "externalStorage": "lfs"
+    },
+    "RCA100/cases/t079/metrics.parquet": {
+      "oid": "72ef7917e5065e7f80ca7b32a46778a5db263e9a",
+      "size": 131,
+      "rawSize": 344891,
+      "storedExternally": true,
+      "externalStorage": "lfs"
+    },
+    "RCA100/cases/t079/task.json": {
+      "oid": "d454861275d5adaa2d906a283ca3930473f2c983",
+      "size": 1378,
+      "rawSize": 1378,
+      "storedExternally": null,
+      "externalStorage": null
+    },
+    "RCA100/cases/t079/topology.json": {
+      "oid": "79a5b12496544a004daa81958a6dded8ac9b2c38",
+      "size": 222367,
+      "rawSize": 222367,
+      "storedExternally": null,
+      "externalStorage": null
+    },
+    "RCA100/cases/t079/traces.parquet": {
+      "oid": "e2b7414d35d56a655c78109a30773ac04f8f3bce",
+      "size": 133,
+      "rawSize": 18494549,
+      "storedExternally": true,
+      "externalStorage": "lfs"
+    },
+    "RCA100/cases/t081/alerts.parquet": {
+      "oid": "c319406f74f2f8ac6ae132dbf85360fb9c4f1c66",
+      "size": 130,
+      "rawSize": 23782,
+      "storedExternally": true,
+      "externalStorage": "lfs"
+    },
+    "RCA100/cases/t081/events.parquet": {
+      "oid": "ed0acbe64b57fcba0e115a4191c7587502dad083",
+      "size": 130,
+      "rawSize": 17581,
+      "storedExternally": true,
+      "externalStorage": "lfs"
+    },
+    "RCA100/cases/t081/logs.parquet": {
+      "oid": "6324d8ba97459e10f37791d46d1a3473c60bdf57",
+      "size": 132,
+      "rawSize": 7816753,
+      "storedExternally": true,
+      "externalStorage": "lfs"
+    },
+    "RCA100/cases/t081/metrics.parquet": {
+      "oid": "d55782fbaef28d08c4c0cfe2b16184d05db19fb1",
+      "size": 131,
+      "rawSize": 330840,
+      "storedExternally": true,
+      "externalStorage": "lfs"
+    },
+    "RCA100/cases/t081/task.json": {
+      "oid": "020486c9410383796b7e8d5320816eef534e2550",
+      "size": 1373,
+      "rawSize": 1373,
+      "storedExternally": null,
+      "externalStorage": null
+    },
+    "RCA100/cases/t081/topology.json": {
+      "oid": "2df2f0bee80fc1173f8eacc17f70dd11fc0c383b",
+      "size": 183178,
+      "rawSize": 183178,
+      "storedExternally": null,
+      "externalStorage": null
+    },
+    "RCA100/cases/t081/traces.parquet": {
+      "oid": "75b2bec9517766c8458389265692d7fe8f29936e",
+      "size": 133,
+      "rawSize": 26786629,
+      "storedExternally": true,
+      "externalStorage": "lfs"
+    },
+    "RCA100/cases/t083/alerts.parquet": {
+      "oid": "884448d41abb269613e2199dffa68da9b9ae40b3",
+      "size": 130,
+      "rawSize": 25972,
+      "storedExternally": true,
+      "externalStorage": "lfs"
+    },
+    "RCA100/cases/t083/events.parquet": {
+      "oid": "2afb7aac409f1a713ecd1b66e536442d99d56b5f",
+      "size": 130,
+      "rawSize": 13774,
+      "storedExternally": true,
+      "externalStorage": "lfs"
+    },
+    "RCA100/cases/t083/logs.parquet": {
+      "oid": "f1828264a88dc26546937f6e34dd50af2f85da61",
+      "size": 133,
+      "rawSize": 10782217,
+      "storedExternally": true,
+      "externalStorage": "lfs"
+    },
+    "RCA100/cases/t083/metrics.parquet": {
+      "oid": "3b32fc2a40582a671a5d949ac0539ffb2e5bf69a",
+      "size": 131,
+      "rawSize": 345671,
+      "storedExternally": true,
+      "externalStorage": "lfs"
+    },
+    "RCA100/cases/t083/task.json": {
+      "oid": "4a8d8fdd9f8ed8a7e68d9f6afc826ca03184ac7d",
+      "size": 1287,
+      "rawSize": 1287,
+      "storedExternally": null,
+      "externalStorage": null
+    },
+    "RCA100/cases/t083/topology.json": {
+      "oid": "77cce202231fb438682a4327d34223941ede3ee4",
+      "size": 178978,
+      "rawSize": 178978,
+      "storedExternally": null,
+      "externalStorage": null
+    },
+    "RCA100/cases/t083/traces.parquet": {
+      "oid": "386447d71bd5abb1b65309d10c62812f0200055c",
+      "size": 133,
+      "rawSize": 34170285,
+      "storedExternally": true,
+      "externalStorage": "lfs"
+    },
+    "RCA100/cases/t084/alerts.parquet": {
+      "oid": "42b672e1bb1667197854d65cc5c06f1dfd2d506e",
+      "size": 130,
+      "rawSize": 25938,
+      "storedExternally": true,
+      "externalStorage": "lfs"
+    },
+    "RCA100/cases/t084/events.parquet": {
+      "oid": "58a8f1c7625df3458a3c93ede804047f29bbec6f",
+      "size": 130,
+      "rawSize": 44338,
+      "storedExternally": true,
+      "externalStorage": "lfs"
+    },
+    "RCA100/cases/t084/logs.parquet": {
+      "oid": "531b109f7a44d87b536f8f0dd02603831506859f",
+      "size": 132,
+      "rawSize": 5757343,
+      "storedExternally": true,
+      "externalStorage": "lfs"
+    },
+    "RCA100/cases/t084/metrics.parquet": {
+      "oid": "bc0e0d464d1ca6c99393422b1df829891156510d",
+      "size": 131,
+      "rawSize": 379896,
+      "storedExternally": true,
+      "externalStorage": "lfs"
+    },
+    "RCA100/cases/t084/task.json": {
+      "oid": "db0e3e6ec0d8825c4954abf9ad25cfea969a2350",
+      "size": 1403,
+      "rawSize": 1403,
+      "storedExternally": null,
+      "externalStorage": null
+    },
+    "RCA100/cases/t084/topology.json": {
+      "oid": "542cf6dbc72122ddd0e1fc68f0dc1dcf5309714d",
+      "size": 281763,
+      "rawSize": 281763,
+      "storedExternally": null,
+      "externalStorage": null
+    },
+    "RCA100/cases/t084/traces.parquet": {
+      "oid": "2481a6437b7e71a4241b0a394a089745a8fcde38",
+      "size": 133,
+      "rawSize": 14432053,
+      "storedExternally": true,
+      "externalStorage": "lfs"
+    },
+    "RCA100/cases/t085/alerts.parquet": {
+      "oid": "8300ea57053d44e739736210fa0a68dcebd76523",
+      "size": 130,
+      "rawSize": 24976,
+      "storedExternally": true,
+      "externalStorage": "lfs"
+    },
+    "RCA100/cases/t085/events.parquet": {
+      "oid": "6214cbd5891f4b3495154fcdf4191330bf2b0840",
+      "size": 130,
+      "rawSize": 25187,
+      "storedExternally": true,
+      "externalStorage": "lfs"
+    },
+    "RCA100/cases/t085/logs.parquet": {
+      "oid": "dade3654e6fea82958f86744ca8f4be4b82be53c",
+      "size": 132,
+      "rawSize": 5942065,
+      "storedExternally": true,
+      "externalStorage": "lfs"
+    },
+    "RCA100/cases/t085/metrics.parquet": {
+      "oid": "af593852f7cfabcab99f4558dc3f5d05bac49b16",
+      "size": 131,
+      "rawSize": 335567,
+      "storedExternally": true,
+      "externalStorage": "lfs"
+    },
+    "RCA100/cases/t085/task.json": {
+      "oid": "ea4fcba9e95edb7b4a50a89eaf7e219d5363b1c0",
+      "size": 1382,
+      "rawSize": 1382,
+      "storedExternally": null,
+      "externalStorage": null
+    },
+    "RCA100/cases/t085/topology.json": {
+      "oid": "681445f8572357d75eca8dd162e4f13fac4b5585",
+      "size": 196705,
+      "rawSize": 196705,
+      "storedExternally": null,
+      "externalStorage": null
+    },
+    "RCA100/cases/t085/traces.parquet": {
+      "oid": "7e5a8d7a0150cfe0290d85f13d5a79276d9ecd31",
+      "size": 133,
+      "rawSize": 19053629,
+      "storedExternally": true,
+      "externalStorage": "lfs"
+    },
+    "RCA100/cases/t086/alerts.parquet": {
+      "oid": "ae63a3f61c8e70256a8cfaf2d6a90a536ba1b605",
+      "size": 130,
+      "rawSize": 26801,
+      "storedExternally": true,
+      "externalStorage": "lfs"
+    },
+    "RCA100/cases/t086/events.parquet": {
+      "oid": "ae2d1de20a3b5d67aaf8dc8f1605374da41643fb",
+      "size": 130,
+      "rawSize": 25695,
+      "storedExternally": true,
+      "externalStorage": "lfs"
+    },
+    "RCA100/cases/t086/logs.parquet": {
+      "oid": "9505a9752d19cd2de828fdf96ec4b2b0d2c179bc",
+      "size": 132,
+      "rawSize": 8841411,
+      "storedExternally": true,
+      "externalStorage": "lfs"
+    },
+    "RCA100/cases/t086/metrics.parquet": {
+      "oid": "9757edddd518773048f1911fce3cc0c712b34fe8",
+      "size": 131,
+      "rawSize": 360537,
+      "storedExternally": true,
+      "externalStorage": "lfs"
+    },
+    "RCA100/cases/t086/task.json": {
+      "oid": "63638b462a50fc7c21125706e8165567b2dda247",
+      "size": 1338,
+      "rawSize": 1338,
+      "storedExternally": null,
+      "externalStorage": null
+    },
+    "RCA100/cases/t086/topology.json": {
+      "oid": "44bcf633d0b85041a841488223565be0bfcac2cb",
+      "size": 186042,
+      "rawSize": 186042,
+      "storedExternally": null,
+      "externalStorage": null
+    },
+    "RCA100/cases/t086/traces.parquet": {
+      "oid": "689e6ba3c466809e18a7f0e672cc6055415b1f2d",
+      "size": 133,
+      "rawSize": 13039395,
+      "storedExternally": true,
+      "externalStorage": "lfs"
+    },
+    "RCA100/cases/t088/alerts.parquet": {
+      "oid": "92618c1f7df811150e6f1136274dfe03f673ddb6",
+      "size": 130,
+      "rawSize": 26058,
+      "storedExternally": true,
+      "externalStorage": "lfs"
+    },
+    "RCA100/cases/t088/events.parquet": {
+      "oid": "06606bc69b750214074a65d0115e6ad45c75a2d1",
+      "size": 130,
+      "rawSize": 28497,
+      "storedExternally": true,
+      "externalStorage": "lfs"
+    },
+    "RCA100/cases/t088/logs.parquet": {
+      "oid": "8dc70032a869b9f608f0af6e5cca007efc5e662d",
+      "size": 132,
+      "rawSize": 9730655,
+      "storedExternally": true,
+      "externalStorage": "lfs"
+    },
+    "RCA100/cases/t088/metrics.parquet": {
+      "oid": "85d9d896d9a562e276136c3967a25146b2dd3f52",
+      "size": 131,
+      "rawSize": 348072,
+      "storedExternally": true,
+      "externalStorage": "lfs"
+    },
+    "RCA100/cases/t088/task.json": {
+      "oid": "780f60e007ecd183a12f8b62a2c7fdeeebddac01",
+      "size": 1403,
+      "rawSize": 1403,
+      "storedExternally": null,
+      "externalStorage": null
+    },
+    "RCA100/cases/t088/topology.json": {
+      "oid": "4eb6428f65c67898f7bc0ef715f5bbbadd1ee7d1",
+      "size": 189309,
+      "rawSize": 189309,
+      "storedExternally": null,
+      "externalStorage": null
+    },
+    "RCA100/cases/t088/traces.parquet": {
+      "oid": "d65bdfaaa2f70b03622473187f0377a68b184e65",
+      "size": 133,
+      "rawSize": 17845380,
+      "storedExternally": true,
+      "externalStorage": "lfs"
+    },
+    "RCA100/cases/t089/alerts.parquet": {
+      "oid": "953fa7600106b83e96f2111dd9b491daf6f4ceeb",
+      "size": 130,
+      "rawSize": 23962,
+      "storedExternally": true,
+      "externalStorage": "lfs"
+    },
+    "RCA100/cases/t089/events.parquet": {
+      "oid": "ce96d2699d976f58503ce3b56e80b81ec70690d7",
+      "size": 130,
+      "rawSize": 25733,
+      "storedExternally": true,
+      "externalStorage": "lfs"
+    },
+    "RCA100/cases/t089/logs.parquet": {
+      "oid": "fd17427173766b521f9474300ce213aec6632197",
+      "size": 132,
+      "rawSize": 6218866,
+      "storedExternally": true,
+      "externalStorage": "lfs"
+    },
+    "RCA100/cases/t089/metrics.parquet": {
+      "oid": "a4abfee8c2cde88ee46377b172d7e63ee88ef855",
+      "size": 131,
+      "rawSize": 349597,
+      "storedExternally": true,
+      "externalStorage": "lfs"
+    },
+    "RCA100/cases/t089/task.json": {
+      "oid": "c5c879749353b27222b81d8c4eed71edd3d83275",
+      "size": 1361,
+      "rawSize": 1361,
+      "storedExternally": null,
+      "externalStorage": null
+    },
+    "RCA100/cases/t089/topology.json": {
+      "oid": "b4b084cb3dd93d5c6342e8d345e40e2c9041283d",
+      "size": 198601,
+      "rawSize": 198601,
+      "storedExternally": null,
+      "externalStorage": null
+    },
+    "RCA100/cases/t089/traces.parquet": {
+      "oid": "07d41e710ce4ad494e195ac2c7a55b6dd55476d3",
+      "size": 133,
+      "rawSize": 25915572,
+      "storedExternally": true,
+      "externalStorage": "lfs"
+    },
+    "RCA100/cases/t093/alerts.parquet": {
+      "oid": "07e50eaa983b314e05130af2cbf0311f0bbd155f",
+      "size": 130,
+      "rawSize": 25383,
+      "storedExternally": true,
+      "externalStorage": "lfs"
+    },
+    "RCA100/cases/t093/events.parquet": {
+      "oid": "f3c6cadbff4f46a06a0385894641f8c85bd347b2",
+      "size": 130,
+      "rawSize": 26916,
+      "storedExternally": true,
+      "externalStorage": "lfs"
+    },
+    "RCA100/cases/t093/logs.parquet": {
+      "oid": "d8acfbcd9277b01ac76892ee7feb677afd6ac83e",
+      "size": 132,
+      "rawSize": 6756034,
+      "storedExternally": true,
+      "externalStorage": "lfs"
+    },
+    "RCA100/cases/t093/metrics.parquet": {
+      "oid": "12e72cf42c88a799ad95477bdfab34129deff157",
+      "size": 131,
+      "rawSize": 373606,
+      "storedExternally": true,
+      "externalStorage": "lfs"
+    },
+    "RCA100/cases/t093/task.json": {
+      "oid": "f8e3c590c413d8ef0ba2b9d7b9314d2e325ec6cb",
+      "size": 1338,
+      "rawSize": 1338,
+      "storedExternally": null,
+      "externalStorage": null
+    },
+    "RCA100/cases/t093/topology.json": {
+      "oid": "14ab07abb4929c0dfedfd1126b967c08fccdec44",
+      "size": 186042,
+      "rawSize": 186042,
+      "storedExternally": null,
+      "externalStorage": null
+    },
+    "RCA100/cases/t093/traces.parquet": {
+      "oid": "40d2f93b2fb538462780f05cc4e0967ce5a1a8f2",
+      "size": 133,
+      "rawSize": 23261195,
+      "storedExternally": true,
+      "externalStorage": "lfs"
+    },
+    "RCA100/cases/t094/alerts.parquet": {
+      "oid": "be09b0fb667d2b9716bcfe735de5784a3c46f4b5",
+      "size": 130,
+      "rawSize": 29701,
+      "storedExternally": true,
+      "externalStorage": "lfs"
+    },
+    "RCA100/cases/t094/events.parquet": {
+      "oid": "328b62e50def41fbb73dfd07fccafa23dd5e1c86",
+      "size": 130,
+      "rawSize": 21637,
+      "storedExternally": true,
+      "externalStorage": "lfs"
+    },
+    "RCA100/cases/t094/logs.parquet": {
+      "oid": "50a3e6e9700fdd3c1c613878a96fe2ff0b47d6b3",
+      "size": 132,
+      "rawSize": 5391229,
+      "storedExternally": true,
+      "externalStorage": "lfs"
+    },
+    "RCA100/cases/t094/metrics.parquet": {
+      "oid": "abc6d2ac1a816ab977272ab013108da7132ba2f0",
+      "size": 131,
+      "rawSize": 342067,
+      "storedExternally": true,
+      "externalStorage": "lfs"
+    },
+    "RCA100/cases/t094/task.json": {
+      "oid": "3e389dbafbfc62ec588a27760dcd24411bc16872",
+      "size": 1366,
+      "rawSize": 1366,
+      "storedExternally": null,
+      "externalStorage": null
+    },
+    "RCA100/cases/t094/topology.json": {
+      "oid": "f7129f4d8dbae5703b54979dc90ccf4a091aedf3",
+      "size": 170259,
+      "rawSize": 170259,
+      "storedExternally": null,
+      "externalStorage": null
+    },
+    "RCA100/cases/t094/traces.parquet": {
+      "oid": "fcae8459f64f6ad3ad170c7d4969490f1c6ba35a",
+      "size": 133,
+      "rawSize": 16464017,
+      "storedExternally": true,
+      "externalStorage": "lfs"
+    },
+    "RCA100/cases/t095/alerts.parquet": {
+      "oid": "8be297a487b76b747dc8dcec2b0aad2531d79240",
+      "size": 130,
+      "rawSize": 25093,
+      "storedExternally": true,
+      "externalStorage": "lfs"
+    },
+    "RCA100/cases/t095/events.parquet": {
+      "oid": "d9c4e9c5b2bca622fa20ec19f76acc97627eca8c",
+      "size": 130,
+      "rawSize": 18999,
+      "storedExternally": true,
+      "externalStorage": "lfs"
+    },
+    "RCA100/cases/t095/logs.parquet": {
+      "oid": "4c04ed4ba087d15898f384b2768203449116776d",
+      "size": 132,
+      "rawSize": 7779505,
+      "storedExternally": true,
+      "externalStorage": "lfs"
+    },
+    "RCA100/cases/t095/metrics.parquet": {
+      "oid": "da85ea554e281e99a4887881249ef12a640206aa",
+      "size": 131,
+      "rawSize": 380207,
+      "storedExternally": true,
+      "externalStorage": "lfs"
+    },
+    "RCA100/cases/t095/task.json": {
+      "oid": "6c12a4a5f67c1b54648a39083b9e6ed63e8b00fa",
+      "size": 1465,
+      "rawSize": 1465,
+      "storedExternally": null,
+      "externalStorage": null
+    },
+    "RCA100/cases/t095/topology.json": {
+      "oid": "c4100d685e3efe5a1b513914a03a3d160b87ff72",
+      "size": 193187,
+      "rawSize": 193187,
+      "storedExternally": null,
+      "externalStorage": null
+    },
+    "RCA100/cases/t095/traces.parquet": {
+      "oid": "ff3b1af94f57e3064cf16b0fd7a736353b26c744",
+      "size": 133,
+      "rawSize": 31297369,
+      "storedExternally": true,
+      "externalStorage": "lfs"
+    },
+    "RCA100/cases/t096/alerts.parquet": {
+      "oid": "ac059fff18272ee022d2690ce0cdbce52f8c7b14",
+      "size": 130,
+      "rawSize": 28776,
+      "storedExternally": true,
+      "externalStorage": "lfs"
+    },
+    "RCA100/cases/t096/events.parquet": {
+      "oid": "59a4b23021e94e90e7b05417d54218d5925fa507",
+      "size": 130,
+      "rawSize": 21871,
+      "storedExternally": true,
+      "externalStorage": "lfs"
+    },
+    "RCA100/cases/t096/logs.parquet": {
+      "oid": "78520b020c185fd3f2eec348765ae16dd48feded",
+      "size": 132,
+      "rawSize": 6577151,
+      "storedExternally": true,
+      "externalStorage": "lfs"
+    },
+    "RCA100/cases/t096/metrics.parquet": {
+      "oid": "1f1d721e7c88533111021ae74bde45aa3eea7601",
+      "size": 131,
+      "rawSize": 355519,
+      "storedExternally": true,
+      "externalStorage": "lfs"
+    },
+    "RCA100/cases/t096/task.json": {
+      "oid": "3f2b382990e6276d32e2b6156dde1e39635b5ae1",
+      "size": 1396,
+      "rawSize": 1396,
+      "storedExternally": null,
+      "externalStorage": null
+    },
+    "RCA100/cases/t096/topology.json": {
+      "oid": "fdf729a173aec4a63f794ea3827d0468d4152958",
+      "size": 181654,
+      "rawSize": 181654,
+      "storedExternally": null,
+      "externalStorage": null
+    },
+    "RCA100/cases/t096/traces.parquet": {
+      "oid": "afe25366dd402cc3136e3a673ce4800716116d62",
+      "size": 133,
+      "rawSize": 31197074,
+      "storedExternally": true,
+      "externalStorage": "lfs"
+    },
+    "RCA100/cases/t097/alerts.parquet": {
+      "oid": "4ea26754f98b783883bafa61c69f96dc23c04426",
+      "size": 130,
+      "rawSize": 23899,
+      "storedExternally": true,
+      "externalStorage": "lfs"
+    },
+    "RCA100/cases/t097/events.parquet": {
+      "oid": "b834e6903d9754bdd4d7f3abf4389e8af62bc73c",
+      "size": 130,
+      "rawSize": 16682,
+      "storedExternally": true,
+      "externalStorage": "lfs"
+    },
+    "RCA100/cases/t097/logs.parquet": {
+      "oid": "24a05af42e8123843a35ae2aee3caf45615f9df7",
+      "size": 133,
+      "rawSize": 12626902,
+      "storedExternally": true,
+      "externalStorage": "lfs"
+    },
+    "RCA100/cases/t097/metrics.parquet": {
+      "oid": "57a868d4ba5afe0bae35b2da48458c11174edecd",
+      "size": 131,
+      "rawSize": 325840,
+      "storedExternally": true,
+      "externalStorage": "lfs"
+    },
+    "RCA100/cases/t097/task.json": {
+      "oid": "d9827479cea04ce9f25b6314ff61fd0829e7639d",
+      "size": 1422,
+      "rawSize": 1422,
+      "storedExternally": null,
+      "externalStorage": null
+    },
+    "RCA100/cases/t097/topology.json": {
+      "oid": "014acb3ca13aad74569fa54d429fa1a10a088c91",
+      "size": 174168,
+      "rawSize": 174168,
+      "storedExternally": null,
+      "externalStorage": null
+    },
+    "RCA100/cases/t097/traces.parquet": {
+      "oid": "0fa777b39cc9dcd1ec000461c2c79c2deee791e9",
+      "size": 133,
+      "rawSize": 37725218,
+      "storedExternally": true,
+      "externalStorage": "lfs"
+    },
+    "RCA100/cases/t099/alerts.parquet": {
+      "oid": "c1f8cc9c3f8dbe656b6140d0f781d1e24174f974",
+      "size": 130,
+      "rawSize": 25923,
+      "storedExternally": true,
+      "externalStorage": "lfs"
+    },
+    "RCA100/cases/t099/events.parquet": {
+      "oid": "4892ce70dcfa307d5e157e9c8f7f07eeb2029a23",
+      "size": 130,
+      "rawSize": 16508,
+      "storedExternally": true,
+      "externalStorage": "lfs"
+    },
+    "RCA100/cases/t099/logs.parquet": {
+      "oid": "c04fe6e51c6cc542b2900c3f175172ebb0c9cca1",
+      "size": 132,
+      "rawSize": 9917961,
+      "storedExternally": true,
+      "externalStorage": "lfs"
+    },
+    "RCA100/cases/t099/metrics.parquet": {
+      "oid": "655f95d971a76aca594f4cef2a5df62e7187073e",
+      "size": 131,
+      "rawSize": 354507,
+      "storedExternally": true,
+      "externalStorage": "lfs"
+    },
+    "RCA100/cases/t099/task.json": {
+      "oid": "5879008597a5fe551db83d97dae7fa19d145bf28",
+      "size": 1308,
+      "rawSize": 1308,
+      "storedExternally": null,
+      "externalStorage": null
+    },
+    "RCA100/cases/t099/topology.json": {
+      "oid": "b9dc34ca44c4719ba6b561a7d5172449233ed4d5",
+      "size": 182254,
+      "rawSize": 182254,
+      "storedExternally": null,
+      "externalStorage": null
+    },
+    "RCA100/cases/t099/traces.parquet": {
+      "oid": "76b269e5a3103c6c976e0c68d1c24aaa4cc7f629",
+      "size": 133,
+      "rawSize": 32263273,
+      "storedExternally": true,
+      "externalStorage": "lfs"
+    },
+    "RCA100/cases/t100/alerts.parquet": {
+      "oid": "24bb4a98e3649f233c98af2df95c496e4582f6f5",
+      "size": 130,
+      "rawSize": 26886,
+      "storedExternally": true,
+      "externalStorage": "lfs"
+    },
+    "RCA100/cases/t100/events.parquet": {
+      "oid": "f83a465d2e039963f17316f15dc3c759993a34ff",
+      "size": 130,
+      "rawSize": 15950,
+      "storedExternally": true,
+      "externalStorage": "lfs"
+    },
+    "RCA100/cases/t100/logs.parquet": {
+      "oid": "bf966d7458a64a48ae8ae4832df87d19ce5426cc",
+      "size": 132,
+      "rawSize": 9914944,
+      "storedExternally": true,
+      "externalStorage": "lfs"
+    },
+    "RCA100/cases/t100/metrics.parquet": {
+      "oid": "a19b89c74a2b1caafc4aef7adb51660fad5457f8",
+      "size": 131,
+      "rawSize": 313212,
+      "storedExternally": true,
+      "externalStorage": "lfs"
+    },
+    "RCA100/cases/t100/task.json": {
+      "oid": "055c84f64baf14b7c3ff95f53c12fecf0c8e629f",
+      "size": 1316,
+      "rawSize": 1316,
+      "storedExternally": null,
+      "externalStorage": null
+    },
+    "RCA100/cases/t100/topology.json": {
+      "oid": "ca6efd4385426136a46611ed91c64d7bf5477da2",
+      "size": 170403,
+      "rawSize": 170403,
+      "storedExternally": null,
+      "externalStorage": null
+    },
+    "RCA100/cases/t100/traces.parquet": {
+      "oid": "e8229348441e806805b4c0813d86fb724a76750b",
+      "size": 133,
+      "rawSize": 34174028,
+      "storedExternally": true,
+      "externalStorage": "lfs"
+    },
+    "RCA100/cases/t101/alerts.parquet": {
+      "oid": "f860068a1835585044a0d390aadbc78baf8d8815",
+      "size": 130,
+      "rawSize": 24991,
+      "storedExternally": true,
+      "externalStorage": "lfs"
+    },
+    "RCA100/cases/t101/events.parquet": {
+      "oid": "06606bc69b750214074a65d0115e6ad45c75a2d1",
+      "size": 130,
+      "rawSize": 28497,
+      "storedExternally": true,
+      "externalStorage": "lfs"
+    },
+    "RCA100/cases/t101/logs.parquet": {
+      "oid": "c76f2d61d9d15754b98fa4646e83f1ab0bdeaa60",
+      "size": 132,
+      "rawSize": 6805355,
+      "storedExternally": true,
+      "externalStorage": "lfs"
+    },
+    "RCA100/cases/t101/metrics.parquet": {
+      "oid": "c460b4d4661f2b7b808ed5e25fb3a91e13a5d464",
+      "size": 131,
+      "rawSize": 343435,
+      "storedExternally": true,
+      "externalStorage": "lfs"
+    },
+    "RCA100/cases/t101/task.json": {
+      "oid": "037855edbc87f3cf932c879ba97879cfbd142257",
+      "size": 1418,
+      "rawSize": 1418,
+      "storedExternally": null,
+      "externalStorage": null
+    },
+    "RCA100/cases/t101/topology.json": {
+      "oid": "f7f97057ddc010e2c57cbf4baf07f91f75128a54",
+      "size": 189309,
+      "rawSize": 189309,
+      "storedExternally": null,
+      "externalStorage": null
+    },
+    "RCA100/cases/t101/traces.parquet": {
+      "oid": "724b14f23c923a315356a96273969bda98c27b76",
+      "size": 133,
+      "rawSize": 23090730,
+      "storedExternally": true,
+      "externalStorage": "lfs"
+    },
+    "RCA100/cases/t102/alerts.parquet": {
+      "oid": "88c644a36be367e06d3ae865700bee6969b4b7d7",
+      "size": 130,
+      "rawSize": 28327,
+      "storedExternally": true,
+      "externalStorage": "lfs"
+    },
+    "RCA100/cases/t102/events.parquet": {
+      "oid": "b61235e027f161f1f0c6ce477fd5852cc9a306c2",
+      "size": 130,
+      "rawSize": 26255,
+      "storedExternally": true,
+      "externalStorage": "lfs"
+    },
+    "RCA100/cases/t102/logs.parquet": {
+      "oid": "3f9838f2d71024202ea58fd4f2ebfecc5ce92b87",
+      "size": 132,
+      "rawSize": 8635323,
+      "storedExternally": true,
+      "externalStorage": "lfs"
+    },
+    "RCA100/cases/t102/metrics.parquet": {
+      "oid": "aad29eb3617786054b711401af99721261a4b1c5",
+      "size": 131,
+      "rawSize": 365987,
+      "storedExternally": true,
+      "externalStorage": "lfs"
+    },
+    "RCA100/cases/t102/task.json": {
+      "oid": "344c60bd847c3602d2d3cd7efc0d5a89dad6cea0",
+      "size": 1355,
+      "rawSize": 1355,
+      "storedExternally": null,
+      "externalStorage": null
+    },
+    "RCA100/cases/t102/topology.json": {
+      "oid": "f2b029bd364169336af86bf902724415c450318c",
+      "size": 187093,
+      "rawSize": 187093,
+      "storedExternally": null,
+      "externalStorage": null
+    },
+    "RCA100/cases/t102/traces.parquet": {
+      "oid": "7465d2733e4e7377cfd5b9e95bdc1df38a2c3bfd",
+      "size": 133,
+      "rawSize": 30920051,
+      "storedExternally": true,
+      "externalStorage": "lfs"
+    },
+    "RCA100/cases/t103/alerts.parquet": {
+      "oid": "4e2cd4f955c7dee89599280a52e4f20df84792d0",
+      "size": 130,
+      "rawSize": 25103,
+      "storedExternally": true,
+      "externalStorage": "lfs"
+    },
+    "RCA100/cases/t103/events.parquet": {
+      "oid": "6b2ffbceaa59bd9915beccd841212410810d3d2b",
+      "size": 130,
+      "rawSize": 39874,
+      "storedExternally": true,
+      "externalStorage": "lfs"
+    },
+    "RCA100/cases/t103/logs.parquet": {
+      "oid": "0d0353222735f0d5cc6cc3dc72ee1f0fe39d7302",
+      "size": 132,
+      "rawSize": 7946316,
+      "storedExternally": true,
+      "externalStorage": "lfs"
+    },
+    "RCA100/cases/t103/metrics.parquet": {
+      "oid": "590482dd29bfd4c0aae52ae7d4079f3f187ca384",
+      "size": 131,
+      "rawSize": 357961,
+      "storedExternally": true,
+      "externalStorage": "lfs"
+    },
+    "RCA100/cases/t103/task.json": {
+      "oid": "c4a7205cd676d4483235722810e9d6d14b813902",
+      "size": 1433,
+      "rawSize": 1433,
+      "storedExternally": null,
+      "externalStorage": null
+    },
+    "RCA100/cases/t103/topology.json": {
+      "oid": "51682cbbc5675f65b9c16e14351adcfc404f75b7",
+      "size": 198252,
+      "rawSize": 198252,
+      "storedExternally": null,
+      "externalStorage": null
+    },
+    "RCA100/cases/t103/traces.parquet": {
+      "oid": "7696b2f925dc43c3e5e680a16519b1bba9bf80df",
+      "size": 133,
+      "rawSize": 19171184,
+      "storedExternally": true,
+      "externalStorage": "lfs"
+    }
+  },
+  "receipts": [
+    {
+      "query_sha256": "150a0715acca7798a207bbd69bba01f714c4df44dec7b15d64e9c44d1c2fb462",
+      "bytes": 1459,
+      "sha256": "1f1c5c50532877e2b84c804e5586762f76ac88a56cf89961c5aa461cc1680039"
+    },
+    {
+      "query_sha256": "1fc546b929030285d55677ccfe9a31d8e0ad22438b78df71c87b7a51755563cd",
+      "bytes": 7287,
+      "sha256": "56bf69a42951382b0a07b2b378d3af9cd5dda8f45dc53ea738c7ebbbc2689752"
+    },
+    {
+      "query_sha256": "f037487f61d86c9502a673aa3dab7fc7a38a1ac867d505f667773a95855b7393",
+      "bytes": 1459,
+      "sha256": "5f8cfcb0b374fa1ef54b881c4213e9c1d679d0898cb8f610d1209ee4cffe37c0"
+    },
+    {
+      "query_sha256": "c74863b02a4ba819cc3fd35e72d7695d68d0484269c0c11c3f0bfd79fdf63bb6",
+      "bytes": 7289,
+      "sha256": "ae95189e462b67f98f551ef2915e48f61ea0b1539c5a1a77851f664ff5d895a4"
+    },
+    {
+      "query_sha256": "808334459e591891ce5fdb232ad5cbe2b7608a1efc56a2188d0bf9a279f3d806",
+      "bytes": 1459,
+      "sha256": "1565c8c06f3ebbabfe8843a1426ed2916bc384f7b6c77282354b545df064c82d"
+    },
+    {
+      "query_sha256": "124f4c66270132cf009efb70c9318cb6d1259927770aac78f54b7c1492e9b7b0",
+      "bytes": 7287,
+      "sha256": "7808bc02558f9605f9059e838237ad2cfa449df521565768bbe3d5350a0a1c87"
+    },
+    {
+      "query_sha256": "704e2b3d13791d22b51e06ef464db7b50a5c72c327636ed2cee8df2dab4f0478",
+      "bytes": 1459,
+      "sha256": "7a7d7911aaa1185bdca14956bc5de3c8272fef765b019f6d347c51e86504f054"
+    },
+    {
+      "query_sha256": "42ed5c2c59b0680f6efe56f52443c9d258aafcf4cb7eeba58c38d31b11976d9e",
+      "bytes": 7289,
+      "sha256": "d84d5b6179b4f06aa4b84b456dc67cc5cf30aacd4305c479c4481b50291afbb7"
+    },
+    {
+      "query_sha256": "645fdea793f2834ec12dbda19da05be7ad4cf6ae0cfe772bfb95389df2575302",
+      "bytes": 1459,
+      "sha256": "f292b463d9fd1e86f4c0ab8e81a3902c1ffb21fe35cabfdf4ecfe63e484ee87f"
+    },
+    {
+      "query_sha256": "37cd62dfd028df51fd27b0ffe8c39682cfdc34917d083d428a20892927528e28",
+      "bytes": 7288,
+      "sha256": "b4b34893c90fdba5b9219f33e5784b4d665463e171b4c49ca93d71a3a6bd4307"
+    },
+    {
+      "query_sha256": "72bf35598a89bfc3a483f886377ca65b1b505f0be27d7ead2f1f314c1efa2cda",
+      "bytes": 1459,
+      "sha256": "a26830ab9c3874e910661c75449c465fc27dcb8ed75b14dc37a183eb45f7636a"
+    },
+    {
+      "query_sha256": "3bf23015ba484924267f9b6aa3ea57c4393d0aa9c9d7a435b6e8a4e34de1f37e",
+      "bytes": 7287,
+      "sha256": "665ede00f04380e04242a071c2c0ae55bcfaf28409120049a8d4e903ffee6423"
+    },
+    {
+      "query_sha256": "bd7b0a52ca1f79b927b01f4d1810546162600607b5eec3dd57475de7d0487759",
+      "bytes": 1459,
+      "sha256": "cf6e5b65f4a17608dfb90411d8ad11f7b8b547d8998626452dcbea8261424bcb"
+    },
+    {
+      "query_sha256": "e16d6d330202da9b747c6b61d74a7bc1b2a5955671a6e3b15dcc30462b2d85ec",
+      "bytes": 7287,
+      "sha256": "2a71f89aa68aaa933172e239b47421d0b305c10b07a2deecb2388bd8e811d3e5"
+    },
+    {
+      "query_sha256": "0ba524d6504a9ef83baa7e401c8a33490333697a721312c65db5d840a0870855",
+      "bytes": 1459,
+      "sha256": "b307b815cdb836df869dc1f1d58b5e842fa1075d837b0d0b8f0543a00083a51d"
+    },
+    {
+      "query_sha256": "43baa21a58fbbbf4c53c0046e18787c7d0ee857caf1f8bbb32ffcb76d79b42f8",
+      "bytes": 7288,
+      "sha256": "15c674cb61bb137fc826a17d5dc02271c198d1ace28e9faae8a16b795ac88cdd"
+    },
+    {
+      "query_sha256": "8be8b6b5a68d19b056dbc583549a3487d0f6fcf3d532d8e7abfdfc9ce8466aad",
+      "bytes": 1459,
+      "sha256": "35e894e402ff0576c634e6e91d429326db33e9e24413de2ac2074b66da1c2b60"
+    },
+    {
+      "query_sha256": "8127c53ec4929ac0efed74a71688dca87584b566d7272c5f067664d308a14182",
+      "bytes": 7288,
+      "sha256": "f7148b6d1b6df3123671c9f4c55b4beecb64bf1ddc5e1d2b6a0dff97667f9742"
+    },
+    {
+      "query_sha256": "a0745f2f2789e21352dbd37a14e8a15015334e3a01cd91d4a0fe6a496d756345",
+      "bytes": 1459,
+      "sha256": "0cdf83f0dc17b7d12eff40cf78c0630e5bfd053b58389a73e0ae6c774c152be0"
+    },
+    {
+      "query_sha256": "b990c14d1486fd9dec5fc8b80cdabe31612700bf4670593c7f93d831f48d11fd",
+      "bytes": 7287,
+      "sha256": "113ef9e0b4ee51d1fd1ec83a3d93e098967c8d4c3f97daf61c9ffc4949332d78"
+    },
+    {
+      "query_sha256": "7bf432691f6c94fb3c5fce2031332827841ede0e1dfb927b1a1adb2bf0c4bdb4",
+      "bytes": 1459,
+      "sha256": "0aad456fcf78727b74211cd666ff48282f9ac3d333ea830cb8c97ac985dff4ea"
+    },
+    {
+      "query_sha256": "540650eb4de00dc3bf7e42bc40714dfb0fc44f28749308af7d35c54460d7b6f3",
+      "bytes": 7288,
+      "sha256": "c72a0f7738ff30e3d715eaebf2f14b92696749e31e427f6509c0be558540a30b"
+    },
+    {
+      "query_sha256": "b7ea6e423dd2537c095e8ef923f867653a1f8798488dd851dd7654cad92de6a0",
+      "bytes": 1459,
+      "sha256": "8f65db7d271dd0ae2709c978b27d81730c31b36cb18911d304b65357fc8ae3d5"
+    },
+    {
+      "query_sha256": "3924e5c8bc8f422213a4d9a1957536eda4074974db9edfa3692ee17f49fdcf7a",
+      "bytes": 7288,
+      "sha256": "a0e379cab871045e8998aa3cb80aceb8e65020c0643b6c92d056df375216718e"
+    },
+    {
+      "query_sha256": "4d5dbb191a93a1a62db23301b551289d082ff91d7ea2f8c1654780a8c2dd68c8",
+      "bytes": 1222,
+      "sha256": "cb3cf88b74c45097e05d22d0ead41bb21ea3a71e36c486afc08b2e9f008e4660"
+    },
+    {
+      "query_sha256": "9285d2e6408d8235722a29c2f488b974571a19f7a54deb902eeb439b4d8bc25e",
+      "bytes": 6082,
+      "sha256": "e636451b30c5e21ab067e8b70af486b0e60f1ec9ae6b1aa22b93409d45afbf46"
+    }
+  ],
+  "status": "VERIFIED",
+  "telemetry_bytes_downloaded": 0,
+  "inventory": {
+    "status": "VERIFIED",
+    "files": 539,
+    "lfs_files": 385,
+    "pointer_bytes_excluded": 50521,
+    "lfs_payload_bytes": 2723447436,
+    "file_bytes": {
+      "alerts.parquet": 2004535,
+      "events.parquet": 1901966,
+      "logs.parquet": 635914986,
+      "metrics.parquet": 27054108,
+      "task.json": 105278,
+      "topology.json": 15502191,
+      "traces.parquet": 2056571841
+    },
+    "task_bytes": {
+      "t001": 35296665,
+      "t006": 38624143,
+      "t007": 34014489,
+      "t009": 34563356,
+      "t010": 36798017,
+      "t011": 31383100,
+      "t012": 32768654,
+      "t013": 38947763,
+      "t014": 33258801,
+      "t015": 41537546,
+      "t016": 40161826,
+      "t017": 30477938,
+      "t018": 38677404,
+      "t020": 43855284,
+      "t021": 34601557,
+      "t024": 38537696,
+      "t025": 33510280,
+      "t027": 38059795,
+      "t028": 34614783,
+      "t029": 29925765,
+      "t030": 34399795,
+      "t032": 42099307,
+      "t033": 41183243,
+      "t034": 39875870,
+      "t035": 32987484,
+      "t037": 40789474,
+      "t039": 32797062,
+      "t040": 34763291,
+      "t041": 40022699,
+      "t043": 48628969,
+      "t044": 39019483,
+      "t045": 39151867,
+      "t046": 38379872,
+      "t047": 30770030,
+      "t049": 28954208,
+      "t050": 41213201,
+      "t051": 36672705,
+      "t052": 34491809,
+      "t053": 37607908,
+      "t054": 41117492,
+      "t056": 29568437,
+      "t057": 23845048,
+      "t058": 43533906,
+      "t059": 31669221,
+      "t061": 35659732,
+      "t062": 51137381,
+      "t063": 35321011,
+      "t064": 40351478,
+      "t065": 24148629,
+      "t066": 26756784,
+      "t067": 38684009,
+      "t068": 34441491,
+      "t070": 36247682,
+      "t071": 37801376,
+      "t072": 25627450,
+      "t075": 28400289,
+      "t076": 33004162,
+      "t077": 41877848,
+      "t078": 40543700,
+      "t079": 27558881,
+      "t081": 35160136,
+      "t083": 45518184,
+      "t084": 20922734,
+      "t085": 25579511,
+      "t086": 22481219,
+      "t088": 28169374,
+      "t089": 32733692,
+      "t093": 30630514,
+      "t094": 22420276,
+      "t095": 39695825,
+      "t096": 38363441,
+      "t097": 50894131,
+      "t099": 42761734,
+      "t100": 44616739,
+      "t101": 30483735,
+      "t102": 40164391,
+      "t103": 27740123
+    },
+    "raw_telemetry_bytes": 2739054905,
+    "reserve_factor": 0.5,
+    "reserve_bytes": 1369527453,
+    "planned_disk_bytes": 4108582358,
+    "disk_limit_bytes": 5000000000,
+    "headroom_bytes": 891417642,
+    "disk_blocker": false
+  },
+  "forecast": {
+    "basis": "Illustrative arithmetic, no telemetry I/O or model benchmark. Decimal MB and GB.",
+    "seconds_per_file": 1,
+    "stream_seconds_per_case": 5,
+    "model_and_aggregation_seconds": 600,
+    "other_seconds": 300,
+    "time_limit_seconds": 3600,
+    "memory_limit_bytes": 4000000000,
+    "working_set_target_bytes": 3000000000,
+    "max_concurrent_cases": 1,
+    "seconds_at_MBps": {
+      "1": 4563.05,
+      "2": 3193.53,
+      "5": 2371.81
+    },
+    "runtime_risk": "UNVERIFIED",
+    "memory_risk": "UNVERIFIED",
+    "minimum_MBps_at_assumed_overheads": 1.542261,
+    "time_overrun_risk": "Material below 1.543 MB/s or with additional per-file latency, retries or CPU overhead.",
+    "memory_overrun_risk": "Unknown expansion and dictionary sizes. Full-table materialization may exceed RAM. Use single-case batches and a bounded cache.",
+    "largest_case_bytes": 51137381,
+    "largest_file_bytes": 41006288
+  },
+  "p4_screen": {
+    "candidate": "AIOps2025",
+    "access": "METADATA_ONLY",
+    "readme_url": "https://www.aiops.cn/gitlab/aiops-live-benchmark/agenticopseval/-/blob/69cf36430b43024d02530c610b1a4738b5c9a7fb/AIOps2025/README.md",
+    "readme_sha256": "0d016b29a7c71238b5e416b86e04678e042674aa17cedbe2d622659f0d243d95",
+    "tree_response_sha256": "27c9aed246e50afcfe4af8747f945dfd89b58bb06ada5c5694e44781b68bbbb7",
+    "checksums_md5_file_sha256": "d56b44e56b8efcd1e735c3537a0f15ff193f822cdf42aaa65d44f375018dd141",
+    "graphql_response_sha256": "5a2566a83bd10a78276fbd6c35e8e2f41720830be4d4215a775c9c95411a9237",
+    "system": "HipsterShop + TiDB + Redis on Kubernetes",
+    "reported_cases": 400,
+    "oracle_schema": [
+      "service",
+      "pod",
+      "node"
+    ],
+    "labels": "instance_type, instance, fault_type, start_time, end_time, key_observations",
+    "level_counts": "UNKNOWN",
+    "license": "CC BY-NC 4.0",
+    "license_basis": "README License section, Dan Pei 2025, no separate LICENSE in tree",
+    "archive_bytes": {
+      "AIOps2025/2025-06-06.tar.gz": 575490989,
+      "AIOps2025/2025-06-07.tar.gz": 555660683,
+      "AIOps2025/2025-06-08.tar.gz": 532791590,
+      "AIOps2025/2025-06-09.tar.gz": 419611075,
+      "AIOps2025/2025-06-10.tar.gz": 539983092,
+      "AIOps2025/2025-06-11.tar.gz": 610407037,
+      "AIOps2025/2025-06-12.tar.gz": 478686696,
+      "AIOps2025/2025-06-13.tar.gz": 465409134,
+      "AIOps2025/2025-06-14.tar.gz": 531046913,
+      "AIOps2025/2025-06-17.tar.gz": 450546122,
+      "AIOps2025/2025-06-18.tar.gz": 472359711,
+      "AIOps2025/2025-06-19.tar.gz": 555227586,
+      "AIOps2025/2025-06-20.tar.gz": 534741934,
+      "AIOps2025/2025-06-21.tar.gz": 539397050,
+      "AIOps2025/2025-06-24.tar.gz": 575654448,
+      "AIOps2025/2025-06-27.tar.gz": 561312636,
+      "AIOps2025/2025-06-28.tar.gz": 574353317,
+      "AIOps2025/2025-06-29.tar.gz": 769281074
+    },
+    "total_compressed_bytes": 9741961087,
+    "independence": "UNKNOWN",
+    "rationale": "Different stack and June 2025 collection vs March-April 2026. No verified independent provenance, no label or telemetry downloads.",
+    "caller_feasibility": "UNKNOWN",
+    "activation": false
+  },
+  "metadata_body_bytes": 141205,
+  "folds_sha256": "344fdf4e20bf89f7d13bbea70c841a222d6255357d401035fa8ee8d0ab3d82c3",
+  "protocol_sha256": "24df3d74bbee1a16cf63997f858f446e14384d72dd1f883bc02e8737def23072",
+  "confirmation": "HOLD_SAMPLE",
+  "exploratory_status": "DESIGN_READY_FOR_REVIEW",
+  "phase_b_authorized": false,
+  "readiness_limits": [
+    "Official alert_window unavailable in answer key",
+    "Runtime and peak RAM not benchmarked",
+    "Phase B requires user approval"
+  ],
+  "metadata_receipts": "13 batches in sorted task order, six tasks per batch except the last. For each batch tree.blobs name and pageInfo.hasNextPage first, then repository.blobs on the seven sorted paths per task. Response digests are for original bytes before normalization.",
+  "budget_basis": "Full 77 tasks including all 18 P0 tasks. Reserve ceil(0.50 * payload) with nominal 30% for features/cache and 20% for temporary files. No data duplication by fold.",
+  "metadata_notes": "Sum of HTTP response body lengths, including schema discovery, corrected queries and AIOps2025 metadata. No telemetry body, no key re-download.",
+  "sha256": "fe32d3d221ae35685b420d572f91e3a3b00b907e48c3efa241ad19ecbc37c482"
+}

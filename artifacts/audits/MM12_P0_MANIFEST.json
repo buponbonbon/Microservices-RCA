@@ -1,0 +1,324 @@
+{
+  "audit": "MM12-P0-AUDIT",
+  "base_commit": "39967fc053d58ac47eaf14b3391fc8c9110ebe3a",
+  "recovery": "Transcribed from original run output after environment replacement. Original local commit 3a9a958, raw files and individual file receipts unavailable.",
+  "sources": {
+    "AnoMod": {
+      "status": "HOLD_EVIDENCE",
+      "cases_checked": 0,
+      "collector_vs_outage_label": "UNKNOWN",
+      "reason": "No verified target or injection interval",
+      "telemetry_bytes": 0,
+      "prior_MM08_A3": {
+        "metadata_files": 39,
+        "schema_samples": 6,
+        "bytes_read": 121703412,
+        "triplets": {
+          "TT": 13,
+          "SN": 13
+        }
+      }
+    },
+    "RCA100 v1.1": {
+      "status": "ELIGIBLE_FOR_PILOT",
+      "pilot_scope": "controlled_missingness_pilot",
+      "collector_vs_outage_label": "UNKNOWN",
+      "cases_checked": 18,
+      "telemetry_bytes": 639596508,
+      "release_url": "https://www.aiops.cn/gitlab/aiops-live-benchmark/agenticopseval/-/tree/69cf36430b43024d02530c610b1a4738b5c9a7fb/RCA100",
+      "commit": "69cf36430b43024d02530c610b1a4738b5c9a7fb",
+      "license": "CC BY-NC-SA 4.0",
+      "license_sha256": "2c139da2120c6fddb7b903500db9d2aeea60bcb420e71abced3b9ea511fa7d3c",
+      "readme_sha256": "134b9a345ed828432cab779f2978d9f4a8e0077424a1c7d3192e261dfdffe37b",
+      "release_tree_sha256": "16c91ac5fbde82d492eae5bd49d0428fe5b974598d16545db932637a7af311a7",
+      "upstream_manifest_sha256": "0f5f27d7c2d7071d9bef24dc9024b80ce66ee4cf2107dbf019e65e4452bd987e",
+      "answer_key_git_tree": "815e306681f20b3af44453a4d7e3404bf4b49ec7",
+      "answer_key_tree_sha256": "87d404a29ddb18a81efe354918ea50b6bdd98385b5afc0db394c0afb1e827e2e",
+      "answer_key_bytes": 706068,
+      "answer_key_files": 106,
+      "label_source": "answer_key/*.gt.json",
+      "oracle_counts": {
+        "service": 77,
+        "pod": 0,
+        "node": 15,
+        "multi_level": 0,
+        "unspecified": 11
+      },
+      "sample": {
+        "seed": 42,
+        "task_ids": [
+          "t066",
+          "t079",
+          "t010",
+          "t068",
+          "t077",
+          "t050",
+          "t027",
+          "t039",
+          "t085",
+          "t059",
+          "t095",
+          "t015",
+          "t049",
+          "t075",
+          "t062",
+          "t033",
+          "t018",
+          "t014"
+        ],
+        "freeze_commit": "6115c74964e45d499462474d26a9082d2c9ea013"
+      },
+      "window": "alert_window [start,end)",
+      "root_counts": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        3,
+        9
+      ],
+      "cases": {
+        "t066": {
+          "trace_bins": 0,
+          "any_service_trace_bins": 6,
+          "window_bins": 9,
+          "caller_requests": null,
+          "paired_callers": null,
+          "group": 2,
+          "root_mask": "110",
+          "candidates": 19,
+          "caller": "NOT_EVALUABLE",
+          "sibling": "NOT_EVALUABLE"
+        },
+        "t079": {
+          "trace_bins": 2,
+          "any_service_trace_bins": 2,
+          "window_bins": 4,
+          "caller_requests": 299,
+          "paired_callers": 1,
+          "group": 12,
+          "root_mask": "111",
+          "candidates": 19,
+          "caller": "USABLE",
+          "sibling": "USABLE"
+        },
+        "t010": {
+          "trace_bins": 3,
+          "any_service_trace_bins": 3,
+          "window_bins": 5,
+          "caller_requests": 3216,
+          "paired_callers": 1,
+          "group": 13,
+          "root_mask": "111",
+          "candidates": 19,
+          "caller": "USABLE",
+          "sibling": "USABLE"
+        },
+        "t068": {
+          "trace_bins": 0,
+          "any_service_trace_bins": 3,
+          "window_bins": 5,
+          "caller_requests": 147,
+          "paired_callers": 1,
+          "group": 11,
+          "root_mask": "110",
+          "candidates": 19,
+          "caller": "USABLE",
+          "sibling": "USABLE"
+        },
+        "t077": {
+          "trace_bins": 2,
+          "any_service_trace_bins": 2,
+          "window_bins": 5,
+          "caller_requests": 1665,
+          "paired_callers": null,
+          "group": 13,
+          "root_mask": "111",
+          "candidates": 19,
+          "caller": "USABLE",
+          "sibling": "NOT_EVALUABLE"
+        },
+        "t050": {
+          "trace_bins": 1,
+          "any_service_trace_bins": 1,
+          "window_bins": 5,
+          "caller_requests": 1686,
+          "paired_callers": null,
+          "group": 13,
+          "root_mask": "111",
+          "candidates": 19,
+          "caller": "USABLE",
+          "sibling": "NOT_EVALUABLE"
+        },
+        "t027": {
+          "trace_bins": 3,
+          "any_service_trace_bins": 3,
+          "window_bins": 6,
+          "caller_requests": 7030,
+          "paired_callers": 1,
+          "group": 13,
+          "root_mask": "111",
+          "candidates": 19,
+          "caller": "USABLE",
+          "sibling": "USABLE"
+        },
+        "t039": {
+          "trace_bins": 0,
+          "any_service_trace_bins": 9,
+          "window_bins": 10,
+          "caller_requests": null,
+          "paired_callers": null,
+          "group": 3,
+          "root_mask": "110",
+          "candidates": 19,
+          "caller": "NOT_EVALUABLE",
+          "sibling": "NOT_EVALUABLE"
+        },
+        "t085": {
+          "trace_bins": 1,
+          "any_service_trace_bins": 1,
+          "window_bins": 4,
+          "caller_requests": 1536,
+          "paired_callers": null,
+          "group": 15,
+          "root_mask": "101",
+          "candidates": 19,
+          "caller": "USABLE",
+          "sibling": "NOT_EVALUABLE"
+        },
+        "t059": {
+          "trace_bins": 1,
+          "any_service_trace_bins": 1,
+          "window_bins": 4,
+          "caller_requests": 147,
+          "paired_callers": null,
+          "group": 12,
+          "root_mask": "111",
+          "candidates": 19,
+          "caller": "USABLE",
+          "sibling": "NOT_EVALUABLE"
+        },
+        "t095": {
+          "trace_bins": 0,
+          "any_service_trace_bins": 3,
+          "window_bins": 9,
+          "caller_requests": null,
+          "paired_callers": null,
+          "group": 9,
+          "root_mask": "100",
+          "candidates": 19,
+          "caller": "NOT_EVALUABLE",
+          "sibling": "NOT_EVALUABLE"
+        },
+        "t015": {
+          "trace_bins": 1,
+          "any_service_trace_bins": 2,
+          "window_bins": 5,
+          "caller_requests": 940,
+          "paired_callers": null,
+          "group": 13,
+          "root_mask": "111",
+          "candidates": 19,
+          "caller": "USABLE",
+          "sibling": "NOT_EVALUABLE"
+        },
+        "t049": {
+          "trace_bins": 2,
+          "any_service_trace_bins": 3,
+          "window_bins": 7,
+          "caller_requests": 1483,
+          "paired_callers": null,
+          "group": 12,
+          "root_mask": "111",
+          "candidates": 19,
+          "caller": "USABLE",
+          "sibling": "NOT_EVALUABLE"
+        },
+        "t075": {
+          "trace_bins": 1,
+          "any_service_trace_bins": 1,
+          "window_bins": 4,
+          "caller_requests": 1580,
+          "paired_callers": null,
+          "group": 13,
+          "root_mask": "111",
+          "candidates": 19,
+          "caller": "USABLE",
+          "sibling": "NOT_EVALUABLE"
+        },
+        "t062": {
+          "trace_bins": 3,
+          "any_service_trace_bins": 5,
+          "window_bins": 15,
+          "caller_requests": null,
+          "paired_callers": null,
+          "group": 12,
+          "root_mask": "111",
+          "candidates": 19,
+          "caller": "NOT_EVALUABLE",
+          "sibling": "NOT_EVALUABLE"
+        },
+        "t033": {
+          "trace_bins": 0,
+          "any_service_trace_bins": 8,
+          "window_bins": 9,
+          "caller_requests": 2429,
+          "paired_callers": null,
+          "group": 8,
+          "root_mask": "100",
+          "candidates": 19,
+          "caller": "USABLE",
+          "sibling": "NOT_EVALUABLE"
+        },
+        "t018": {
+          "trace_bins": 3,
+          "any_service_trace_bins": 4,
+          "window_bins": 10,
+          "caller_requests": 461,
+          "paired_callers": 1,
+          "group": 12,
+          "root_mask": "111",
+          "candidates": 19,
+          "caller": "USABLE",
+          "sibling": "USABLE"
+        },
+        "t014": {
+          "trace_bins": 2,
+          "any_service_trace_bins": 2,
+          "window_bins": 10,
+          "caller_requests": null,
+          "paired_callers": null,
+          "group": 12,
+          "root_mask": "111",
+          "candidates": 19,
+          "caller": "NOT_EVALUABLE",
+          "sibling": "NOT_EVALUABLE"
+        }
+      },
+      "summary": {
+        "N": 18,
+        "coverage": {
+          "none": 5,
+          "partial": 13,
+          "full": 0
+        },
+        "caller_cases": 13,
+        "sibling_cases": 5,
+        "caller_requests": 22619,
+        "unique_mask_fraction": 0.0,
+        "group_min_median_max": [
+          2,
+          12,
+          15
+        ],
+        "mean_random_chance": 0.05263157894736842,
+        "majority_class_rate": 0.5,
+        "oracle_mask_tie_reference": 0.12158659241992575,
+        "tie_over_random": 2.3101452559785893,
+        "DIAGNOSTIC_FLAG": true
+      }
+    }
+  }
+}

@@ -1,5 +1,7 @@
 # Microservices-RCA
 
+**Current decision:** [MM12-P0 recovered audit](docs/research/MM12_P0_AUDIT_REPORT.md). RCA100 supports a controlled missingness pilot only. MM10 NO-GO remains in effect.
+
 An empirical research framework for reliable and time-aware root cause analysis (RCA) in microservice systems, focusing on telemetry availability, diagnostic reliability, and reproducible evaluation.
 
 ## Research Overview
@@ -55,9 +57,9 @@ Microservices-RCA/
 3. **Transparent reporting:** Every experiment generates a deterministic manifest (dataset version/checksum, cohort size, failed/skipped cases, hyperparameters, resource metrics, and paired 95% bootstrap CIs). Negative and null results are logged faithfully.
 4. **No raw data in Git:** Large telemetry datasets stay in `data/raw/` (gitignored) and are verified via manifests/checksums.
 
-## Current Milestone Status
+## Historical Milestone Status
 
-**Current decision (2026-11-29):** RCA-01 research integrity audit CLOSED; RCA-02–06 remediation OPEN. W3–4 and W5–6 HOLD. The historical RE1 pilot is exploratory and its positive claims are superseded. See [audit closure](docs/audits/RCA-01.4_audit_closure.md), [remediation backlog](docs/audits/RCA-01.4_remediation_backlog.md) and [current gate log](docs/go_no_go.md). The checklist below tracks original milestones, not scientific approval.
+**Historical decision (2026-11-29):** RCA-01 research integrity audit CLOSED; RCA-02–06 remediation OPEN. W3–4 and W5–6 HOLD. The historical RE1 pilot is exploratory and its positive claims are superseded. See [audit closure](docs/audits/RCA-01.4_audit_closure.md), [remediation backlog](docs/audits/RCA-01.4_remediation_backlog.md) and [current gate log](docs/go_no_go.md). The checklist below tracks original milestones, not scientific approval.
 
 - [x] **Step 1:** Initialize repository structure, documentation templates, and data hygiene rules.
 - [x] **Step 2 (W1):** Literature & novelty matrix (20 works), journal SJR/APC verification, and benchmark metadata audit.
